@@ -55,7 +55,7 @@ def version(name):
 
 
 def build_assets():
-    css = ''.join((SRC / f).read_text(encoding='utf-8') + '\n' for f in ('tokens.css', 'site.css', 'sections.css'))
+    css = ''.join((SRC / f).read_text(encoding='utf-8') + '\n' for f in ('tokens.css', 'site.css', 'sections.css', 'home.css'))
     (DIST / 'site.css').write_text(css.replace("url('fonts/", "url('assets/fonts/"), encoding='utf-8')
     for f in ('site.js', 'start.js'):
         shutil.copyfile(SRC / f, DIST / f)
@@ -226,7 +226,8 @@ class Page:
         nav = ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if cur else ""}>{l}</a></li>' for h, l, cur in self.nav_items())
         mnav = ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if cur else ""}><span>{i + 1:02d}</span>{l}</a></li>' for i, (h, l, cur) in enumerate(self.nav_items()))
         others = ''.join(f'<a href="{self.r(url_path(l, self.page))}" lang="{HTML_LANG.get(l, l)}">{NATIVE[l]}</a>' for l in LANGS if l != self.lang)
-        return f'''<body data-page="{self.page}">
+        # data-page = vrsta stranice za CSS (home.css važi samo za početnu); landing i 404 interno koriste page='home' zbog putanja
+        return f'''<body data-page="{getattr(self, 'kind', self.page)}">
   <a class="skip-link" href="#main">{n['skip']}</a>
   <div class="grain" aria-hidden="true"></div>
   <header class="site-header">
@@ -252,10 +253,7 @@ class Page:
 '''
 
     def thumb(self, href=None, label=None, estimate=True):
-        n = self.X['nav']
-        est = f'<a class="btn btn-icon" href="{self.to("estimate")}" tabindex="-1" aria-label="{esc(n["estimate"])}">{self.ico("calculator")}</a>' if estimate else ''
-        return f'''  <div class="thumb-bar" data-thumb aria-hidden="true"><a class="btn btn-primary" href="{href or self.start()}" tabindex="-1">{label or n['cta']}</a>{est}</div>
-'''
+        return ''
 
     def footer(self):
         f, n, w = self.X['footer'], self.X['nav'], self.X['paths']['items']
@@ -351,6 +349,15 @@ class Page:
         cols = (0, 2, 3)  # hero: ime, iznos, plaćeno
         rows = ''.join('<tr>' + ''.join(f'<td{" class=\"miss\"" if not r[j] and j == 3 else ""}>{r[j]}</td>' for j in cols) + '</tr>' for r in a['rows'][:2])
         sheet = f'<table><caption>{a["file"]}</caption><tr>' + ''.join(f'<th>{a["cols"][j]}</th>' for j in cols) + f'</tr>{rows}</table>'
+        ph = lambda w: self.r(f'assets/work/fizio-mobile-agenda-{w}.webp')
+        # Linije su statične, u koordinatama scene (viewBox = odnos stranica scene 13:12), pa ne zavise od JS merenja,
+        # fonta, slike ni rotacije. Tri izvora se spajaju u jednu tačku, pa jednom linijom ulaze u ivicu ekrana.
+        lines = ('<path class="src" pathLength="1" d="M325 252 C372 252, 360 600, 405 600"/>'
+                 '<path class="src" pathLength="1" d="M325 609 C360 609, 372 600, 405 600"/>'
+                 '<path class="src" pathLength="1" d="M325 930 C372 930, 360 600, 405 600"/>'
+                 '<path class="trunk" pathLength="1" d="M405 600 L468 600"/>'
+                 '<circle class="from" cx="325" cy="252" r="5"/><circle class="from" cx="325" cy="609" r="5"/><circle class="from" cx="325" cy="930" r="5"/>'
+                 '<circle class="hub" cx="405" cy="600" r="7"/><circle class="to" cx="468" cy="600" r="7"/>')
         return f'''    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap grid">
         <div class="hero-copy">
@@ -363,13 +370,16 @@ class Page:
         </div>
         <div class="stage">
           <div class="stage-grid" aria-hidden="true"></div>
+          <div class="stage-sources" aria-hidden="true">
+            <div class="art art-note"><b>{a['day']}</b>{note}</div>
+            <div class="art art-chat">{chat}</div>
+            <div class="art art-sheet">{sheet}</div>
+          </div>
+          <div class="stage-merge" aria-hidden="true"><svg viewBox="0 0 300 56" preserveAspectRatio="none" focusable="false"><path d="M50 0 C50 30 150 22 150 40 M150 0 L150 40 M250 0 C250 30 150 22 150 40 M150 40 L150 56"/></svg><i></i></div>
+          <svg class="stage-lines" viewBox="0 0 1300 1200" aria-hidden="true" focusable="false">{lines}</svg>
           <figure class="screen screen-main" data-alt="{esc(h['alt'])}"><div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>Fizio Alfa</span></div>
-            {self.img('fizio-calendar', h['alt'], '(min-width: 1100px) 42vw, 86vw', lazy=False)}</figure>
-          <figure class="screen screen-phone" aria-hidden="true"><img src="{self.r('assets/work/fizio-mobile-agenda-520.webp')}" srcset="{self.r('assets/work/fizio-mobile-agenda-520.webp')} 520w, {self.r('assets/work/fizio-mobile-agenda-780.webp')} 780w" sizes="(min-width: 1100px) 9vw, 18vw" width="780" height="1688" alt="" loading="lazy" decoding="async"></figure>
-          <div class="art art-note" aria-hidden="true"><b>{a['day']}</b>{note}</div>
-          <div class="art art-chat" aria-hidden="true">{chat}</div>
-          <div class="art art-sheet" aria-hidden="true">{sheet}</div>
-          <svg class="stage-lines" aria-hidden="true" focusable="false" data-lines data-to="0.34,0.30 0.47,0.56 0.62,0.80"></svg>
+            <picture><source media="not all and (min-width: 700px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">{self.img('fizio-calendar', h['alt'], '(min-width: 1100px) 40vw, 62vw', lazy=False)}</picture></figure>
+          <figure class="screen screen-phone" aria-hidden="true"><img src="{ph(520)}" srcset="{ph(520)} 520w, {ph(780)} 780w, {ph(1170)} 1170w" sizes="(min-width: 1100px) 10vw, (min-width: 700px) 19vw, min(66vw, 280px)" width="780" height="1688" alt="" decoding="async"></figure>
           <p class="stage-caption">{h['caption']} <a href="{self.to('fizio')}">{h['caption_link']}</a></p>
         </div>
       </div>
@@ -383,26 +393,30 @@ class Page:
 '''
 
     def sec_story(self):
+        # Jedan DOM: tri koraka + tri faze vizuala. Podrazumevano (telefon, tablet, bez JS-a, reduced-motion) svaki korak
+        # stoji uz svoj vizual. Samo desktop sa animacijom dobija .is-pinned: faze se slažu u jednu sticky scenu (site.js).
         s, a = self.X['story'], self.X['art']
-        steps = ''.join(f'<li data-step="{i}"><h3><span>{i + 1:02d}</span>{h}</h3><p>{p.format(fizio=self.to("fizio"))}</p></li>' for i, (h, p) in enumerate(s['steps']))
+        steps = ''.join(f'<div class="story-step" data-step="{i}"><h3><span>{i + 1:02d}</span>{h}</h3><p>{p.format(fizio=self.to("fizio"))}</p></div>' for i, (h, p) in enumerate(s['steps']))
         note = ''.join(f'<p>{x}</p>' for x in a['note'])
         chat = ''.join(f'<p{" class=\"me\"" if not who else ""}>{m}{f"<small>{who}</small>" if who else ""}</p>' for m, who in a['chat'])
         th = ''.join(f'<th>{c}</th>' for c in a['cols'])
         rows = ''.join('<tr>' + ''.join(f'<td{" class=\"miss\"" if not c and j == 3 else ""}>{c}</td>' for j, c in enumerate(r)) + '</tr>' for r in a['rows'])
-        recs = ''.join(f'<div class="record"><span class="who"><i>{"".join(w[0] for w in n.split()[:2])}</i>{n}</span><span>{what}</span><time>{when}</time><span class="chip{(" chip-" + k) if k else ""}">{chip}</span></div>' for n, what, when, chip, k in a['records'])
+        recs = ''.join(f'<div class="record"><span class="who"><i>{"".join(w[0] for w in n.split()[:2])}</i>{n}</span><span class="what">{what}</span><time>{when}</time><span class="chip{(" chip-" + k) if k else ""}">{chip}</span></div>' for n, what, when, chip, k in a['records'])
         return f'''    <section class="section story" id="usluge-problem" aria-labelledby="story-title" data-story>
       <div class="wrap grid">
         <div class="story-head"><p class="label"><span class="dot"></span>{s['label']}</p><h2 id="story-title">{s['title']}</h2></div>
-        <ol class="story-steps">{steps}</ol>
-        <div class="story-stage" aria-hidden="true">
-          <div class="s-before">
-            <div class="art art-note s-note"><b>{a['day']}</b>{note}</div>
-            <div class="art art-chat s-chat">{chat}</div>
-            <div class="art art-sheet s-sheet"><table><caption>{a['file']}</caption><tr>{th}</tr>{rows}</table></div>
+        <div class="story-flow" data-story-flow>
+          {steps}
+          <div class="story-stage" aria-hidden="true">
+            <div class="phase phase-chaos" data-phase="0">
+              <div class="art art-note s-note"><b>{a['day']}</b>{note}</div>
+              <div class="art art-chat s-chat">{chat}</div>
+              <div class="art art-sheet s-sheet"><table><caption>{a['file']}</caption><tr>{th}</tr>{rows}</table></div>
+            </div>
+            <div class="phase phase-records records" data-phase="1">{recs}</div>
+            <figure class="phase phase-result story-result" data-phase="2">{self.screen(s['screen'], self.img('fizio-client', '', '(min-width: 1100px) 50vw, (min-width: 700px) 58vw, 100vw', widths=(960, 1440)))}
+              <figcaption><span>{s['caption']}</span><span>{s['fake']}</span></figcaption></figure>
           </div>
-          <div class="records">{recs}</div>
-          <figure class="story-result">{self.screen(s['screen'], self.img('fizio-client', '', '(min-width: 1100px) 50vw, 92vw', widths=(960, 1440)))}
-            <figcaption><span>{s['caption']}</span><span>{s['fake']}</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -417,12 +431,12 @@ class Page:
             if TIERS.SHOW.get(tier) != 'from' and k != 'maintenance':
                 lo = dict((x[0], x[1]) for x in TIERS.PRICES[k])[tier]
                 price = eur_range(self.lang, lo, None, t)
-            rows += f'<li><a class="row-link" href="{self.to("estimate")}?k={k}&amp;t={tier}"><span class="n">{i + 1:02d}</span><h3>{tile["name"]}</h3><p>{tile["text"]}</p><span class="price">{price}<span class="go">{self.ico("arrow-right")}</span></span></a></li>'
+            rows += f'<li><a class="row-link" href="{self.to("estimate")}?k={k}&amp;t={tier}"><span class="n">{i + 1:02d}</span><h3>{tile["name"]}</h3><p>{tile["text"]}</p><span class="price"><span class="amt">{price}</span><span class="go">{self.ico("arrow-right")}</span></span></a></li>'
         return f'''    <section class="section" id="usluge" aria-labelledby="services-title">
       <div class="wrap grid">
         <div class="sec-head"><p class="label"><span class="dot"></span>{X['label']}</p><h2 id="services-title">{S['title']}</h2><p>{S['text']}</p></div>
         <ul class="rows">{rows}</ul>
-        <div class="sec-actions"><a class="btn" href="{self.to('pricing')}">{X['all']} {self.ico('arrow-right')}</a></div>
+        <div class="sec-actions"><a class="btn" href="{self.to('pricing')}">{X['all']} {self.ico('arrow-right')}</a><p class="sec-note">{self.X['prices']['text']}</p></div>
       </div>
     </section>
 '''
@@ -431,18 +445,22 @@ class Page:
         W, X = self.C['work'], self.X['work']
         f, fo = W['fizio'], W['focus']
         facts = lambda c: ''.join(f'<li class="chip">{x}</li>' for x in c['facts'])
-        return f'''    <section class="section" id="radovi" aria-labelledby="work-title" style="padding-top:0">
+        fm = lambda w: self.r(f'assets/work/focus-mobile-{w}.webp')
+        # Na telefonu Focus dolazi kao mobilni ekran (sopstveni proizvod vizuelno drugačiji od klijentskog rada).
+        focus_media = self.screen('BARVIS Focus', f'<picture><source media="not all and (min-width: 700px)" srcset="{fm(520)} 520w, {fm(780)} 780w, {fm(1170)} 1170w" sizes="min(64vw, 270px)" width="780" height="1688">'
+                                  + self.img('focus-timer', '', '(min-width: 1100px) 50vw, 92vw') + '</picture>')
+        return f'''    <section class="section" id="radovi" aria-labelledby="work-title" data-tight>
       <div class="wrap grid">
         <div class="sec-head"><p class="label"><span class="dot"></span>{X['label']}</p><h2 id="work-title">{X['title']}</h2><p>{W['text']}</p></div>
         <article class="work-feature" aria-labelledby="w-fizio">
-          <a class="work-media" href="{self.to('fizio')}" tabindex="-1" aria-hidden="true">{self.screen('Fizio Alfa', self.img('fizio-dashboard', '', '(min-width: 1100px) 58vw, 92vw'))}</a>
+          <a class="work-media" href="{self.to('fizio')}" tabindex="-1" aria-hidden="true">{self.screen('Fizio Alfa', self.img('fizio-dashboard', '', '(min-width: 1100px) 58vw, (min-width: 700px) 92vw, 150vw'))}</a>
           <div class="work-copy"><p class="label">{f['name']} · {X['client']}</p><h3 id="w-fizio">{f['title']}</h3><p>{f['text']}</p><ul>{facts(f)}</ul>
             <div class="actions"><a class="btn btn-primary" href="{self.to('fizio')}">{X['case']} {self.ico('arrow-right', 'ico-move')}</a><a class="btn" href="{self.start('put=upit&amp;slicno=fizio')}">{X['similar']}</a><a class="btn btn-quiet" href="{DEMO}" rel="noopener">{W['demo']} {self.ico('arrow-right-up')}</a></div></div>
         </article>
         <article class="work-second" aria-labelledby="w-focus">
-          <div class="work-copy"><p class="label">{fo['name']} · {X['own']}</p><h3 id="w-focus">{fo['title']}</h3><p>{fo['text']}</p><ul>{facts(fo)}</ul>
+          <div class="work-copy"><p class="label">{fo['name']} <span class="tag-own">{X['own']}</span></p><h3 id="w-focus">{fo['title']}</h3><p>{fo['text']}</p><ul>{facts(fo)}</ul>
             <div class="actions"><a class="btn" href="{self.to('focus')}">{X['case']} {self.ico('arrow-right')}</a></div></div>
-          <a class="work-media" href="{self.to('focus')}" tabindex="-1" aria-hidden="true">{self.screen('BARVIS Focus', self.img('focus-timer', '', '(min-width: 1100px) 50vw, 92vw'))}</a>
+          <a class="work-media" href="{self.to('focus')}" tabindex="-1" aria-hidden="true">{focus_media}</a>
         </article>
       </div>
     </section>
@@ -453,21 +471,10 @@ class Page:
         hrefs = [self.start('put=upit'), self.to('estimate'), self.start('put=razgovor')]
         items = ''.join(f'<li class="path{" is-primary" if i == 0 else ""}"><a href="{h}"><span class="n">{i + 1:02d}</span><h3{f" data-badge=\"{esc(p["badge"])}\"" if i == 0 else ""}>{t}</h3><p>{d}</p><span class="meta"><span class="num">{tm}</span><span class="go">{self.ico("arrow-right")}</span></span></a></li>'
                         for i, ((t, d, tm), h) in enumerate(zip(p['items'], hrefs)))
-        return f'''    <section class="section" id="kako-zapoceti" aria-labelledby="paths-title" style="padding-top:0">
+        return f'''    <section class="section" id="kako-zapoceti" aria-labelledby="paths-title" data-tight>
       <div class="wrap grid">
         <div class="paths-head"><p class="label"><span class="dot"></span>{p['label']}</p><h2 id="paths-title">{p['title']}</h2><p class="lead">{p['lead']}</p></div>
         <ul class="paths">{items}</ul>
-      </div>
-    </section>
-'''
-
-    def sec_teaser(self):
-        T, E = self.X['teaser'], self.C['estimate']
-        cards = ''.join(f'<li><a href="{self.to("estimate")}?p={k}"><b>{n}</b><span>{d}</span><span class="go">{self.ico("arrow-right")}</span></a></li>' for k, n, d in E['presets'])
-        return f'''    <section class="section" id="procena" aria-labelledby="teaser-title" style="padding-top:0">
-      <div class="wrap grid">
-        <div class="sec-head"><p class="label"><span class="dot"></span>{T['label']}</p><h2 id="teaser-title">{T['title']}</h2><p>{T['text']}</p></div>
-        <ul class="presets">{cards}</ul>
       </div>
     </section>
 '''
@@ -477,27 +484,10 @@ class Page:
         steps = p['steps_detail'] if detailed else p['steps']
         lis = ''.join(f'<li><span class="step-n">{i + 1:02d}</span><b>{a}</b><p>{b}</p><span class="step-time">{dur[i]}</span></li>' for i, (a, b) in enumerate(steps))
         text = f'<p>{p["text"]}</p>' if p.get('text') else ''
-        return f'''    <section class="section" id="proces" aria-labelledby="process-title"{' style="padding-top:0"' if not detailed else ''}>
+        return f'''    <section class="section" id="proces" aria-labelledby="process-title"{' data-tight' if not detailed else ''}>
       <div class="wrap grid">
         <div class="sec-head"><p class="label"><span class="dot"></span>{self.X['process']['label']}</p><h2 id="process-title">{p['title']}</h2>{text}</div>
-        <div class="process-wrap"><svg class="process-line" aria-hidden="true" focusable="false" preserveAspectRatio="none" viewBox="0 0 100 2"><line class="base" x1="0" y1="1" x2="100" y2="1" vector-effect="non-scaling-stroke"/><line class="draw" x1="0" y1="1" x2="100" y2="1" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
-          <ol class="steps">{lis}</ol></div>
-      </div>
-    </section>
-'''
-
-    def sec_prices(self):
-        X, t = self.X['prices'], self.C['tiers']
-        items = ''
-        for kind in TIERS.ORDER:
-            first = TIERS.PRICES[kind][0]
-            price = eur_range(self.lang, first[1], None, t) + (f' <small>/ {t["month"]}</small>' if kind == 'maintenance' else '')
-            items += f'<li><a href="{self.to("pricing", "#" + kind)}"><b>{t["group"][kind][0]}</b><span class="amt">{price}</span><span class="d">{t["group"][kind][1]}</span></a></li>'
-        return f'''    <section class="section" id="cene" aria-labelledby="prices-title" style="padding-top:0">
-      <div class="wrap grid">
-        <div class="sec-head"><p class="label"><span class="dot"></span>{X['label']}</p><h2 id="prices-title">{X['title']}</h2><p>{X['text']}</p></div>
-        <ul class="price-groups">{items}</ul>
-        <div class="sec-actions"><a class="btn" href="{self.to('pricing')}">{self.X['services']['all']} {self.ico('arrow-right')}</a><a class="btn btn-quiet" href="{self.to('estimate')}">{self.X['services']['estimate']}</a></div>
+        <div class="process-wrap"><ol class="steps" data-steps>{lis}</ol></div>
       </div>
     </section>
 '''
@@ -505,10 +495,11 @@ class Page:
     def sec_about(self):
         a, X = self.C['about'], self.X['about']
         facts = ''.join(f'<div><dt>{x}</dt><dd>{y}</dd></div>' for x, y in a['facts'])
-        return f'''    <section class="section" id="o-studiju" aria-labelledby="about-title" style="padding-top:0">
+        return f'''    <section class="section" id="o-studiju" aria-labelledby="about-title" data-tight>
       <div class="wrap grid">
-        <figure class="about-photo"><picture><source type="image/webp" srcset="{self.r('assets/team/boris-lahos-480.webp')} 480w, {self.r('assets/team/boris-lahos-800.webp')} 800w" sizes="(min-width: 1100px) 28vw, 80vw"><img src="{self.r('assets/team/boris-lahos-800.jpg')}" alt="Boris Lahos" width="800" height="1000" loading="lazy" decoding="async"></picture></figure>
-        <div class="about-copy"><p class="label"><span class="dot"></span>{X['label']}</p><h2 id="about-title">{a['title']}</h2><p>{a['text']}</p>
+        <div class="about-head"><p class="label"><span class="dot"></span>{X['label']}</p><h2 id="about-title">{a['title']}</h2></div>
+        <figure class="about-photo"><picture><source type="image/webp" srcset="{self.r('assets/team/boris-lahos-480.webp')} 480w, {self.r('assets/team/boris-lahos-800.webp')} 800w" sizes="(min-width: 1100px) 28vw, 100vw"><img src="{self.r('assets/team/boris-lahos-800.jpg')}" alt="Boris Lahos" width="800" height="1000" loading="lazy" decoding="async"></picture></figure>
+        <div class="about-copy"><p class="about-text">{a['text']}</p>
           <dl class="facts">{facts}</dl>
           <p class="why-one"><b>{X['why']}</b>{X['why_text']}</p>
           <div class="about-links"><a class="btn" href="https://www.linkedin.com/in/boris-lahos/" rel="me noopener">LinkedIn {self.ico('arrow-right-up')}</a><a class="btn" href="https://github.com/Jaddes" rel="me noopener">GitHub {self.ico('arrow-right-up')}</a></div></div>
@@ -519,7 +510,7 @@ class Page:
     def sec_faq(self):
         f = self.C['faq']
         items = ''.join(f'<details><summary>{q}{self.ico("alt-arrow-down")}</summary><p>{a}</p></details>' for q, a in f['items'])
-        return f'''    <section class="section" id="pitanja" aria-labelledby="faq-title" style="padding-top:0">
+        return f'''    <section class="section" id="pitanja" aria-labelledby="faq-title" data-tight>
       <div class="wrap grid">
         <div class="sec-head faq-head"><p class="label"><span class="dot"></span>{self.X['faq']['label']}</p><h2 id="faq-title">{f['title']}</h2></div>
         <div class="faq-list">{items}</div>
@@ -531,20 +522,22 @@ class Page:
         F = self.X['final']
         return f'''    <section class="cta-final with-form" id="kontakt" aria-labelledby="final-title">
       <div class="wrap grid">
-        <div class="cta-copy"><h2 id="final-title">{F['title']}</h2><p>{F['text']}</p>
-          <p class="other"><span>{F['other']}</span><a href="{self.to('estimate')}">{F['estimate']}</a><a href="{self.start('put=razgovor')}">{F['call']}</a><a href="mailto:{MAIL}">{MAIL}</a></p></div>
+        <div class="cta-copy"><h2 id="final-title">{F['title']}</h2><p>{F['text']}</p></div>
         <div class="cta-form">
             {self.inquiry(full=False)}
         </div>
+        <p class="other"><span>{F['other']}</span><a href="{self.to('estimate')}">{F['estimate']}</a><a href="{self.start('put=razgovor')}">{F['call']}</a><a href="mailto:{MAIL}">{MAIL}</a></p>
       </div>
     </section>
 '''
 
     def page_home(self):
         body = (self.sec_hero() + self.sec_proof() + self.sec_story() + self.sec_services() + self.sec_work() + self.sec_paths()
-                + self.sec_teaser() + self.sec_process() + self.sec_prices() + self.sec_about() + self.sec_faq() + self.sec_final_form())
-        pre = (f'\n  <link rel="preload" as="image" href="{self.r("assets/work/fizio-calendar-960.webp")}" imagesrcset="{self.r("assets/work/fizio-calendar-960.webp")} 960w, '
-               f'{self.r("assets/work/fizio-calendar-1440.webp")} 1440w, {self.r("assets/work/fizio-calendar-2400.webp")} 2400w" imagesizes="(min-width: 1100px) 42vw, 86vw" fetchpriority="high">')
+                + self.sec_process() + self.sec_about() + self.sec_faq() + self.sec_final_form())
+        ph = lambda w: self.r(f'assets/work/fizio-mobile-agenda-{w}.webp')
+        pre = (f'\n  <link rel="preload" as="image" media="(min-width: 700px)" href="{self.r("assets/work/fizio-calendar-960.webp")}" imagesrcset="{self.r("assets/work/fizio-calendar-960.webp")} 960w, '
+               f'{self.r("assets/work/fizio-calendar-1440.webp")} 1440w, {self.r("assets/work/fizio-calendar-2400.webp")} 2400w" imagesizes="(min-width: 1100px) 40vw, 62vw" fetchpriority="high">'
+               f'\n  <link rel="preload" as="image" media="not all and (min-width: 700px)" href="{ph(520)}" imagesrcset="{ph(520)} 520w, {ph(780)} 780w, {ph(1170)} 1170w" imagesizes="min(66vw, 280px)" fetchpriority="high">')
         ld = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'BARVIS Studio', 'url': f'{SITE}/{url_path(self.lang, "home")}', 'email': MAIL,
               'telephone': '+381 69 625 066', 'founder': {'@type': 'Person', 'name': 'Boris Lahos'}, 'areaServed': 'RS',
               'address': {'@type': 'PostalAddress', 'addressLocality': 'Novi Sad', 'addressCountry': 'RS'}, 'image': f'{SITE}/assets/og-image.jpg'}
@@ -793,6 +786,7 @@ class Landing(Page):
     """Srpske stranice za pretragu (softver za fizioterapeute, zakazivanje, izrada sajtova): isti sistem, bez prevoda."""
     def __init__(self, key, C):
         super().__init__('sr', 'home', C)
+        self.kind = 'landing'
         self.key, self.L, self.K = key, LAND.L[key], LAND.COMMON
         self.canon, self.no_alts = f'{SITE}/{self.L["slug"]}', True
 
@@ -837,13 +831,13 @@ class Landing(Page):
             f'    <section class="page-head"><div class="wrap"><p class="label"><span class="dot"></span>{L["label"]}</p><h1>{L["h1"]}</h1><p class="lead">{L["lead"]}</p>\n'
             f'      <div class="hero-actions" style="margin-top:28px"><a class="btn btn-primary" href="{cta}">{X["nav"]["cta"]} {self.ico("arrow-right", "ico-move")}</a><a class="btn" href="{self.to(sec_target)}">{sec_label}</a></div>\n'
             f'      <ul class="hero-terms" aria-label="{esc(X["hero"]["terms_label"])}">{terms}</ul></div></section>\n'
-            f'    <section class="section" aria-labelledby="pains-title" style="padding-top:0"><div class="wrap grid">\n'
+            f'    <section class="section" aria-labelledby="pains-title" data-tight><div class="wrap grid">\n'
             f'      <div class="sec-head"><h2 id="pains-title">{L["pains_title"]}</h2><p>{L["pains_text"]}</p></div><ul class="points">{pains}</ul></div></section>\n'
-            f'    <section class="section" aria-labelledby="gets-title" style="padding-top:0"><div class="wrap grid landing-gets">\n'
+            f'    <section class="section" aria-labelledby="gets-title" data-tight><div class="wrap grid landing-gets">\n'
             f'      <div class="feature-copy"><h2 id="gets-title" class="gets-title">{L["gets_title"]}</h2><ul class="gets">{gets}</ul></div>{shot}</div></section>\n'
-            f'    <section class="section" aria-labelledby="price-title" style="padding-top:0"><div class="wrap">\n'
+            f'    <section class="section" aria-labelledby="price-title" data-tight><div class="wrap">\n'
             f'      <div class="sec-head"><p class="label"><span class="dot"></span>{K["from_tiers"]}</p><h2 id="price-title">{K["price_title"]}</h2><p>{L["price_note"]}</p></div>\n'
-            f'      <div class="tier-group" style="padding-top:0">{rows}</div>\n'
+            f'      <div class="tier-group" data-tight>{rows}</div>\n'
             f'      <div class="sec-actions"><a class="btn" href="{self.to("pricing")}">{K["more_prices"]} {self.ico("arrow-right")}</a><a class="btn btn-quiet" href="{est}">{X["services"]["estimate"]}</a></div></div></section>\n'
             f'    <section class="cta-final with-form" id="contact" aria-labelledby="final-title"><div class="wrap grid">\n'
             f'      <div class="cta-copy"><p class="label" style="color:#26301a">{K["next_label"]}</p><h2 id="final-title">{L["final"]}</h2><p>{K["final_text"]}</p>\n'
@@ -857,6 +851,7 @@ class NotFound(Page):
     """404: GitHub Pages je služi na bilo kojoj dubini adrese, zato su sve putanje apsolutne."""
     def __init__(self, C):
         super().__init__('sr', 'home', C)
+        self.kind = 'not-found'
         self.canon, self.no_alts, self.noindex = f'{SITE}/404.html', True, True
 
     def r(self, path):
