@@ -278,6 +278,7 @@
     try {
       const kind = await send(d);
       if (kind === 'mail') location.href = mailto(d);
+      if (kind === 'ok') window.barvisTrack?.('inquiry_success');
       renderResult(kind, d);
     } catch (err) {
       if (err.fields) { Object.keys(err.fields).forEach(n => REQUIRED.includes(n) && showErr(n, check(n) || T['v_' + n] || T.v_message)); $('[data-form-live]', form).textContent = T.server_fields; }

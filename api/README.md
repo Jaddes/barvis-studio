@@ -1,7 +1,10 @@
-# BARVIS leads API
+# BARVIS leads API i privatna analitika
 
 Prima upite iz kontakt forme sa barvis-studio.dev, čuva ih u SQLite bazi i šalje obaveštenje mejlom
 (Reply-To je mejl klijenta, pa se odgovara jednim klikom). Tabela `leads` je kasnije ulaz za BARVIS CRM.
+
+Isti mali servis vodi i zbirnu analitiku sajta. Događaji se odmah sabiraju po danu, stranici, jeziku i
+izvoru. Ne postoje kolačići, profil posetioca, puna referrer adresa, sačuvana IP adresa ili User-Agent.
 
 - Samo standardna Python biblioteka, bez paketa.
 - Upit se prvo čuva, pa tek onda šalje mejl. Ako SMTP ne radi, slanje se ponavlja na 5 minuta (do 10 pokušaja).
@@ -13,6 +16,7 @@ Prima upite iz kontakt forme sa barvis-studio.dev, čuva ih u SQLite bazi i šal
 | Ruta | |
 |---|---|
 | `POST /v1/inquiries` | `{name, contact, service, service_label, message, page, lang, botcheck}` → `201 {"success": true, "id": N}` |
+| `POST /v1/events` | `{event, path, lang, source}` → zbirni brojač, `202 {"success": true}` |
 | `GET /healthz` | `{"ok": true}` |
 
 ## Testovi
@@ -48,5 +52,14 @@ cd api && python -m unittest -v test_leads_api
 ```sh
 docker compose exec leads python leads_api.py list
 ```
+
+## Pregled analitike
+
+```sh
+docker compose exec leads python leads_api.py report 30
+```
+
+Izveštaj prikazuje zbir događaja, najposećenije stranice i izvore za poslednjih 30 dana. Dozvoljeni
+događaji su `pageview`, `start_project`, `estimate_start`, `contact_click` i `inquiry_success`.
 
 Rezervna kopija: `docker compose cp leads:/data/leads.sqlite3 ./leads-$(date +%F).sqlite3`.

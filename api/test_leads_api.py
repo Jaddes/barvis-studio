@@ -17,6 +17,7 @@ import leads_api
 ORIGIN = "https://barvis-studio.dev"
 GOOD = {"name": "Ana Test", "contact": "ana@example.com", "service": "app", "service_label": "Poslovna aplikacija po meri",
         "message": "Treba nam zakazivanje za ordinaciju sa 3 terapeuta.", "page": "/", "lang": "sr", "botcheck": ""}
+EVENT = {"event": "pageview", "path": "/poslovni-softver-po-meri/", "lang": "sr", "source": "www.google.com"}
 
 
 class FakeSMTP:
@@ -85,6 +86,14 @@ class ApiTest(unittest.TestCase):
         finally:
             db.close()
 
+    def analytics_rows(self):
+        db = sqlite3.connect(self.db)
+        db.row_factory = sqlite3.Row
+        try:
+            return db.execute("SELECT * FROM analytics_daily ORDER BY event, path").fetchall()
+        finally:
+            db.close()
+
     def test_valid_inquiry_is_stored_and_notified(self):
         status, body, headers = self.req()
         self.assertEqual(status, 201)
@@ -150,6 +159,37 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(headers["Access-Control-Allow-Origin"], ORIGIN)
         self.assertIn("POST", headers["Access-Control-Allow-Methods"])
         self.assertEqual(self.req(method="OPTIONS", body=None, origin="https://evil.example")[0], 403)
+        status, _, headers = self.req(method="OPTIONS", path="/v1/events", body=None)
+        self.assertEqual(status, 204)
+        self.assertEqual(headers["Access-Control-Allow-Origin"], ORIGIN)
+
+    def test_analytics_is_aggregated_without_visitor_identifiers(self):
+        for _ in range(2):
+            status, body, _ = self.req(path="/v1/events", body=EVENT)
+            self.assertEqual((status, body["success"]), (202, True))
+        [row] = self.analytics_rows()
+        self.assertEqual((row["event"], row["path"], row["lang"], row["source"], row["count"]),
+                         ("pageview", "/poslovni-softver-po-meri/", "sr", "www.google.com", 2))
+        self.assertNotIn("ip", row.keys())
+        self.assertNotIn("user_agent", row.keys())
+
+    def test_analytics_rejects_bad_event_and_foreign_origin(self):
+        self.assertEqual(self.req(path="/v1/events", body={**EVENT, "event": "password"})[0], 400)
+        self.assertEqual(self.req(path="/v1/events", body=EVENT, origin="https://evil.example")[0], 403)
+        self.assertEqual(self.analytics_rows(), [])
+
+    def test_analytics_strips_query_and_normalises_source(self):
+        self.req(path="/v1/events", body={**EVENT, "path": "/vodici/?secret=x#part", "source": "https://bad.example/x"})
+        [row] = self.analytics_rows()
+        self.assertEqual((row["path"], row["source"]), ("/vodici/", "other"))
+
+    def test_analytics_removes_data_older_than_retention_period(self):
+        db = sqlite3.connect(self.db)
+        db.execute("INSERT INTO analytics_daily VALUES ('2020-01-01', 'pageview', '/old/', 'sr', 'direct', 1)")
+        db.commit()
+        db.close()
+        self.req(path="/v1/events", body=EVENT)
+        self.assertEqual([row["path"] for row in self.analytics_rows()], [EVENT["path"]])
 
     def test_honeypot_pretends_success_but_stores_nothing(self):
         status, body, _ = self.req(body={**GOOD, "botcheck": "http://spam"})

@@ -5,7 +5,8 @@ ako SMTP privremeno ne radi, pozadinska nit ponavlja slanje. Tabela `leads` je k
 
 Rute:
   POST    /v1/inquiries   JSON {name, contact, service, service_label, message, page, lang, botcheck}
-  OPTIONS /v1/inquiries   CORS preflight
+  POST    /v1/events      zbirna analitika bez kolačića, IP adrese i identifikatora posetioca
+  OPTIONS /v1/*           CORS preflight
   GET     /healthz        {"ok": true}
 """
 from __future__ import annotations
@@ -24,7 +25,7 @@ import time
 from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from collections import defaultdict, deque
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from email.utils import formataddr, make_msgid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -33,6 +34,8 @@ log = logging.getLogger("leads")
 
 SERVICES = {"app", "site", "automation", "maintenance", "unsure"}
 LANGS = {"sr", "en", "de", "fr", "es", "it", "ru", "zh", "ja", "ko", "hu"}
+ANALYTICS_EVENTS = {"pageview", "start_project", "estimate_start", "contact_click", "inquiry_success"}
+ANALYTICS_RETENTION_DAYS = 730
 MAX_BODY = 20_000
 EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$")
 PHONE_RE = re.compile(r"^[+()\d\s/.-]{6,}$")
@@ -53,6 +56,8 @@ class Config:
         self.notify_to = env.get("NOTIFY_TO", "")
         self.rate_limit = int(env.get("RATE_LIMIT", "5"))  # upita po IP adresi ...
         self.rate_window = int(env.get("RATE_WINDOW", "600"))  # ... u ovoliko sekundi
+        self.analytics_rate = int(env.get("ANALYTICS_RATE_LIMIT", "120"))
+        self.analytics_window = int(env.get("ANALYTICS_RATE_WINDOW", "60"))
         self.ip_salt = env.get("IP_SALT", "")
         # Iza Cloudflare Tunnel-a prava adresa posetioca je u CF-Connecting-IP.
         self.trust_cf_header = env.get("TRUST_CF_HEADER", "1") == "1"
@@ -86,6 +91,16 @@ CREATE TABLE IF NOT EXISTS leads (
   notify_error    TEXT
 );
 CREATE INDEX IF NOT EXISTS leads_pending ON leads (notified_at) WHERE notified_at IS NULL;
+CREATE TABLE IF NOT EXISTS analytics_daily (
+  day     TEXT    NOT NULL,
+  event   TEXT    NOT NULL,
+  path    TEXT    NOT NULL,
+  lang    TEXT    NOT NULL,
+  source  TEXT    NOT NULL,
+  count   INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, event, path, lang, source)
+);
+CREATE INDEX IF NOT EXISTS analytics_day ON analytics_daily (day, event);
 """
 
 
@@ -124,6 +139,19 @@ class Store:
                 db.execute("UPDATE leads SET notified_at = ?, notify_error = NULL, notify_attempts = notify_attempts + 1 WHERE id = ?", (now(), lead_id))
             else:
                 db.execute("UPDATE leads SET notify_error = ?, notify_attempts = notify_attempts + 1 WHERE id = ?", (error[:500], lead_id))
+
+    def track(self, event: dict) -> None:
+        """Odmah sabira događaj; ne čuva red posete niti bilo kakav identifikator posetioca."""
+        with self.lock, self._conn() as db:
+            cutoff = (datetime.now(timezone.utc).date() - timedelta(days=ANALYTICS_RETENTION_DAYS)).isoformat()
+            db.execute("DELETE FROM analytics_daily WHERE day < ?", (cutoff,))
+            db.execute(
+                """INSERT INTO analytics_daily (day, event, path, lang, source, count)
+                   VALUES (?, ?, ?, ?, ?, 1)
+                   ON CONFLICT(day, event, path, lang, source)
+                   DO UPDATE SET count = count + 1""",
+                (event["day"], event["event"], event["path"], event["lang"], event["source"]),
+            )
 
 
 def now() -> str:
@@ -167,6 +195,23 @@ def validate(data: dict) -> tuple[dict, dict]:
     lead["email"] = contact if is_email else None
     lead["phone"] = contact if (is_phone and not is_email) else None
     return lead, errors
+
+
+def validate_event(data: dict) -> dict | None:
+    event = clean(data.get("event"), 30, single_line=True).lower()
+    path = clean(data.get("path"), 200, single_line=True)
+    lang = clean(data.get("lang"), 5, single_line=True).lower()
+    source = clean(data.get("source"), 100, single_line=True).lower()
+    if event not in ANALYTICS_EVENTS or not path.startswith("/"):
+        return None
+    path = path.split("?", 1)[0].split("#", 1)[0]
+    if lang not in LANGS:
+        lang = "sr"
+    # Samo domen izvora, nikada puna referrer adresa ili parametri pretrage.
+    if source != "direct" and not re.fullmatch(r"[a-z0-9.-]{1,100}", source):
+        source = "other"
+    return {"day": datetime.now(timezone.utc).date().isoformat(), "event": event,
+            "path": path, "lang": lang, "source": source or "direct"}
 
 
 class RateLimiter:
@@ -262,6 +307,7 @@ class Handler(BaseHTTPRequestHandler):
     cfg: Config
     store: Store
     limiter: RateLimiter
+    analytics_limiter: RateLimiter
     notifier: Notifier
 
     def log_message(self, format, *args):  # noqa: A002  (bez IP adresa u logu)
@@ -291,7 +337,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_OPTIONS(self):
         origin = self._origin()
-        if self.path != "/v1/inquiries" or not origin:
+        if self.path not in {"/v1/inquiries", "/v1/events"} or not origin:
             return self._send(403)
         self.send_response(204)
         self.send_header("Access-Control-Allow-Origin", origin)
@@ -308,7 +354,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, {"success": False})
 
     def do_POST(self):
-        if self.path != "/v1/inquiries":
+        if self.path not in {"/v1/inquiries", "/v1/events"}:
             return self._send(404, {"success": False})
         origin = self._origin()
         if not origin:
@@ -327,6 +373,16 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
         except ValueError:
             return self._send(400, {"success": False, "error": "json"}, origin)
+
+        if self.path == "/v1/events":
+            ip = self._client_ip()  # koristi se samo u memoriji za zaštitu od preplavljivanja
+            if not self.analytics_limiter.allow(ip):
+                return self._send(429, {"success": False, "error": "rate_limited"}, origin)
+            event = validate_event(data)
+            if event is None:
+                return self._send(400, {"success": False, "error": "event"}, origin)
+            self.store.track(event)
+            return self._send(202, {"success": True}, origin)
 
         if str(data.get("botcheck") or "").strip():  # robot je popunio skriveno polje: tiho „uspe“
             return self._send(201, {"success": True}, origin)
@@ -351,7 +407,10 @@ class Handler(BaseHTTPRequestHandler):
 def make_server(cfg: Config) -> tuple[ThreadingHTTPServer, Notifier]:
     store = Store(cfg.db_path)
     notifier = Notifier(cfg, store)
-    handler = type("BoundHandler", (Handler,), {"cfg": cfg, "store": store, "limiter": RateLimiter(cfg.rate_limit, cfg.rate_window), "notifier": notifier})
+    handler = type("BoundHandler", (Handler,), {"cfg": cfg, "store": store,
+                   "limiter": RateLimiter(cfg.rate_limit, cfg.rate_window),
+                   "analytics_limiter": RateLimiter(cfg.analytics_rate, cfg.analytics_window),
+                   "notifier": notifier})
     server = ThreadingHTTPServer(("0.0.0.0", cfg.port), handler)
     server.daemon_threads = True
     return server, notifier
@@ -370,11 +429,35 @@ def list_leads(cfg: Config, limit: int = 20) -> None:
         db.close()
 
 
+def report_analytics(cfg: Config, days: int = 30) -> None:
+    """Zbirni izveštaj bez podataka o pojedinačnim posetiocima."""
+    since = (datetime.now(timezone.utc).date() - timedelta(days=max(1, min(days, 365)) - 1)).isoformat()
+    db = sqlite3.connect(cfg.db_path)
+    try:
+        print(f"BARVIS analitika od {since} (UTC)\n")
+        for event, count in db.execute(
+                "SELECT event, SUM(count) FROM analytics_daily WHERE day >= ? GROUP BY event ORDER BY SUM(count) DESC", (since,)):
+            print(f"{event:<18} {count:>8}")
+        print("\nNajposećenije stranice")
+        for path, count in db.execute(
+                "SELECT path, SUM(count) FROM analytics_daily WHERE day >= ? AND event = 'pageview' GROUP BY path ORDER BY SUM(count) DESC LIMIT 20", (since,)):
+            print(f"{count:>8}  {path}")
+        print("\nIzvori")
+        for source, count in db.execute(
+                "SELECT source, SUM(count) FROM analytics_daily WHERE day >= ? AND event = 'pageview' GROUP BY source ORDER BY SUM(count) DESC LIMIT 20", (since,)):
+            print(f"{count:>8}  {source}")
+    finally:
+        db.close()
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = Config()
     if sys.argv[1:] == ["list"]:
         return list_leads(cfg)
+    if sys.argv[1:2] == ["report"]:
+        days = int(sys.argv[2]) if len(sys.argv) > 2 else 30
+        return report_analytics(cfg, days)
     if not cfg.smtp_ready:
         log.warning("SMTP_USER / SMTP_PASSWORD / NOTIFY_TO nisu podešeni: upiti se čuvaju, mejl se ne šalje")
     if not cfg.ip_salt:

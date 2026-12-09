@@ -161,3 +161,35 @@
     gsap.to(film, { clipPath: 'inset(0% 0% 0% 0% round 18px)', ease: 'power2.out', scrollTrigger: { trigger: film, start: 'top 85%', end: 'top 35%', scrub: 0.5 } });
   });
 })();
+
+/* ---------- zbirna analitika bez kolačića i identifikatora ---------- */
+(() => {
+  const endpoint = 'https://api.barvis-studio.dev/v1/events';
+  const lang = (document.documentElement.lang || 'sr').split('-')[0];
+  const source = (() => {
+    const tagged = new URLSearchParams(location.search).get('utm_source');
+    let value = tagged;
+    if (!value) { try { value = document.referrer ? new URL(document.referrer).hostname : 'direct'; } catch (_) { value = 'other'; } }
+    if (value === location.hostname) value = 'direct';
+    try {
+      const saved = sessionStorage.getItem('barvis-source');
+      if (!saved && value !== 'direct') sessionStorage.setItem('barvis-source', value);
+      else if (saved) value = saved;
+    } catch (_) {}
+    return String(value || 'direct').toLowerCase().replace(/[^a-z0-9.-]/g, '').slice(0, 100) || 'direct';
+  })();
+  const track = event => {
+    const body = JSON.stringify({ event, path: location.pathname, lang, source });
+    fetch(endpoint, { method: 'POST', mode: 'cors', keepalive: true,
+      headers: { 'Content-Type': 'application/json' }, body }).catch(() => {});
+  };
+  window.barvisTrack = track;
+  (window.requestIdleCallback || (fn => setTimeout(fn, 500)))(() => track('pageview'));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (/^(mailto:|tel:)|wa\.me/.test(href)) return track('contact_click');
+    if (/pokrenite-projekat|start-a-project|[?&]put=upit/.test(href)) return track('start_project');
+    if (/\/procena\/|\/estimate\/|[?&]put=procena/.test(href)) track('estimate_start');
+  });
+})();
