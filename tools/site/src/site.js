@@ -178,6 +178,7 @@
     } catch (_) {}
     return String(value || 'direct').toLowerCase().replace(/[^a-z0-9.-]/g, '').slice(0, 100) || 'direct';
   })();
+  window.barvisSource = source;
   const track = event => {
     const body = JSON.stringify({ event, path: location.pathname, lang, source });
     fetch(endpoint, { method: 'POST', mode: 'cors', keepalive: true,

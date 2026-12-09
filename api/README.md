@@ -6,6 +6,10 @@ Prima upite iz kontakt forme sa barvis-studio.dev, čuva ih u SQLite bazi i šal
 Isti mali servis vodi i zbirnu analitiku sajta. Događaji se odmah sabiraju po danu, stranici, jeziku i
 izvoru. Ne postoje kolačići, profil posetioca, puna referrer adresa, sačuvana IP adresa ili User-Agent.
 
+`crm_app.py` je privatni CRM Lite nad istom bazom: statusi, beleške, sledeća radnja, procenjena vrednost,
+analitika i CSV. Nije dostupan kroz javni Cloudflare tunel; sluša samo na localhost-u i otvara se kroz
+Tailscale Serve, koji prosleđuje provereni identitet korisnika.
+
 - Samo standardna Python biblioteka, bez paketa.
 - Upit se prvo čuva, pa tek onda šalje mejl. Ako SMTP ne radi, slanje se ponavlja na 5 minuta (do 10 pokušaja).
 - Zaštita: samo `Origin: https://barvis-studio.dev`, 5 upita po IP adresi na 10 minuta, skriveno polje za robote,
@@ -61,5 +65,23 @@ docker compose exec leads python leads_api.py report 30
 
 Izveštaj prikazuje zbir događaja, najposećenije stranice i izvore za poslednjih 30 dana. Dozvoljeni
 događaji su `pageview`, `start_project`, `estimate_start`, `contact_click` i `inquiry_success`.
+
+## CRM Lite
+
+```sh
+docker compose up -d --build leads crm
+tailscale serve --bg --https=9446 http://127.0.0.1:18100
+```
+
+CRM prihvata samo `Tailscale-User-Login` iz `CRM_ALLOWED_USER`. Direktan pristup lokalnom portu bez tog
+zaglavlja vraća 403. Upiti koji nisu postali posao brišu se 12 meseci posle poslednjeg označenog kontakta.
+
+## Backup
+
+```sh
+docker compose exec -T leads python leads_api.py backup 30
+```
+
+Komanda pravi konzistentnu SQLite kopiju u privatnom Docker volumenu i čuva poslednjih 30 kopija.
 
 Rezervna kopija: `docker compose cp leads:/data/leads.sqlite3 ./leads-$(date +%F).sqlite3`.

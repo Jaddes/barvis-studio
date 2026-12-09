@@ -204,7 +204,8 @@
     const att = $('[data-attached]');
     if (att && !att.hidden) lines.push('', $('[data-attached-text]').textContent);
     return { name: get('name'), contact: get('contact'), service: svc?.value || 'unsure', service_label: svc ? svc.nextElementSibling.textContent : '',
-      message: lines.join('\n').trim(), page: location.pathname, lang: I.lang, botcheck: get('botcheck') };
+      message: lines.join('\n').trim(), page: location.pathname, lang: I.lang,
+      source: window.barvisSource || 'direct', botcheck: get('botcheck') };
   };
   const plain = d => `${T.greeting}\n\n${d.message}\n\n${T.l_name}: ${d.name}\n${T.l_contact}: ${d.contact}\n${T.l_service}: ${d.service_label}\n`;
   const mailto = d => `mailto:${MAIL}?subject=${encodeURIComponent(T.subject + (d.service_label || T.project))}&body=${encodeURIComponent(plain(d))}`;

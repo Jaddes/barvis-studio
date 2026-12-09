@@ -135,11 +135,12 @@ X = dict(
               sections=[
                ('Ko obrađuje podatke', ['Podatke obrađuje <b>Boris Lahos</b>, fizičko lice iz Novog Sada, Srbija, koje nastupa pod imenom BARVIS Studio. Kontakt za sva pitanja o podacima: <a href="mailto:hello@barvis-studio.dev">hello@barvis-studio.dev</a>.']),
                ('Koje podatke prikupljam', ['Samo ono što sami pošaljete kroz formu za upit, procenu ili zahtev za razgovor: ime, mejl ili telefon, izabranu uslugu, poruku i opcione detalje (budžet, rok, veličina tima, šta koristite danas, željeni termin).',
-                                            'Uz upit se beleže vreme slanja, jezik i stranica sa koje je poslat. Radi zaštite od zloupotrebe čuva se skraćeni, nepovratno izmenjen otisak IP adrese (ne sama adresa) i oznaka pregledača.',
+                                            'Uz upit se beleže vreme slanja, jezik, stranica i domen izvora ili oznaka kampanje. Radi zaštite od zloupotrebe čuva se skraćeni, nepovratno izmenjen otisak IP adrese (ne sama adresa) i oznaka pregledača.',
                                              'Sajt ne koristi kolačiće za praćenje, analitiku ni oglase.',
                                              'Radi poboljšanja sajta beležim samo zbirne brojeve otvaranja stranica i ključnih radnji po danu, stranici, jeziku i domenu izvora. Ne čuvaju se IP adresa, jedinstveni identifikator, puna referrer adresa ni oznaka pregledača; zbirni podaci čuvaju se najduže 24 meseca.']),
                ('Zašto', ['Da bih vam odgovorio na upit, dogovorio razgovor i pripremio ponudu. Podatke ne koristim za reklame i ne prodajem ih.']),
                ('Koliko dugo', ['Upite čuvam <b>12 meseci od poslednjeg kontakta</b>, a zatim ih brišem. Ranije brisanje možete tražiti bilo kada.',
+                                'Obrisani upit može ostati u zaštićenoj rezervnoj kopiji još najviše 30 dana, a zatim nestaje i iz kopija.',
                                 'Ako upit preraste u poslovnu saradnju, dalja obrada i čuvanje uređuju se zasebno, prema ugovoru i zakonskim obavezama.']),
                ('Ko ima pristup', ['Pristup imam samo ja. Upit se čuva na mom serveru, a obaveštenje o novom upitu stiže mi mejlom (Gmail). Sajt je statičan i hostovan na GitHub Pages; forma šalje upit preko Cloudflare veze direktno na moj server.']),
                ('Vaša prava', ['Možete tražiti uvid u podatke, ispravku ili brisanje, kao i da prestanem da ih koristim. Pišite na <a href="mailto:hello@barvis-studio.dev">hello@barvis-studio.dev</a>; odgovaram lično.',

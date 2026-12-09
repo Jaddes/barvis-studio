@@ -134,11 +134,12 @@ X = dict(
               sections=[
                ('Who processes the data', ['The data is processed by <b>Boris Lahos</b>, a private individual from Novi Sad, Serbia, working under the name BARVIS Studio. Contact for any question about your data: <a href="mailto:hello@barvis-studio.dev">hello@barvis-studio.dev</a>.']),
                ('What I collect', ['Only what you send yourself through the enquiry, estimate or call request form: your name, email or phone, the chosen service, your message and optional details (budget, timeline, team size, current tools, preferred time).',
-                                   'Each enquiry also records the time it was sent, the language and the page it came from. To prevent abuse, a shortened, irreversibly altered fingerprint of the IP address (not the address itself) and the browser identifier are stored.',
+                                   'Each enquiry also records the time it was sent, the language, the page and the referring domain or campaign label. To prevent abuse, a shortened, irreversibly altered fingerprint of the IP address (not the address itself) and the browser identifier are stored.',
                                    'The site does not use cookies for tracking, analytics or ads.',
                                    'To improve the site, I record only aggregate counts of page views and key actions by day, page, language and referring domain. No IP address, unique identifier, full referrer URL or browser identifier is stored; aggregate data is retained for no more than 24 months.']),
                ('Why', ['To reply to your enquiry, arrange a call and prepare a quote. I do not use the data for advertising and I do not sell it.']),
                ('How long', ['Enquiries are kept for <b>12 months after the last contact</b> and then deleted. You can ask for earlier deletion at any time.',
+                             'A deleted enquiry may remain in a protected backup for up to 30 additional days, after which it is removed from the backups as well.',
                              'If an enquiry turns into a business relationship, further processing and retention are governed separately, by the contract and legal obligations.']),
                ('Who has access', ['Only I have access. Enquiries are stored on my server, and I get a notification of each new enquiry by email (Gmail). The site is static and hosted on GitHub Pages; the form sends the enquiry through a Cloudflare connection directly to my server.']),
                ('Your rights', ['You can ask to see your data, correct it or delete it, or ask me to stop using it. Write to <a href="mailto:hello@barvis-studio.dev">hello@barvis-studio.dev</a>; I reply personally.',

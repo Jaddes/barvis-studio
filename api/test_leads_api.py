@@ -191,6 +191,17 @@ class ApiTest(unittest.TestCase):
         self.req(path="/v1/events", body=EVENT)
         self.assertEqual([row["path"] for row in self.analytics_rows()], [EVENT["path"]])
 
+    def test_database_backup_is_created(self):
+        leads_api.backup_database(self.cfg, keep=2)
+        backup_dir = os.path.join(os.path.dirname(self.db), "backups")
+        backups = os.listdir(backup_dir)
+        self.assertEqual(len(backups), 1)
+        copy = sqlite3.connect(os.path.join(backup_dir, backups[0]))
+        try:
+            self.assertEqual(copy.execute("SELECT COUNT(*) FROM leads").fetchone()[0], 0)
+        finally:
+            copy.close()
+
     def test_honeypot_pretends_success_but_stores_nothing(self):
         status, body, _ = self.req(body={**GOOD, "botcheck": "http://spam"})
         self.assertEqual((status, body["success"]), (201, True))

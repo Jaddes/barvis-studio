@@ -23,6 +23,29 @@ services:
     pids_limit: 64
     networks: [leads]
 
+  crm:
+    build: .
+    image: barvis-leads:latest
+    command: ["python", "crm_app.py"]
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CRM_HOST: 127.0.0.1
+      CRM_PORT: 18100
+    volumes:
+      - leads-data:/data
+    network_mode: host
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    pids_limit: 32
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18100/healthz', timeout=4)"]
+      interval: 60s
+      timeout: 5s
   tunnel:
     image: cloudflare/cloudflared:2025.11.1
     restart: unless-stopped

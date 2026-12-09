@@ -103,6 +103,25 @@ CREATE TABLE IF NOT EXISTS analytics_daily (
 CREATE INDEX IF NOT EXISTS analytics_day ON analytics_daily (day, event);
 """
 
+LEAD_COLUMNS = {
+    "source": "TEXT",
+    "updated_at": "TEXT",
+    "last_contact_at": "TEXT",
+    "next_action_at": "TEXT",
+    "estimated_value_eur": "INTEGER",
+    "archived_at": "TEXT",
+}
+
+
+def migrate_leads(db: sqlite3.Connection) -> None:
+    """Male, ponovljive migracije za postojeću SQLite bazu bez posebnog alata."""
+    existing = {row[1] for row in db.execute("PRAGMA table_info(leads)")}
+    for name, definition in LEAD_COLUMNS.items():
+        if name not in existing:
+            db.execute(f"ALTER TABLE leads ADD COLUMN {name} {definition}")
+    db.execute("UPDATE leads SET updated_at = created_at WHERE updated_at IS NULL")
+    db.execute("UPDATE leads SET last_contact_at = created_at WHERE last_contact_at IS NULL")
+
 
 class Store:
     def __init__(self, path: str):
@@ -111,6 +130,7 @@ class Store:
         with self._conn() as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.executescript(SCHEMA)
+            migrate_leads(db)
 
     @contextmanager
     def _conn(self) -> Iterator[sqlite3.Connection]:
@@ -177,6 +197,7 @@ def validate(data: dict) -> tuple[dict, dict]:
         "message": clean(data.get("message"), 5000),
         "page": clean(data.get("page"), 200, single_line=True),
         "lang": clean(data.get("lang"), 5, single_line=True).lower(),
+        "source": clean(data.get("source"), 100, single_line=True).lower(),
     }
     errors = {}
     if len(lead["name"]) < 2:
@@ -192,6 +213,9 @@ def validate(data: dict) -> tuple[dict, dict]:
         lead["service"] = "unsure"
     if lead["lang"] not in LANGS:
         lead["lang"] = "sr"
+    if lead["source"] != "direct" and not re.fullmatch(r"[a-z0-9.-]{1,100}", lead["source"]):
+        lead["source"] = "other"
+    lead["source"] = lead["source"] or "direct"
     lead["email"] = contact if is_email else None
     lead["phone"] = contact if (is_phone and not is_email) else None
     return lead, errors
@@ -393,8 +417,11 @@ class Handler(BaseHTTPRequestHandler):
         if errors:
             return self._send(400, {"success": False, "errors": errors}, origin)
 
+        created = now()
         lead.update(
-            created_at=now(),
+            created_at=created,
+            updated_at=created,
+            last_contact_at=created,
             ip_hash=hashlib.sha256((self.cfg.ip_salt + ip).encode()).hexdigest()[:16],
             user_agent=clean(self.headers.get("User-Agent"), 300, single_line=True),
         )
@@ -450,6 +477,25 @@ def report_analytics(cfg: Config, days: int = 30) -> None:
         db.close()
 
 
+def backup_database(cfg: Config, keep: int = 30) -> None:
+    """Konzistentna SQLite kopija u /data/backups uz ograničeno zadržavanje."""
+    backup_dir = os.path.join(os.path.dirname(cfg.db_path), "backups")
+    os.makedirs(backup_dir, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    target = os.path.join(backup_dir, f"leads-{stamp}.sqlite3")
+    source = sqlite3.connect(cfg.db_path)
+    dest = sqlite3.connect(target)
+    try:
+        source.backup(dest)
+    finally:
+        dest.close(); source.close()
+    backups = sorted((os.path.join(backup_dir, name) for name in os.listdir(backup_dir)
+                      if name.startswith("leads-") and name.endswith(".sqlite3")), reverse=True)
+    for old in backups[max(1, min(keep, 365)):]:
+        os.remove(old)
+    print(target)
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = Config()
@@ -458,6 +504,9 @@ def main() -> None:
     if sys.argv[1:2] == ["report"]:
         days = int(sys.argv[2]) if len(sys.argv) > 2 else 30
         return report_analytics(cfg, days)
+    if sys.argv[1:2] == ["backup"]:
+        keep = int(sys.argv[2]) if len(sys.argv) > 2 else 30
+        return backup_database(cfg, keep)
     if not cfg.smtp_ready:
         log.warning("SMTP_USER / SMTP_PASSWORD / NOTIFY_TO nisu podešeni: upiti se čuvaju, mejl se ne šalje")
     if not cfg.ip_salt:
