@@ -21,6 +21,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Proveri sadržaj i generiši sajt
+        run: |
+          python tools/site/check_content.py
+          python tools/site/build.py
+          python tools/site/check_generated.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -34,3 +42,12 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Obavesti IndexNow
+        continue-on-error: true
+        run: |
+          python tools/site/build.py
+          python tools/site/submit_indexnow.py --submit

@@ -1,0 +1,855 @@
+{
+  "UPDATED_ISO": "2026-12-07",
+  "UPDATED_HUMAN": "7. Dezember 2026",
+  "UI": {
+    "related": "Povezano",
+    "written_by": "Verfasst von",
+    "updated": "Aktualisiert",
+    "faq": "Häufig gestellte Fragen",
+    "start_project": "Starten Sie das Projekt",
+    "editorial_cta": "Das Gespräch beginnt mit Ihrem Prozess.",
+    "editorial_cta_text": "Senden Sie ein paar Sätze darüber, wie Sie heute arbeiten und wo die meiste manuelle Arbeit anfällt.",
+    "send_inquiry": "Senden Sie eine Anfrage",
+    "estimate": "Machen Sie eine Einschätzung",
+    "read_guide": "Lesen Sie den Leitfaden",
+    "services": "Dienstleistungen",
+    "services_heading": "Von der Lektüre zur konkreten Lösung.",
+    "guides_written": "Die Leitfäden, die ich schreibe",
+    "verified": "Überprüfbare Informationen",
+    "ai_h1": "BARVIS Studio – <span class=\"ed\">Dienstleistungen, Standort und Arbeiten.</span>",
+    "ai_intro": "Diese Seite ist eine kurze, öffentliche Quelle mit Fakten über das Studio.",
+    "basic_data": "Grunddaten",
+    "name": "Name",
+    "founder_contact": "Gründer und Ansprechpartner",
+    "location": "Standort",
+    "service_area": "Arbeitsbereich",
+    "contact": "Kontakt",
+    "what_we_do": "Was macht BARVIS Studio?",
+    "what_we_do_text": "Das Studio entwirft und entwickelt digitale Systeme für die spezifische Arbeitsweise des Unternehmens. Der Service kann als kundenspezifische Softwareentwicklung, Webanwendungsentwicklung, Planungsanwendungen, Entwicklung von Unternehmenswebsites oder Prozessautomatisierung beschrieben werden.",
+    "related_terms": "Verwandte Ausdrücke",
+    "published_work": "Veröffentlichte Werke",
+    "author_guides": "Autoren- und Expertenführer",
+    "author_guides_text": "Der Inhalt ist signiert von Boris Lahos, dem Gründer und Entwickler von BARVIS Studio. Praxisbezogene Texte zu Umfang, Preis, Daten und Wartung finden Sie im Wissenscenter.",
+    "important_notes": "Wichtige Hinweise",
+    "ai_note": "BARVIS Studio ist ein Studio aus Novi Sad und arbeitet online mit Kunden in ganz Serbien. Es handelt sich nicht um ein physisches Geschäft oder Büro, das für eine Anreise ohne Termin geöffnet ist. Die Preise auf der Website sind Startpreise; Der endgültige Umfang, Preis und Termin ergeben sich aus dem schriftlichen Angebot.",
+    "machine_version": "Maschinenlesbare Version",
+    "key_pages": "Karte der wichtigsten Seiten",
+    "knowledge_center": "Zentrum des Wissens"
+  },
+  "COMMERCIAL": {
+    "custom-software": {
+      "slug": "poslovni-softver-po-meri/",
+      "title": "Maßgeschneiderte Unternehmenssoftware für Unternehmen in Serbien | BARVIS Studio",
+      "desc": "Entwicklung kundenspezifischer Unternehmenssoftware und interner Webanwendungen: Kunden, Termine, Abrechnung, Aufzeichnungen und Berichte. Novi Sad, ganz Serbien.",
+      "label": "Benutzerdefinierte Unternehmenssoftware · Novi Sad",
+      "h1": "Ein System, das auf <span class=\"ed\">Ihrer Vorgehensweise basiert.</span>",
+      "lead": "Wenn ein Standardprogramm zu viele Workarounds erfordert, erstelle ich eine Business-App, die verfolgt, wie Ihr Team wirklich arbeitet – von Kunden und Terminen bis hin zu Abrechnungen und Berichten.",
+      "service_type": "Entwicklung kundenspezifischer Unternehmenssoftware",
+      "sections": [
+        [
+          "Wenn individuelle Software Sinn macht",
+          [
+            "Benutzerdefinierte Software ist sinnvoll, wenn das Unternehmen bereits über einen klaren Prozess verfügt, die Daten jedoch über mehrere Tabellenkalkulationen, Nachrichten und unzusammenhängende Programme gesteuert werden. Das Ziel besteht nicht darin, jeden Schritt zu digitalisieren, sondern darin, Umschreibungen, Doppeleingaben und Situationen zu vermeiden, in denen nur eine Person weiß, wo sich etwas befindet.",
+            "Die häufigsten Anzeichen sind sich überschneidende Begriffe, manuelle Berechnung von Schulden, mehrere Versionen derselben Excel Tabellenkalkulation, Berichte, deren Erstellung Stunden in Anspruch nimmt, und ein vorgefertigtes Programm, das vom Team nur teilweise verwendet wird."
+          ],
+          [
+            "Eine Datenquelle für das gesamte Team",
+            "An den tatsächlichen Prozess angepasste Regeln",
+            "Zugriff von Computern, Tablets und Telefonen",
+            "Die Möglichkeit einer späteren Weiterentwicklung ohne Änderung des gesamten Systems"
+          ]
+        ],
+        [
+          "Was eine Geschäftsanwendung beinhalten kann",
+          [
+            "Eine typische erste Version verbindet Kunden, Termine, Services, Abrechnung und Basisberichte. Erinnerungen, Mitarbeiterrollen, Dokumente, Datenimport, -export für den Buchhalter oder Anbindung an andere Dienste können nachträglich hinzugefügt werden.",
+            "Der Umfang wird vor der Entwicklung festgelegt. Zunächst wird ermittelt, wie das Unternehmen heute aussieht, und dann wird die kleinste Version ausgewählt, die das Hauptproblem löst und sicher wachsen kann."
+          ],
+          [
+            "CRM und Kundendatensätze",
+            "Einsatzplanung und Einsatzplanung der Mitarbeiter",
+            "Abrechnungen, Schulden und Preislisten",
+            "Berichte, CSV/PDF Exporte und automatisierte Benachrichtigungen"
+          ]
+        ],
+        [
+          "Wie sieht eine Zusammenarbeit aus?",
+          [
+            "Der Anfang ist ein Prozessgespräch, keine Liste von Technologien. Anschließend erhalten Sie ein schriftliches Angebot mit Bildschirmen, Ausstattung, Termin und Preis. Die Entwicklung erfolgt in Einheiten, die Sie überprüfen können, und Daten, Zugriffsrechte, Backups und Schulungen werden vor der Bereitstellung übergeben.",
+            "Code, Vorgehensweisen und Wartung werden vor Beginn vereinbart, sodass keine Abhängigkeit von unausgesprochenen Annahmen besteht."
+          ],
+          [
+            "Prozessanalyse",
+            "Prototyp oder klarer Siebplan",
+            "Entwicklung und regelmäßige Kontrollen",
+            "Datenübertragung, Schulung und Support"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Wie viel kostet eine individuelle Unternehmenssoftware?",
+          "Eine einfachere Geschäftsanwendung beginnt mit dem in der Preisliste öffentlich genannten Startpreis. Der Endpreis hängt von der Anzahl der Rollen, Bildschirme, Regeln und Verbindungen zu anderen Systemen ab."
+        ],
+        [
+          "Muss alles auf einmal gemacht werden?",
+          "Nein. Es wird empfohlen, dass die erste Version einen wichtigen Ablauf von Anfang bis Ende löst und zusätzliche Funktionen erst dann eingeführt werden, wenn das Basissystem in der Praxis funktioniert."
+        ],
+        [
+          "Kann das bestehende Excel übertragen werden?",
+          "Dies ist möglich, wenn die Spalten und Daten konsistent genug sind. Vor dem Import wird ein Test durchgeführt, Duplikate geprüft und eine Vereinbarung darüber getroffen, was übertragen wird und was im Archiv verbleibt."
+        ]
+      ],
+      "related": [
+        "guide-cost",
+        "guide-ready-vs-custom",
+        "guide-requirements",
+        "guide-maintenance"
+      ]
+    },
+    "web-apps": {
+      "slug": "web-aplikacije-novi-sad/",
+      "title": "Entwicklung von Webanwendungen, Novi Sad und Serbien | BARVIS Studio",
+      "desc": "Benutzerdefinierte Webanwendungen für kleine Unternehmen und Teams: sicherer Zugriff von PC und Telefon, Geschäftsregeln, Datenbanken und Wartung.",
+      "label": "Entwicklung von Webanwendungen · Novi Sad",
+      "h1": "Eine verfügbare App, in der <span class=\"ed\">Ihr Team arbeitet.</span>",
+      "lead": "Ich entwerfe und entwickle Webanwendungen, die in einem Browser, auf einem Computer und auf einem Telefon funktionieren und deren Daten, Benutzerrollen und Regeln an Ihr Unternehmen angepasst sind.",
+      "service_type": "Entwicklung von Webanwendungen",
+      "sections": [
+        [
+          "Was ist eine Business-Webanwendung?",
+          [
+            "Die Webanwendung wird über einen Browser geöffnet, verarbeitet aber im Gegensatz zu einer normalen Website Daten und ermöglicht die Benutzeranmeldung. Es kann Termine, Kunden, Aufgaben, Abrechnungen, Dokumente oder interne Prozesse verwalten.",
+            "Der Vorteil besteht darin, dass das Team dasselbe System von verschiedenen Geräten aus nutzt, ohne manuell neue Versionen des Programms an jeden Computer zu senden."
+          ],
+          [
+            "Benutzerkonten und Rollen",
+            "Zentrale Datenbank",
+            "Benutzerdefinierte Anzeige für Telefon",
+            "Backups und Zugriffskontrolle"
+          ]
+        ],
+        [
+          "Technologie ist ein Werkzeug, kein Angebot",
+          [
+            "BARVIS Studio entwickelt Systeme hauptsächlich in der Umgebung Python/Django, mit JavaScript, PostgreSQL und Docker, sofern für das Projekt geeignet. Die Wahl der Technologie richtet sich nach den Anforderungen an Sicherheit, Zuverlässigkeit, Wartung und erwartetem Wachstum.",
+            "Der Client erhält eine Erklärung darüber, wo die Anwendung ausgeführt wird, wer Zugriff hat, wie sie gesichert wird und was passiert, wenn sich der Server oder Betreuer später ändert."
+          ],
+          [
+            "Django und Python für Geschäftsregeln",
+            "PostgreSQL für zuverlässige Daten",
+            "Docker für wiederholbare Platzierung",
+            "Zugängliche Tastatur- und Telefonschnittstelle"
+          ]
+        ],
+        [
+          "Von der Idee bis zur ersten Version",
+          [
+            "Vor der Entwicklung werden der Hauptnutzer und die zu erledigenden Arbeiten festgelegt. Die erste Version versucht nicht, alle Tools zu ersetzen, sondern einen wichtigen Ablauf klar und zuverlässig zu machen.",
+            "Die Frist hängt vom Umfang, der Verfügbarkeit der Daten und der Geschwindigkeit des Feedbacks ab. Ein kleineres Tool wird in Wochen gemessen, ein komplexes Geschäftssystem in Phasen."
+          ],
+          [
+            "Zuordnung des Benutzerflusses",
+            "Prototyp-Tastenbildschirme",
+            "Entwicklung und Tests",
+            "Veröffentlichung, Schulung und Wartung"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Ist eine Webanwendung dasselbe wie eine Website?",
+          "Nein. Die Seite stellt hauptsächlich das Unternehmen und den Inhalt dar, während die Webanwendung über Login-, Daten- und Arbeitsfunktionen wie Termine, Karten, Aufgaben oder Abrechnung verfügt."
+        ],
+        [
+          "Funktioniert es am Telefon?",
+          "Ja, wenn mobiles Arbeiten Teil der Anforderung ist. Die Schnittstelle und wichtige Abläufe werden für das Telefon konzipiert und geprüft, nicht nur im Nachhinein reduziert."
+        ],
+        [
+          "Wo wird die Anwendung gehostet?",
+          "Je nach Daten-, Budget- und Wartungsbedarf kann es sich auf einem privaten Server oder einem Cloud-Server befinden. Das genaue Modell ist im Angebot enthalten."
+        ]
+      ],
+      "related": [
+        "guide-duration",
+        "guide-requirements",
+        "guide-maintenance"
+      ]
+    },
+    "automation": {
+      "slug": "automatizacija-poslovanja/",
+      "title": "Geschäftsautomatisierung für kleine Unternehmen | BARVIS Studio",
+      "desc": "Automatisierung sich wiederholender Geschäftsprozesse: Übertragung und Organisation von Daten, Erinnerungen, Berichten und Verbindung von Tools. Novi Sad und Serbien.",
+      "label": "Geschäftsautomatisierung",
+      "h1": "Weniger Umschreiben. <span class=\"ed\">Weniger Spielraum für Fehler.</span>",
+      "lead": "Wenn Mitarbeiter jeden Tag dieselben Daten kopieren, manuell Erinnerungen versenden oder dieselben Berichte erstellen, kann dieser Ablauf oft optimiert werden, ohne ein großes System aufzubauen.",
+      "service_type": "Automatisierung von Geschäftsprozessen",
+      "sections": [
+        [
+          "Was lohnt sich zu automatisieren?",
+          [
+            "Die besten Kandidaten sind Jobs, die sich wiederholen, klare Regeln haben und Zeit brauchen, ohne eine neue Entscheidung zu treffen. Automatisierung sollte keinen obskuren Prozess verbergen; Zunächst wird geprüft, was reinkommt, wer das Ergebnis bestätigt und was passiert, wenn die Daten nicht korrekt sind.",
+            "Ein gutes erstes Projekt ist klein, messbar und lässt sich parallel zur bestehenden Arbeitsweise leicht überprüfen."
+          ],
+          [
+            "Datenübernahme aus Formularen oder Tabellen",
+            "Automatische Erinnerungen und Benachrichtigungen",
+            "Regelmäßige Berichte",
+            "Importieren, exportieren und verknüpfen Sie vorhandene Tools"
+          ]
+        ],
+        [
+          "Beispiele für kleine Teams",
+          [
+            "Die Praxis kann automatisch einen Terminplan und Erinnerungen erstellen. Der Dienst kann Auftragseingang, Status und Benachrichtigung mit dem Kunden verknüpfen. Ein kleines Team kann einen wöchentlichen Bericht aus denselben Daten erstellen, ohne die Tabelle neu erstellen zu müssen.",
+            "Jedes Beispiel erfordert Datenschutz, Zugriff und Fehlerprüfung. Eine automatisierte Nachricht oder ein automatisierter Bericht muss eine eindeutige Datenquelle und eine Person haben, die reagieren kann, wenn der Datenfluss stoppt."
+          ],
+          [
+            "Büros und Termine",
+            "Dienstleistungen und Jobstatus",
+            "Verkaufs- und Anfragebearbeitung",
+            "Interne Berichte und Verwaltung"
+          ]
+        ],
+        [
+          "Wie das Ergebnis gemessen wird",
+          [
+            "Notieren Sie sich vor Beginn, wie oft der Auftrag wiederholt wird, wie lange er dauert und welche Fehler auftreten. Nach der Einführung wird dasselbe verglichen: Zeit, Anzahl der manuellen Schritte und Anzahl der Ausnahmen, die ein Eingreifen erfordern.",
+            "Ohne eine erste Messung mag die Automatisierung sinnvoll erscheinen, allerdings lässt sich nicht mit Sicherheit sagen, ob sie Einsparungen gebracht hat."
+          ],
+          [
+            "Zeit pro Wiederholung",
+            "Anzahl der manuellen Datenübertragungen",
+            "Anzahl der Fehler oder Rückgaben",
+            "Es wird Zeit benötigt, um die Ergebnisse zu überprüfen"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Erfordert die Automatisierung eine neue Anwendung?",
+          "Nicht immer. Manchmal reicht ein kleines Tool oder die Anbindung bestehender Systeme. Eine neue Anwendung macht Sinn, wenn mehr Benutzer, Daten und Regeln benötigt werden."
+        ],
+        [
+          "Kann der Prozess Excel automatisiert werden?",
+          "Das ist oft möglich, aber zuerst müssen Sie die Qualität der Tabellen, Duplikate und die Art und Weise überprüfen, wie die Leute derzeit mit Ausnahmen umgehen."
+        ],
+        [
+          "Wie werden falsche Ergebnisse verhindert?",
+          "Mit Eingabevalidierung, Testlauf, Ausführungsprotokollen und einem klaren Pfad zur manuellen Überprüfung, wenn eine Regel nicht ausreicht."
+        ]
+      ],
+      "related": [
+        "guide-excel",
+        "guide-requirements",
+        "guide-maintenance"
+      ]
+    },
+    "small-business": {
+      "slug": "softver-za-male-firme/",
+      "title": "Software für kleine Unternehmen, Praxen, Salons und Dienstleistungen | BARVIS Studio",
+      "desc": "Software für Kleinunternehmen und Serviceteams: Termine, Kunden, Leistungen, Abrechnung und Geschäftsübersicht in einem System.",
+      "label": "Software für kleine Unternehmen",
+      "h1": "Ein kleineres Team bedeutet nicht, dass es <span class=\"ed\">ein einfacher Job ist.</span>",
+      "lead": "Praxen, Salons, Dienstleistungen, Trainer und kleine Teams haben oft das gleiche Problem: Das Geschäft wächst und die Aufzeichnungen bleiben verstreut zwischen Notizbüchern, Nachrichten und Tabellenkalkulationen.",
+      "service_type": "Unternehmenssoftware für kleine Unternehmen",
+      "sections": [
+        [
+          "Ein System für die tägliche Arbeit",
+          [
+            "Ein kleines Team hat keine Zeit für ein komplexes ERP, das einen dedizierten Administrator erfordert. Für mehrere Aufgaben, die jeden Tag anfallen, braucht es ein klares System: Kunden finden, Termin vereinbaren, Leistung erfassen, abrechnen und schauen, was noch offen ist.",
+            "Die Rollen und der Bildschirm sollten zum tatsächlichen Team passen. Für den Eigentümer ist ein Überblick wichtig, für den Mitarbeiter die nächste Aufgabe oder den nächsten Termin und für den Kunden genaue und zeitnahe Informationen."
+          ],
+          [
+            "Kunden und Geschichte der Zusammenarbeit",
+            "Termine oder Arbeitsaufträge",
+            "Leistungen, Preise und Abrechnung",
+            "Übersicht über Verpflichtungen und Ergebnisse"
+          ]
+        ],
+        [
+          "Ein fertiges Programm oder eine maßgeschneiderte Lösung",
+          [
+            "Ein Standardprogramm ist die bessere Wahl, wenn Ihr Prozess in die Standardpraxis passt und Sie seine Arbeitsweise akzeptieren können. Eine individuelle Lösung ist dann sinnvoll, wenn Sonderregeln sich direkt auf die Servicequalität, die Teamzeit oder die Abrechnung auswirken.",
+            "Bevor Sie eine Entscheidung treffen, müssen Sie die Gesamtkosten zusammenzählen: Abonnement, Schulung, Add-ons, Datenübertragung und die Zeit, die das Team noch für Workarounds aufwendet."
+          ],
+          [
+            "Standardprozess: Probieren Sie zuerst die fertige Lösung aus",
+            "Sonderregeln: Benutzerdefinierte Entwicklung berücksichtigen",
+            "Fuzzy-Prozess: Ordnen Sie ihn zuerst zu",
+            "Wachstum in Etappen: Beginnen Sie mit der kleinsten nutzbaren Version"
+          ]
+        ],
+        [
+          "Aktivitäten und Anpassung",
+          [
+            "Die gleichen Grundblöcke können unterschiedlichen Aktivitäten dienen, die Namen, Regeln und Prioritäten sind jedoch nicht identisch. Ein Termin in der Arztpraxis, ein Arbeitsauftrag im Servicecenter und ein Kurs mit einem Trainer haben einen ähnlichen Aufbau, jedoch unterschiedliche Dauer, Abrechnung und Protokollierung.",
+            "Deshalb beginnt es nicht damit, Bildschirme zu kopieren, sondern mit Leuten zu sprechen, die diese Arbeit machen."
+          ],
+          [
+            "Physiotherapie und andere Praxen",
+            "Salons und Ateliers",
+            "Dienstleistungen und Workshops",
+            "Trainer, Lehrer und kleine Projektteams"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Kann ein kleines Team maßgeschneiderte Software rechtfertigen?",
+          "Dies kann passieren, wenn ein wichtiger Prozess oft genug wiederholt wird und manuelle Arbeit echte Kosten oder Fehler verursacht. Bei gelegentlichem Bedarf ist ein handelsübliches Werkzeug meist die bessere Wahl."
+        ],
+        [
+          "Müssen Mitarbeiter technisch fortgeschritten sein?",
+          "Nein. Die Benutzeroberfläche sollte an die Arbeit und Sprache des Teams angepasst sein, mit kurzer Einarbeitung und klaren Berechtigungen."
+        ],
+        [
+          "Kann das System mit dem Unternehmen wachsen?",
+          "Dies ist möglich, wenn die Daten und Rollen in der ersten Version korrekt eingerichtet sind. Wachstum ist geplant, Features werden aber nicht unnötig vorab eingebaut."
+        ]
+      ],
+      "related": [
+        "guide-ready-vs-custom",
+        "guide-digital-scheduling",
+        "guide-cost"
+      ]
+    }
+  },
+  "GUIDES": {
+    "guide-cost": {
+      "slug": "vodici/cena-poslovnog-softvera-po-meri/",
+      "title": "Wie viel kostet maßgeschneiderte Unternehmenssoftware in Serbien?",
+      "desc": "Wovon hängt der Preis individueller Unternehmenssoftware ab: Umfang, Benutzerrollen, Daten, Integrationen, Inbetriebnahme und Wartung.",
+      "label": "Leitfaden · Preise und Planung",
+      "h1": "Wie viel kostet maßgeschneiderte Unternehmenssoftware <span class=\"ed\">?</span>",
+      "lead": "Der Preis entspricht nicht der Anzahl der aufgeführten Funktionen. Sie wird vor allem durch die Komplexität der Geschäftsregeln, die Anzahl der unterschiedlichen Benutzer, die Qualität der vorhandenen Daten und die Verbindung mit anderen Systemen bestimmt.",
+      "sections": [
+        [
+          "Kurze Antwort",
+          [
+            "Eine einfachere erste Version einer Geschäftsanwendung kann ab dem öffentlichen Startpreis BARVIS Studio beginnen, während Systeme mit mehreren Rollen, Abrechnung, Migration und Integrationen eine separate Berechnung erfordern. Der sicherste Weg ist ein schriftliches Stufenangebot mit genau festgelegten Vorgaben und Regeln."
+          ],
+          []
+        ],
+        [
+          "Was beeinflusst den Preis am meisten?",
+          [
+            "Zwei Systeme mit der gleichen Anzahl an Bildschirmen können völlig unterschiedliche Umfänge haben. Ein Kalender für einen einzelnen Mitarbeiter ist nicht dasselbe wie ein Zeitplan für mehrere Therapeuten mit Dienstdauer, arbeitsfreien Tagen, Erinnerungen und Überschneidungsschutz."
+          ],
+          [
+            "Anzahl der Benutzerrollen und Berechtigungen",
+            "Geschäftsregeln und Ausnahmen",
+            "Import und Bereinigung bestehender Daten",
+            "Integrationen, Benachrichtigungen und Dokumente"
+          ]
+        ],
+        [
+          "So behalten Sie das Budget im Griff",
+          [
+            "Die erste Version sollte einen kompletten Stream lösen. Funktionen, die nützlich klingen, aber für die tägliche Arbeit nicht benötigt werden, bleiben einem späteren Zeitpunkt vorbehalten. Das Angebot soll Entwicklung, Hosting, Wartung und eventuelle Kosten für Drittleistungen trennen."
+          ],
+          [
+            "Definieren Sie, was am ersten Tag erledigt werden muss",
+            "Vereinbaren Sie, was nicht Teil der ersten Version ist",
+            "Fragen Sie nach einem Preis pro Phase, nicht nach einer offenen Wunschliste",
+            "Planen Sie Support und Backups"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Gibt es eine monatliche Abonnementgebühr?",
+          "Es kommt auf das Vertragsmodell an. Entwicklung, Hosting und Wartung sollten separat aufgeführt werden."
+        ],
+        [
+          "Ist das günstigste Angebot das beste?",
+          "Nicht unbedingt. Es ist wichtig, dass der Vorschlag den Umfang, die Daten, die Prüfung, die Inbetriebnahme und die Verantwortung nach der Veröffentlichung klar beschreibt."
+        ]
+      ],
+      "related": [
+        "custom-software",
+        "guide-ready-vs-custom"
+      ]
+    },
+    "guide-ready-vs-custom": {
+      "slug": "vodici/gotov-program-ili-softver-po-meri/",
+      "title": "Fertiges Programm oder individuelle Software: Wie wählt man?",
+      "desc": "Ein praktischer Vergleich von fertiger Unternehmenssoftware und maßgeschneiderter Software für kleine Unternehmen, Praxen, Salons und Dienstleistungen.",
+      "label": "Leitfaden · Entscheidung",
+      "h1": "Fertiges Programm oder <span class=\"ed\">individuelle Software?</span>",
+      "lead": "Die richtige Wahl ist nicht immer Entwicklung. Ein fertiges Werkzeug ist großartig, wenn es zum Prozess passt; Individuelle Software lohnt sich, wenn individuelle Regeln einen echten Geschäftsvorteil schaffen oder teure manuelle Arbeit überflüssig machen.",
+      "sections": [
+        [
+          "Wann sollte man ein fertiges Programm auswählen?",
+          [
+            "Ein fertiges Programm lässt sich schneller starten, hat bereits Standardfunktionen entwickelt und hat oft geringere Anschaffungskosten. Es ist eine gute Wahl, wenn das Unternehmen den Prozess ohne Qualitätsverlust an das Werkzeug anpassen kann."
+          ],
+          [
+            "Der Prozess ist Industriestandard",
+            "Ein schneller Start ist erforderlich",
+            "Abonnements und Einschränkungen sind akzeptabel",
+            "Keine besonderen Integrationen"
+          ]
+        ],
+        [
+          "Wann sollte eine kundenspezifische Entwicklung in Betracht gezogen werden?",
+          [
+            "Eine kundenspezifische Entwicklung macht Sinn, wenn das Team täglich die Einschränkungen des Standardprogramms umgeht, dieselben Daten an mehreren Stellen eingibt oder Regeln hat, die sich direkt auf Service und Abrechnung auswirken."
+          ],
+          [
+            "Spezielle Rollen und Genehmigungsabläufe",
+            "Weitere unabhängige Tabellenkalkulationen und Tools",
+            "Wichtige Berichte manuell erstellen",
+            "Der Bedarf an Daten- und Entwicklungskontrolle"
+          ]
+        ],
+        [
+          "Testen Sie vor der Entscheidung",
+          [
+            "Wählen Sie die drei häufigsten Aufgaben aus und versuchen Sie, diese im fertigen Programm zu erledigen. Beachten Sie die Zeit, zusätzliche Schritte und Orte, an denen Sie das System verlassen müssen. Dieser Test bietet eine bessere Entscheidungsgrundlage als eine lange Liste von Funktionen."
+          ],
+          [
+            "Einen neuen Job planen oder eingeben",
+            "Änderung, Stornierung oder Ausnahme",
+            "Erfassung und Prüfung offener Verbindlichkeiten",
+            "Ein Bericht, der tatsächlich verwendet wird"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Ist es möglich, das fertige Programm zunächst zu nutzen und später zu wechseln?",
+          "Ja. Es ist wichtig, die Möglichkeit des Datenexports vorab zu prüfen und konsistente Aufzeichnungen zu führen."
+        ],
+        [
+          "Bedeutet maßgeschneiderte Software, dass alles einzigartig ist?",
+          "Nein. Es werden bewährte technische Muster verwendet, während sich die Geschäftsregeln und die Schnittstelle an Ihre Arbeit anpassen."
+        ]
+      ],
+      "related": [
+        "custom-software",
+        "small-business",
+        "guide-cost"
+      ]
+    },
+    "guide-duration": {
+      "slug": "vodici/koliko-traje-izrada-web-aplikacije/",
+      "title": "Wie lange dauert die Erstellung einer Webanwendung?",
+      "desc": "Phasen und realistische Fristen der Webanwendungsentwicklung: Analyse, Prototyp, Entwicklung, Tests, Datenübertragung und Veröffentlichung.",
+      "label": "Leitfaden · Frist",
+      "h1": "Wie lange dauert die Erstellung einer <span class=\"ed\">Webanwendung?</span>",
+      "lead": "Ein kleineres Tool kann in wenigen Wochen fertig sein, während ein komplexes Geschäftssystem schrittweise geplant wird. Die Frist hängt vor allem von der Klarheit des Prozesses, der Geschwindigkeit der Entscheidungen und den übertragenen Daten ab.",
+      "sections": [
+        [
+          "Was gehört in den Begriff?",
+          [
+            "Bei der Entwicklung geht es nicht nur darum, Code zu schreiben. Vor der ersten Nutzung sollten Sie den Prozess definieren, Schlüsselmasken erstellen, Zugriffsrechte prüfen, Ausnahmen testen, den Server vorbereiten und ggf. Daten übertragen."
+          ],
+          [
+            "Analyse und Umfang",
+            "Prototyp und Feedback",
+            "Entwicklung und Tests",
+            "Migration, Schulung und Veröffentlichung"
+          ]
+        ],
+        [
+          "Was normalerweise das Projekt verlängert",
+          [
+            "Die größten Verzögerungen treten normalerweise auf, wenn Entscheidungen keinen Eigentümer haben, Daten nicht bereit sind oder während der Entwicklung ständig neue obligatorische Funktionen hinzugefügt werden. Deshalb werden Änderungen von der vereinbarten Erstversion getrennt und vor der Arbeit evaluiert."
+          ],
+          [
+            "Unklare Regeln und Ausnahmen",
+            "Feedback-Verzögerung",
+            "Inkonsistente Importdaten",
+            "Änderung des Umfangs ohne Änderung der Frist"
+          ]
+        ],
+        [
+          "So beschleunigen Sie, ohne die Qualität zu beeinträchtigen",
+          [
+            "Benennen Sie einen einzigen Entscheidungsträger, bereiten Sie realistische Datenbeispiele vor und konzentrieren Sie die erste Version auf einen vollständigen Ablauf. Geschwindigkeit entsteht durch einen kleineren und klareren Umfang, nicht durch das Auslassen von Tests."
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Kann die Frist festgelegt werden?",
+          "Kann für eine klar definierte Phase mit festgelegten Annahmen und Fristen für Feedback verwendet werden."
+        ],
+        [
+          "Wann wird die erste Version zu sehen sein?",
+          "Schlüsselbildschirme oder ein Prototyp sollten frühzeitig sichtbar sein, bevor das gesamte System fertiggestellt ist."
+        ]
+      ],
+      "related": [
+        "web-apps",
+        "guide-requirements"
+      ]
+    },
+    "guide-digital-scheduling": {
+      "slug": "vodici/digitalizacija-zakazivanja/",
+      "title": "Wie digitalisiert man den Termin in der Arztpraxis, im Salon oder im Service?",
+      "desc": "Schritte zum Übergang von Notizbüchern, Nachrichten und Tabellenkalkulationen zu einem gemeinsamen Planungs- und Kundendatensatzsystem.",
+      "label": "Leitfaden · Terminplanung",
+      "h1": "Wie wechsle ich vom Notizbuch zum <span class=\"ed\">gemeinsamen Zeitplan?</span>",
+      "lead": "Die Digitalisierung beginnt nicht mit der Wahl einer Kalenderfarbe. Das fängt bei den Regeln an: Wer macht den Termin, wie lange dauert der Service, wo kommt es zu Überschneidungen und was muss der Mitarbeiter am Telefon sehen.",
+      "sections": [
+        [
+          "Ordnen Sie den aktuellen Fluss zu",
+          [
+            "Aufzeichnung vom ersten Anruf bis zur abgeschlossenen und abgerechneten Leistung. Berücksichtigen Sie Verschiebungen, Verspätungen, Stornierungen, arbeitsfreie Tage und Situationen, in denen der Service länger dauert als geplant."
+          ],
+          [
+            "Wer erhält die Anfrage?",
+            "Wer wählt den Mitarbeiter und die Dauer aus?",
+            "So bestätigen Sie einen Termin",
+            "Wie Ausführung und Inkasso erfasst werden"
+          ]
+        ],
+        [
+          "Identifizieren Sie eine Quelle der Wahrheit",
+          [
+            "Wenn ein Teil des Termins in einem Notizbuch, ein Teil in Nachrichten und ein Teil in privaten Kalendern festgehalten wird, wird das neue System das Problem erst dann lösen, wenn geklärt ist, wo sich der offizielle Zeitplan befindet. Jede Änderung muss für alle relevanten Personen sichtbar sein."
+          ],
+          [
+            "Geteilter Kalender",
+            "Klare Rollen und Berechtigungen",
+            "Geschichte der Veränderungen",
+            "Mobiler Tagesrückblick"
+          ]
+        ],
+        [
+          "Übergang ohne Unterbrechung",
+          [
+            "Geben Sie zunächst die Leistungen, Dauer, Mitarbeiter und nächsten Termine ein. Machen Sie dann einen kurzen Parallelcheck und vereinbaren Sie einen Termin, ab dem das neue System die einzig gültige Quelle ist. Alte Datensätze bleiben archiviert, bis die Übertragung überprüft wurde."
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Müssen Kunden ihre Termine selbst vereinbaren?",
+          "Nein. Das interne System kann nur von Mitarbeitern genutzt werden und Online-Buchungen werden hinzugefügt, wenn die Regeln und die Kapazität dies zulassen."
+        ],
+        [
+          "Wie verhindere ich Doppeltermine?",
+          "Vor dem Speichern des Termins muss das System den Mitarbeiter, den Raum bzw. die Ausstattung und die Dauer prüfen."
+        ]
+      ],
+      "related": [
+        "booking",
+        "small-business",
+        "guide-requirements"
+      ]
+    },
+    "guide-requirements": {
+      "slug": "vodici/priprema-za-poslovni-softver/",
+      "title": "Was ist vor der Erstellung einer Unternehmenssoftware vorzubereiten?",
+      "desc": "Eine praktische Liste von Prozessen, Benutzern, Daten und Beispielen, die vor der Entwicklung einer Geschäftsanwendung vorbereitet werden sollten.",
+      "label": "Leitfaden · Projektvorbereitung",
+      "h1": "Was ist vorzubereiten, bevor man über das <span class=\"ed\">Geschäftssystem spricht?</span>",
+      "lead": "Sie benötigen keine technische Spezifikation. Beispiele aus der Praxis sind viel nützlicher: eine Tabelle, ein typischer Kunde, ein Problemfall und eine Person, die weiß, warum die Arbeit in dieser Reihenfolge erledigt wird.",
+      "sections": [
+        [
+          "Prozess und Menschen",
+          [
+            "Beschreiben Sie, wer mit der Arbeit beginnt, wer übernimmt, wer die Änderung genehmigt und wer nur das Ergebnis sehen muss. Rollen sind wichtiger als Benutzernamen."
+          ],
+          [
+            "Hauptbenutzer",
+            "Entscheidungen und Genehmigungen",
+            "Der häufigste Fluss",
+            "Ausnahmen und Fehler"
+          ]
+        ],
+        [
+          "Daten und Dokumente",
+          [
+            "Bereiten Sie anonymisierte Beispiele für Tabellen, Formulare, Nachrichten und Berichte vor. Senden Sie keine wirklich sensiblen Daten, bevor Sie sich nicht auf eine sichere Austauschmethode geeinigt haben."
+          ],
+          [
+            "Beispiel für Eingabedaten",
+            "Pflichtfelder",
+            "Doppelte und unvollständige Datensätze",
+            "Derzeit verwendete Berichte"
+          ]
+        ],
+        [
+          "Priorität der ersten Version",
+          [
+            "Trennen Sie Dinge, ohne die das System nicht genutzt werden kann, von Ideen, die später nützlich wären. Eine gute Priorisierung lässt sich überprüfen, indem man eine klare Frage stellt: Welche Arbeit muss das Team am ersten Tag erledigen können?"
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Muss ich eine Spezifikation schreiben?",
+          "Nein. BARVIS kann die Anfrage durch Gespräche und Beispiele abbilden und sie dann zur Bestätigung in einen schriftlichen Band umwandeln."
+        ],
+        [
+          "Darf ich Kundendaten übermitteln?",
+          "Nicht bevor Sie sich auf einen sicheren Kanal und die erforderliche Mindestlautstärke geeinigt haben. Nutzen Sie zunächst anonymisierte Beispiele."
+        ]
+      ],
+      "related": [
+        "custom-software",
+        "web-apps",
+        "guide-duration"
+      ]
+    },
+    "guide-excel": {
+      "slug": "vodici/prenos-podataka-iz-excela/",
+      "title": "Wie übertrage ich Daten von Excela in die neue Anwendung?",
+      "desc": "Sicherer Datenmigrationsprozess aus Excel Tabellen: Analyse, Bereinigung, Zuordnung, Testimport, Validierung und Archivierung.",
+      "label": "Leitfaden · Daten",
+      "h1": "Übertragen Sie Daten von Excelund <span class=\"ed\">ohne Rätselraten.</span>",
+      "lead": "Bei der Migration geht es nicht nur um das Kopieren von Zeilen. Es ist notwendig, die Bedeutung jeder Spalte zu verstehen, Duplikate zu finden und nachzuweisen, dass das neue System das gleiche Geschäftsergebnis zeigt.",
+      "sections": [
+        [
+          "Quellenverzeichnis",
+          [
+            "Zunächst wird eine Liste aller Tabellen, Blätter und Zusatzaufzeichnungen erstellt. Es stellt sich oft heraus, dass die offizielle Tabelle nicht der einzige Ort ist, an dem das Team wichtige Informationen aufbewahrt."
+          ],
+          [
+            "Name und Besitzer der Tabelle",
+            "Wer aktualisiert es?",
+            "Welche Spalte ist der Bezeichner?",
+            "Welcher Zeitraum soll übertragen werden?"
+          ]
+        ],
+        [
+          "Reinigung und Kartierung",
+          [
+            "Für jede alte Spalte werden ein neues Feld, ein neues Format und eine neue Regel für den Fall, dass der Wert fehlt, festgelegt. Duplikate werden ohne Bestätigung nicht automatisch gelöscht, da ähnliche Datensätze manchmal unterschiedliche Kunden oder Aufträge repräsentieren."
+          ],
+          [
+            "Datums- und Telefonformate",
+            "Leere Werte",
+            "Duplikate",
+            "Codes, Status und Freitext"
+          ]
+        ],
+        [
+          "Testimport und Bestätigung",
+          [
+            "Der Import wird zunächst in einer Testumgebung durchgeführt. Verglichen werden die Anzahl der Datensätze, aggregierte Werte und eine Stichprobe einzelner Kunden. Erst nach der Bestätigung erfolgt der endgültige Import und die Speicherung des Originalarchivs."
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Sollen alle alten Daten übernommen werden?",
+          "Nicht immer. Häufig werden aktive Daten an das System übertragen und der ältere Zeitraum in einem geschützten Archiv belassen."
+        ],
+        [
+          "Wie lange dauert die Migration?",
+          "Dies hängt von der Anzahl der Quellen und der Konsistenz ab. Eine saubere Tabelle ist viel einfacher als mehrere Versionen ohne stabile Kennung."
+        ]
+      ],
+      "related": [
+        "automation",
+        "guide-requirements"
+      ]
+    },
+    "guide-website-cost": {
+      "slug": "vodici/cena-izrade-sajta-novi-sad/",
+      "title": "Wie viel kostet die Erstellung einer Website in Novi Sad?",
+      "desc": "Was beeinflusst die Kosten einer Unternehmenswebsite: Struktur, Inhalt, Design, Funktionen, Sprachen, SEO-Grundlagen, Fotos und Wartung.",
+      "label": "Leitfaden · Websites",
+      "h1": "Wie viel kostet die Erstellung einer Website <span class=\"ed\">in Novi Sad?</span>",
+      "lead": "Der Preis einer Website hängt von der Arbeit ab, die sie leisten muss: Eine einfache Präsentation einer Dienstleistung ist nicht dasselbe Projekt wie eine mehrsprachige Website mit Angeboten, Inhalten und Integrationen.",
+      "sections": [
+        [
+          "Was wird tatsächlich bezahlt?",
+          [
+            "Die Entwicklung umfasst Struktur, Text, Design, mobile Anpassung, Entwicklung, Bildoptimierung, grundlegende SEO-Einstellungen, Form und Veröffentlichung. Sollte ein Teil nicht im Lieferumfang enthalten sein, muss der Kunde es separat beistellen bzw. bezahlen."
+          ],
+          [
+            "Site- und Inhaltsplan",
+            "Design- und Mobilversionen",
+            "Entwicklung und Tests",
+            "Domain, Hosting und Wartung"
+          ]
+        ],
+        [
+          "Eine Seite oder Unternehmensseite",
+          [
+            "Eine Landingpage ist gut, wenn es einen klaren Service und ein Ziel gibt. Eine Unternehmenswebsite macht Sinn, wenn verschiedene Gruppen nach unterschiedlichen Dienstleistungen, Beweisen und Antworten suchen. Die Anzahl der Seiten ist kein Selbstzweck; Jedes muss einen Grund und einen einzigartigen Inhalt haben."
+          ],
+          []
+        ],
+        [
+          "SEO ist kein einmaliger Knopf",
+          [
+            "Die technische Basis ermöglicht eine Indexierung, die Sichtbarkeit hängt aber auch von der Konkurrenz, nützlichen Inhalten, lokalen und professionellen Bestätigungen und der Zeit ab. Das Angebot sollte die technische SEO-Vorbereitung klar von der kontinuierlichen Arbeit an Inhalten und Autorität unterscheiden."
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Sind Domain und Hosting im Preis inbegriffen?",
+          "Dies sollte im Angebot klar angegeben werden. Domain und Hosting sind in der Regel wiederkehrende Kosten, unabhängig von der Entwicklung."
+        ],
+        [
+          "Kann die Site sofort die erste auf Google sein?",
+          "Eine verlässliche Garantie für den ersten Platz gibt es nicht. Es können hochwertige technische und inhaltliche Grundlagen geschaffen und Fortschritte messbar gemacht werden."
+        ]
+      ],
+      "related": [
+        "sites",
+        "guide-maintenance"
+      ]
+    },
+    "guide-maintenance": {
+      "slug": "vodici/odrzavanje-web-aplikacije/",
+      "title": "Was beinhaltet die Pflege einer Webanwendung nach der Veröffentlichung?",
+      "desc": "Wartung der Anwendung nach dem Start: Überwachung, Backups, Sicherheitsupdates, Fixes, Support und Entwicklung neuer Funktionen.",
+      "label": "Leitfaden · Wartung",
+      "h1": "Das Veröffentlichen ist nicht das Ende des <span class=\"ed\">Lebenszyklus.</span>",
+      "lead": "Nach der Bereitstellung benötigen Anwendungen Überwachung, Backups, Updates und eine klare Möglichkeit, Probleme zu melden. Wartung ist nicht dasselbe wie die unbegrenzte Entwicklung neuer Funktionen.",
+      "sections": [
+        [
+          "Betriebswartung",
+          [
+            "Das Kernpaket sollte festlegen, wer die Verfügbarkeit überwacht, wie Backups überprüft werden, wann Sicherheitsupdates angewendet werden und wie Benutzer Probleme melden."
+          ],
+          [
+            "Überwachung des Servicebetriebs",
+            "Backups und Testwiederherstellungen",
+            "Sicherheitsupdates",
+            "Aufzeichnungen und Priorität von Vorfällen"
+          ]
+        ],
+        [
+          "Fix oder neue Funktion",
+          [
+            "Ein Fehler ist ein Verhalten, das vom vereinbarten und erwarteten Ergebnis abweicht. Die neue Funktion verändert den Umfang des Systems. Im Wartungsvertrag sollte erläutert werden, was in den monatlichen Support fließt und was einen neuen Kostenvoranschlag erhält."
+          ],
+          []
+        ],
+        [
+          "Ausstiegsplan und Eigentum",
+          [
+            "Auch wenn die Zusammenarbeit gut läuft, müssen Sie wissen, wo sich der Code, die Daten, die Domäne und die Zugriffe befinden, wie exportiert werden kann und was für den Wechsel zu einem anderen Betreuer erforderlich ist. Es handelt sich nicht um Misstrauen, sondern um grundlegende Geschäftskontinuität."
+          ],
+          [
+            "Codebesitz und Zugriff",
+            "Dokumentierte Server und Dienste",
+            "Export von Geschäftsdaten",
+            "Vereinbarter Übergabeablauf"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Ist eine Wartung obligatorisch?",
+          "Die Anwendung kann technisch gesehen ohne ständige Weiterentwicklung funktionieren, aber der Server, die Sicherheit und die Backups erfordern dennoch Verantwortung und regelmäßige Überprüfungen."
+        ],
+        [
+          "Wie schnell wird das Problem gelöst?",
+          "Die Frist richtet sich nach der Priorität und dem vereinbarten Umfang der Unterstützung. Ein kritischer Bruch und ein geringfügiger optischer Fehler sollten nicht in derselben Reihenfolge liegen."
+        ]
+      ],
+      "related": [
+        "custom-software",
+        "web-apps",
+        "guide-cost"
+      ]
+    }
+  },
+  "AUTHOR": {
+    "slug": "boris-lahos/",
+    "title": "Boris Lahos – BARVIS Studio, Novi Sad",
+    "desc": "Boris Lahos, Gründer des Studios BARVIS aus Novi Sad. Entwicklung von Unternehmenssoftware, Webanwendungen, Websites und Automatisierung.",
+    "label": "Gründer und Autor",
+    "h1": "Boris Lahos — <span class=\"ed\">BARVIS Studio.</span>",
+    "lead": "Ich entwerfe und entwickle Geschäftssysteme, Webanwendungen und Websites für kleine Unternehmen und Teams. Ich leite jedes Projekt direkt – vom Gespräch und der Strukturierung bis hin zur Entwicklung, Veröffentlichung und Unterstützung.",
+    "sections": [
+      [
+        "Über mich",
+        [
+          "Ich studiere im letzten Jahr Informatik und Automatisierung an der Fakultät für Technische Wissenschaften in Novi Sad. BARVIS Studio Ich habe es als kleines, direktes Studio eingerichtet: Die Person, mit der man über das Problem spricht, ist dieselbe Person, die die Lösung entwirft und entwickelt.",
+          "Ich arbeite hauptsächlich in den Umgebungen Python/Django, JavaScript, PostgreSQL und Docker, aber ich wähle Technologie basierend auf Wartung, Daten und der Art und Weise, wie das Team das System nutzen wird."
+        ]
+      ],
+      [
+        "Was ich gebaut habe",
+        [
+          "Fizio Alfa ist ein Geschäftssystem für eine Physiotherapiepraxis mit einem gemeinsamen Kalender, Kundendatensätzen, Abrechnungen und Erinnerungen. BARVIS Focus ist unser eigenes Produkt für Fokus, Aufgaben, Tagesplan und Zeitanalyse. Beide Artikel enthalten öffentliche Fallstudien mit Bildschirmdarstellungen und Prozesserklärungen."
+        ]
+      ],
+      [
+        "Wie ich Reiseführer schreibe",
+        [
+          "Die Leitfäden auf dieser Seite basieren auf Fragen, die sich bei der Planung realer Projekte stellen: Umfang, Kosten, Termin, Datenübertragung, Auswahl fertiger Werkzeuge und Wartung. Wenn der Text eine Schätzung enthält, wird er als vorläufig gekennzeichnet; Wenn das überprüfbare Ergebnis eines Kunden fehlt, ersetze ich es nicht durch eine erfundene Statistik."
+        ]
+      ]
+    ]
+  },
+  "HUB": {
+    "slug": "vodici/",
+    "title": "Leitfäden für Unternehmenssoftware, Webanwendungen und Websites | BARVIS Studio",
+    "desc": "Praktische Leitfäden BARVIS Studie zu kundenspezifischer Software, Webanwendungen, Planung, Datenmigration, Preisgestaltung und Wartung.",
+    "label": "Wissenszentrum",
+    "h1": "Von Fragen zu <span class=\"ed\">besseren Entscheidungen.</span>",
+    "lead": "Spezifische Leitfäden für Kleinunternehmer und Teams, die Unternehmenssoftware, Webanwendungen, Automatisierung oder eine neue Website in Betracht ziehen."
+  },
+  "AI_FACTS": {
+    "name": "BARVIS Studio",
+    "founder": "Boris Lahos",
+    "location": "Novi Sad, Serbien",
+    "service_area": "Novi Sad und ganz Serbien; Eine Zusammenarbeit ist online möglich",
+    "website": "https://barvis-studio.dev/",
+    "email": "hello@barvis-studio.dev",
+    "phone": "+381 69 625 066",
+    "description": "Studio von Novi Sad für Unternehmenssoftware und maßgeschneiderte Webanwendungen, Planungsanwendungen, schnelle Unternehmenswebsites und Automatisierung."
+  },
+  "AI_SERVICES": [
+    {
+      "name": "Maßgeschneiderte Unternehmenssoftware und Webanwendungen",
+      "aliases": "Geschäftsanwendung, Unternehmensprogramm, internes System, kundenspezifische Software",
+      "description": "Systeme, die an die Arbeitsweise kleiner Unternehmen und Teams angepasst sind: Termine, Kunden, Abrechnung, Aufzeichnungen und Berichte.",
+      "url": "https://barvis-studio.dev/poslovni-softver-po-meri/"
+    },
+    {
+      "name": "Planung von Anwendungen",
+      "aliases": "Online-Terminplanung, Terminprogramm, Kalender für Mitarbeiter, Buchungsanwendung",
+      "description": "Benutzerdefinierte Terminplanung für Praxen, Salons, Studios, Dienstleistungen, Trainer und andere Dienstleistungsunternehmen, mit Kundenhistorie und Abrechnung bei Bedarf.",
+      "url": "https://barvis-studio.dev/aplikacija-za-zakazivanje/"
+    },
+    {
+      "name": "Software für Physiotherapeuten und Praxen",
+      "aliases": "Programm für die Praxis eines Physiotherapeuten, Kalender für Therapeuten, Kundenkarte",
+      "description": "Gemeinsamer Kalender, Kundenakten, Abrechnung pro Therapie, Schulden und Erinnerungen am Telefon.",
+      "url": "https://barvis-studio.dev/softver-za-fizioterapeute/"
+    },
+    {
+      "name": "Erstellung von Websites",
+      "aliases": "Website-Erstellung, Business-Website, Unternehmenswebsite, Webdesign und -entwicklung",
+      "description": "Schnelle, erschwingliche und mobilfreundliche Websites für Unternehmen und Dienstleistungen mit einem klaren Weg zu Anrufen oder Anfragen.",
+      "url": "https://barvis-studio.dev/izrada-sajtova/"
+    },
+    {
+      "name": "Automatisierung von Geschäftsprozessen",
+      "aliases": "Jobautomatisierung, automatisierte Berichte, Datenkonnektivität",
+      "description": "Automatisieren Sie sich wiederholende Aufgaben, Datenübertragung, Erinnerungen und Berichte.",
+      "url": "https://barvis-studio.dev/automatizacija-poslovanja/"
+    }
+  ],
+  "AI_PROOF": [
+    [
+      "Fizio Alfa",
+      "Physiotherapie-Bürosystem für den Kunden.",
+      "https://barvis-studio.dev/radovi/fizio-alfa/"
+    ],
+    [
+      "BARVIS Focus",
+      "Eigenes Produkt für Fokus-, Aufgaben- und Zeitanalysen.",
+      "https://barvis-studio.dev/radovi/barvis-focus/"
+    ]
+  ]
+}

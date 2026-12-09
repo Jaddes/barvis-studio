@@ -1,0 +1,855 @@
+{
+  "UPDATED_ISO": "2026-12-07",
+  "UPDATED_HUMAN": "2026. december 7",
+  "UI": {
+    "related": "Povezano",
+    "written_by": "Írta",
+    "updated": "Frissítve",
+    "faq": "Gyakran ismételt kérdések",
+    "start_project": "Indítsa el a projektet",
+    "editorial_cta": "A beszélgetés a folyamatoddal kezdődik.",
+    "editorial_cta_text": "Küldjön néhány mondatot arról, hogyan dolgozik ma, és hol történik a legtöbb kézi munka.",
+    "send_inquiry": "Küldj egy érdeklődést",
+    "estimate": "Készítsen értékelést",
+    "read_guide": "Olvassa el az útmutatót",
+    "services": "Szolgáltatások",
+    "services_heading": "Az olvasástól a konkrét megoldásig.",
+    "guides_written": "Az általam írt útmutatók",
+    "verified": "Ellenőrizhető információ",
+    "ai_h1": "BARVIS Studio — <span class=\"ed\">szolgáltatások, helyszín és munkák.</span>",
+    "ai_intro": "Ez az oldal a stúdióval kapcsolatos tények rövid, nyilvános forrása.",
+    "basic_data": "Alapadatok",
+    "name": "Név",
+    "founder_contact": "Alapító és kapcsolattartó",
+    "location": "Helyszín",
+    "service_area": "Munkaterület",
+    "contact": "Kapcsolatfelvétel",
+    "what_we_do": "Mit csinál BARVIS Studio",
+    "what_we_do_text": "A stúdió a cég sajátos munkamódszeréhez igazodó digitális rendszereket tervez és fejleszt. A szolgáltatás leírható: egyedi szoftverfejlesztés, webalkalmazás-fejlesztés, ütemező alkalmazások, üzleti weboldal-fejlesztés vagy folyamatautomatizálás.",
+    "related_terms": "Kapcsolódó kifejezések",
+    "published_work": "Megjelent munkák",
+    "author_guides": "Szerzői és szakmai útmutatók",
+    "author_guides_text": "A tartalmat Boris Lahos, a BARVIS Studio alapítója és fejlesztője írta alá. A tudásközpontban gyakorlati szövegek találhatók a terjedelemről, az árakról, az adatokról és a karbantartásról.",
+    "important_notes": "Fontos megjegyzések",
+    "ai_note": "BARVIS Studio egy újvidéki stúdió, és Szerbia szerte online dolgozik ügyfelekkel. Ez nem egy fizikai üzlet vagy iroda, amely előzetes egyeztetés nélkül nyitva tart. A weboldalon feltüntetett árak kikiáltási árak; a végleges terjedelem, az ár és a határidő az írásos ajánlatban kerül meghatározásra.",
+    "machine_version": "Géppel olvasható változat",
+    "key_pages": "A legfontosabb oldalak térképe",
+    "knowledge_center": "tudás központja"
+  },
+  "COMMERCIAL": {
+    "custom-software": {
+      "slug": "poslovni-softver-po-meri/",
+      "title": "Testre szabott üzleti szoftverek szerbiai cégek számára | BARVIS Studio",
+      "desc": "Személyre szabott üzleti szoftverek és belső webes alkalmazások fejlesztése: kliensek, találkozók, számlázás, nyilvántartások és jelentések. Novi Sad, egész Szerbia.",
+      "label": "Egyéni üzleti szoftver · Novi Sad",
+      "h1": "Egy rendszer, amely <span class=\"ed\">az Ön munkamódszerére épül.</span>",
+      "lead": "Ha egy készprogram túl sok megkerülő megoldást igényel, készítek egy üzleti alkalmazást, amely nyomon követi a csapat tényleges működését – az ügyfelektől és a találkozóktól a számlázásig és a jelentésekig.",
+      "service_type": "Egyedi üzleti szoftverfejlesztés",
+      "sections": [
+        [
+          "Amikor az egyedi szoftvernek van értelme",
+          [
+            "Az egyedi szoftvereknek akkor van értelme, ha a vállalkozásnak már világos folyamata van, de az adatok több táblázaton, üzeneten és szétválasztott programokon keresztül jutnak el. A cél nem minden lépés digitalizálása, hanem az átírások, a dupla bejegyzések és az olyan helyzetek kiküszöbölése, amikor csak egy ember tudja, hol van valami.",
+            "A leggyakoribb jelzések az egymást átfedő feltételek, a tartozások kézi kiszámítása, ugyanannak a Excel táblázatnak a több verziója, a jelentések, amelyek összeállítása órákig tart, és egy kész program, amelyet csak részben használ a csapat."
+          ],
+          [
+            "Egy adatforrás az egész csapat számára",
+            "A tényleges folyamathoz igazított szabályok",
+            "Hozzáférés számítógépről, táblagépről és telefonról",
+            "A későbbi fejlesztés lehetősége a teljes rendszer megváltoztatása nélkül"
+          ]
+        ],
+        [
+          "Mit tartalmazhat egy üzleti alkalmazás",
+          [
+            "Egy tipikus első verzió összekapcsolja az ügyfeleket, a találkozókat, a szolgáltatásokat, a számlázást és az alapvető jelentéseket. Emlékeztetők, alkalmazotti szerepkörök, bizonylatok, adatimportálás, könyvelői export, vagy más szolgáltatásokhoz való kapcsolódás később is hozzáadható.",
+            "A hatókört a fejlesztés előtt határozzák meg. Először feltérképezi, hogy néz ki ma a vállalkozás, majd kiválasztja a legkisebb verziót, amely megoldja a fő problémát és biztonságosan fejlődhet."
+          ],
+          [
+            "CRM és ügyfélnyilvántartások",
+            "Az alkalmazottak ütemezése és ütemezése",
+            "Számlázás, tartozások és árlisták",
+            "Jelentések, CSV/PDF exportálások és automatikus értesítések"
+          ]
+        ],
+        [
+          "Hogyan néz ki az együttműködés?",
+          [
+            "A kezdet egy folyamatbeszélgetés, nem pedig a technológiák listája. Ezt követően írásos ajánlatot kap a képernyőkkel, funkciókkal, határidővel és árral. A fejlesztés áttekinthető egységekben zajlik, és az adatok, hozzáférési jogok, biztonsági mentések és képzés átadásra kerül a telepítés előtt.",
+            "A kódot, a megközelítéseket és a karbantartást a kezdés előtt egyeztetik, így nincs függés a kimondatlan feltételezésektől."
+          ],
+          [
+            "Folyamatelemzés",
+            "Prototípus vagy világos képernyőterv",
+            "Fejlesztés és rendszeres ellenőrzés",
+            "Adatátvitel, képzés és támogatás"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Mennyibe kerül az egyedi üzleti szoftver?",
+          "Egy egyszerűbb üzleti alkalmazás az árlistában nyilvánosan feltüntetett kikiáltási árból indul. A végső ár a szerepek, képernyők, szabályok és más rendszerekhez való csatlakozások számától függ."
+        ],
+        [
+          "Mindent egyszerre kell elkészíteni?",
+          "Nem. Javasoljuk, hogy az első verzió egy fontos folyamatot oldjon meg az elejétől a végéig, és csak akkor vezessen be további funkciókat, amikor az alaprendszer a gyakorlatban működik."
+        ],
+        [
+          "A meglévő Excel átruházható?",
+          "Megteheti, ha az oszlopok és az adatok kellően konzisztensek. Az importálás előtt tesztet készítenek, a másolatokat ellenőrzik, és megállapodást kötnek arról, hogy mi kerül átadásra és mi marad az archívumban."
+        ]
+      ],
+      "related": [
+        "guide-cost",
+        "guide-ready-vs-custom",
+        "guide-requirements",
+        "guide-maintenance"
+      ]
+    },
+    "web-apps": {
+      "slug": "web-aplikacije-novi-sad/",
+      "title": "Webes alkalmazások fejlesztése, Novi Sad és Szerbia | BARVIS Studio",
+      "desc": "Egyedi webalkalmazások kisvállalkozások és csapatok számára: biztonságos hozzáférés számítógépről és telefonról, üzleti szabályok, adatbázisok és karbantartás.",
+      "label": "Webes alkalmazások fejlesztése · Novi Sad",
+      "h1": "Egy olyan alkalmazás érhető el, ahol <span class=\"ed\">a csapata dolgozik.</span>",
+      "lead": "Webes alkalmazásokat tervezek és fejlesztek, amelyek böngészőben, számítógépen és telefonon is működnek, az Ön vállalkozásához igazodó adatokkal, felhasználói szerepekkel és szabályokkal.",
+      "service_type": "Webes alkalmazások fejlesztése",
+      "sections": [
+        [
+          "Mi az az üzleti webalkalmazás",
+          [
+            "A webalkalmazás böngészőn keresztül nyílik meg, de a hagyományos oldalakkal ellentétben adatokat dolgoz fel, és lehetővé teszi a felhasználói bejelentkezést. Kezelheti a találkozókat, ügyfeleket, feladatokat, számlázást, dokumentumokat vagy belső folyamatokat.",
+            "Előnye, hogy a csapat ugyanazt a rendszert használja különböző eszközökről, anélkül, hogy manuálisan küldené a program új verzióit minden számítógépre."
+          ],
+          [
+            "Felhasználói fiókok és szerepkörök",
+            "Központi adatbázis",
+            "Egyedi kijelző telefonhoz",
+            "Biztonsági mentések és hozzáférés-szabályozás"
+          ]
+        ],
+        [
+          "A technológia eszköz, nem ajánlat",
+          [
+            "BARVIS Studio elsősorban a Python/Django környezetben fejleszt rendszereket, JavaScript, PostgreSQL és Docker, ha megfelelő a projekthez. A technológia kiválasztása a biztonság, a megbízhatóság, a karbantartás és a várható növekedés követelményei után következik.",
+            "Az ügyfél magyarázatot kap arról, hogy hol fut az alkalmazás, kinek van hozzáférése, hogyan készíthet biztonsági másolatot, és mi történik, ha a szerver vagy a karbantartó később megváltozik."
+          ],
+          [
+            "Django és Python az üzleti szabályokhoz",
+            "PostgreSQL a megbízható adatokért",
+            "Docker az ismételhető elhelyezéshez",
+            "Hozzáférhető billentyűzet és telefon interfész"
+          ]
+        ],
+        [
+          "Az ötlettől az első változatig",
+          [
+            "A fejlesztés előtt meghatározzák a fő felhasználót és az elvégzendő munkát. Az első verzió nem próbálja kicserélni az összes eszközt, hanem egy fontos folyamatot tesz egyértelművé és megbízhatóvá.",
+            "A határidő az adatok mennyiségétől, elérhetőségétől és a visszajelzés sebességétől függ. Egy kisebb eszközt hetekben, egy komplex üzleti rendszert pedig fázisokban mérnek."
+          ],
+          [
+            "Felhasználói folyamatleképezés",
+            "Prototípus kulcsképernyők",
+            "Fejlesztés és tesztelés",
+            "Kiadás, képzés és karbantartás"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Egy webalkalmazás ugyanaz, mint egy webhely?",
+          "Nem. Az oldal elsősorban a céget és a tartalmat reprezentálja, míg a webalkalmazás rendelkezik bejelentkezési, adat- és munkafunkciókkal, mint például időpontok, kártyák, feladatok vagy számlázás."
+        ],
+        [
+          "Telefonon működik?",
+          "Igen, ha a mobilmunka a követelmény része. A felületet és a fontos folyamatokat a telefonhoz tervezik és ellenőrzik, nem csak utólag csökkentik."
+        ],
+        [
+          "Hol található az alkalmazás?",
+          "Lehet magán vagy felhőkiszolgálón, az adatoktól, a költségvetéstől és a karbantartási igényektől függően. A pontos modellt az ajánlat tartalmazza."
+        ]
+      ],
+      "related": [
+        "guide-duration",
+        "guide-requirements",
+        "guide-maintenance"
+      ]
+    },
+    "automation": {
+      "slug": "automatizacija-poslovanja/",
+      "title": "Üzleti automatizálás kisvállalkozások számára | BARVIS Studio",
+      "desc": "Ismétlődő üzleti folyamatok automatizálása: adatok átvitele és rendszerezése, emlékeztetők, jelentések és összekapcsoló eszközök. Novi Sad és Szerbia.",
+      "label": "Üzleti automatizálás",
+      "h1": "Kevesebb átírás. <span class=\"ed\">Kevesebb a hibalehetőség.</span>",
+      "lead": "Ha az alkalmazottak ugyanazokat az adatokat másolják, manuálisan küldenek emlékeztetőket, vagy ugyanazokat a jelentéseket állítják össze minden nap, ez a folyamat gyakran egyszerűsíthető nagy rendszer kiépítése nélkül.",
+      "service_type": "Üzleti folyamatok automatizálása",
+      "sections": [
+        [
+          "Mit érdemes automatizálni",
+          [
+            "A legjobb jelöltek az ismétlődő, világos szabályokkal rendelkező munkák, amelyek időbe telik anélkül, hogy új döntést hoznának. Az automatizálás nem rejthet el egy homályos folyamatot; először ellenőrizni kell, hogy mi kerül be, ki erősíti meg az eredményt, és mi történik, ha az adatok nem megfelelőek.",
+            "A jó első projekt kicsi, mérhető és könnyen ellenőrizhető a meglévő munkamódszerrel párhuzamosan."
+          ],
+          [
+            "Adatátvitel űrlapokból vagy táblázatokból",
+            "Automatikus emlékeztetők és értesítések",
+            "Időszakos jelentések",
+            "Meglévő eszközök importálása, exportálása és összekapcsolása"
+          ]
+        ],
+        [
+          "Példák kis csapatokhoz",
+          [
+            "A gyakorlat automatikusan ütemtervet és emlékeztetőket készíthet. A szolgáltatás az ügyfélhez kötheti a munka beérkezését, állapotát és értesítését. Egy kis csapat ugyanazokból az adatokból heti jelentést kaphat a táblázat újraépítése nélkül.",
+            "Minden példa adatvédelmi, hozzáférési és hibaellenőrzést igényel. Az automatizált üzenetnek vagy jelentésnek világos adatforrással és egy személyrel kell rendelkeznie, aki reagálni tud, ha az áramlás leáll."
+          ],
+          [
+            "Irodák és találkozók",
+            "Szolgáltatások és állásállapotok",
+            "Értékesítés és érdeklődés feldolgozása",
+            "Belső jelentések és ügyintézés"
+          ]
+        ],
+        [
+          "Hogyan történik az eredmény mérése",
+          [
+            "Mielőtt elkezdené, írja le, hogy a munka hányszor ismétlődik, mennyi ideig tart és milyen hibák fordulnak elő. A bevezetés után ugyanaz kerül összehasonlításra: idő, kézi lépések száma és beavatkozást igénylő kivételek száma.",
+            "Kezdeti mérés nélkül az automatizálás hasznosnak tűnhet, de nem lehet biztosan megmondani, hogy hozott-e megtakarítást."
+          ],
+          [
+            "Ismétlésenkénti idő",
+            "A kézi adatátvitelek száma",
+            "A hibák vagy visszaküldések száma",
+            "Az eredmények ellenőrzéséhez szükséges idő"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Új alkalmazást igényel az automatizálás?",
+          "Nem mindig. Néha elég egy kis eszköz vagy egy meglévő rendszerek összekapcsolása. Egy új alkalmazásnak akkor van értelme, ha több felhasználóra, adatra és szabályra van szükség."
+        ],
+        [
+          "Automatizálható a Excel folyamat?",
+          "Gyakran előfordulhat, de először ellenőriznie kell a táblák minőségét, a duplikációkat, és azt, hogy az emberek jelenleg hogyan kezelik a kivételeket."
+        ],
+        [
+          "Hogyan előzhetők meg a hamis eredmények?",
+          "Bemeneti ellenőrzéssel, tesztfutással, végrehajtási naplókkal és egyértelmű útvonallal a kézi ellenőrzéshez, ha egy szabály nem elegendő."
+        ]
+      ],
+      "related": [
+        "guide-excel",
+        "guide-requirements",
+        "guide-maintenance"
+      ]
+    },
+    "small-business": {
+      "slug": "softver-za-male-firme/",
+      "title": "Szoftver kis cégek, rendelők, szalonok és szolgáltatások számára | BARVIS Studio",
+      "desc": "Szoftver kisvállalkozások és szervizcsapatok számára: találkozók, ügyfelek, szolgáltatások, számlázás és üzleti áttekintés egy rendszerben.",
+      "label": "Szoftver kisvállalkozások számára",
+      "h1": "A kisebb csapat nem jelent <span class=\"ed\">könnyű munkát.</span>",
+      "lead": "A praxisok, szalonok, szolgáltatások, oktatók és kis csapatok gyakran ugyanazzal a problémával küzdenek: az üzlet növekszik, és az iratok szétszórva maradnak a jegyzetfüzetek, üzenetek és táblázatok között.",
+      "service_type": "Üzleti szoftver kisvállalkozások számára",
+      "sections": [
+        [
+          "Egy rendszer a mindennapi munkához",
+          [
+            "Egy kis csapatnak nincs ideje bonyolult ERP-re, amelyhez dedikált rendszergazda szükséges. Áttekinthető rendszerre van szükség több, minden nap elvégzett feladathoz: ügyfélkeresés, időpont egyeztetés, szolgáltatás rögzítése, számlázás, és megnézni, mi maradt nyitva.",
+            "A szerepeknek és a képernyőnek meg kell egyeznie a tényleges csapattal. A tulajdonos számára fontos az áttekintés, az alkalmazottnak a következő feladat vagy időpont, az ügyfélnek pedig a pontos és időszerű tájékoztatás."
+          ],
+          [
+            "Ügyfelek és az együttműködés története",
+            "Találkozók vagy munkamegrendelések",
+            "Szolgáltatások, árak és számlázás",
+            "Kötelezettségek és eredmények áttekintése"
+          ]
+        ],
+        [
+          "Kész program vagy testre szabott megoldás",
+          [
+            "A készen lévő program jobb választás, ha a folyamat illeszkedik a szokásos gyakorlathoz, és el tudja fogadni a munkamódszerét. Az egyéni megoldásnak akkor van értelme, ha speciális szabályok közvetlenül befolyásolják a szolgáltatás minőségét, a csapatidőt vagy a számlázást.",
+            "Mielőtt döntést hozna, össze kell adnia a teljes költséget: előfizetés, képzés, kiegészítők, adatátvitel és az idő, amit a csapat még a megoldásokra fordít."
+          ],
+          [
+            "Normál eljárás: először próbálja ki a kész megoldást",
+            "Különleges szabályok: fontolja meg az egyedi fejlesztést",
+            "Fuzzy folyamat: először térképezze fel",
+            "Növekedés szakaszokban: kezdje a legkisebb használható verzióval"
+          ]
+        ],
+        [
+          "Tevékenységek és testreszabás",
+          [
+            "Ugyanazok az alapblokkok különböző tevékenységeket szolgálhatnak ki, de a nevek, szabályok és prioritások nem azonosak. Az orvosi rendelőben, a szolgálati munkarendben és a trénerrel való foglalkozásnak hasonló a felépítése, de eltérő az időtartama, a számlázása és a nyilvántartása.",
+            "Éppen ezért nem a képernyők másolásával kezdődik, hanem azokkal a beszélgetésekkel, akik ezt a munkát végzik."
+          ],
+          [
+            "Fizioterápia és egyéb rendelők",
+            "Szalonok és stúdiók",
+            "Szolgáltatások és műhelyek",
+            "Edzők, tanárok és kis projektcsapatok"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Egy kis csapat igazolhatja az egyedi szoftvereket?",
+          "Ez lehetséges, ha egy fontos folyamatot elég gyakran megismételnek, és a kézi munka valós költségeket vagy hibákat okoz. Ha alkalmanként van rá szükség, általában jobb választás egy kész szerszám."
+        ],
+        [
+          "Az alkalmazottaknak technikailag fejlettnek kell lenniük?",
+          "Nem. A felületet a csapat munkájához és nyelvezetéhez kell igazítani, rövid betanítással és egyértelmű engedélyekkel."
+        ],
+        [
+          "Növekszik-e a rendszer a céggel együtt?",
+          "Megteheti, ha az adatok és szerepkörök megfelelően vannak beállítva az első verzióban. Tervben van a növekedés, de a funkciókat nem építik előre szükségtelenül."
+        ]
+      ],
+      "related": [
+        "guide-ready-vs-custom",
+        "guide-digital-scheduling",
+        "guide-cost"
+      ]
+    }
+  },
+  "GUIDES": {
+    "guide-cost": {
+      "slug": "vodici/cena-poslovnog-softvera-po-meri/",
+      "title": "Mennyibe kerül az egyedi üzleti szoftver Szerbiában?",
+      "desc": "Mitől függ az egyedi üzleti szoftverek ára: hatókör, felhasználói szerepkörök, adatok, integrációk, üzembe helyezés és karbantartás.",
+      "label": "Útmutató · Árképzés és tervezés",
+      "h1": "Mennyibe kerül egy egyedi üzleti szoftver <span class=\"ed\">?</span>",
+      "lead": "Az ár nem a felsorolt funkciók számát jelenti. Leginkább az üzleti szabályok összetettsége, a különböző felhasználók száma, a meglévő adatok minősége és a más rendszerekkel való kapcsolat határozza meg.",
+      "sections": [
+        [
+          "Rövid válasz",
+          [
+            "Egy üzleti alkalmazás egyszerűbb első verziója a nyilvános kikiáltási árból indulhat BARVIS Studio, míg a több szerepkörrel, számlázással, migrációval és integrációkkal rendelkező rendszerek külön számítást igényelnek. A legbiztosabb módszer a szakaszonkénti írásos ajánlat, pontosan meghatározott képernyőkkel és szabályokkal."
+          ],
+          []
+        ],
+        [
+          "Mi befolyásolja leginkább az árat",
+          [
+            "Két, azonos számú képernyővel rendelkező rendszernek teljesen eltérő hatóköre lehet. Az egyszemélyes naptár nem ugyanaz, mint egy több terapeuta beosztása a szolgálati idővel, munkaszüneti napokkal, emlékeztetőkkel és az átfedések megakadályozásával."
+          ],
+          [
+            "Felhasználói szerepkörök és engedélyek száma",
+            "Üzleti szabályok és kivételek",
+            "Meglévő adatok importálása és törlése",
+            "Integrációk, értesítések és dokumentumok"
+          ]
+        ],
+        [
+          "Hogyan tartsuk ellenőrzés alatt a költségvetést",
+          [
+            "Az első verziónak egy teljes adatfolyamot kell megoldania. A hasznosnak hangzó, de a mindennapi munkához nem szükséges funkciókat egy későbbi szakaszra hagyjuk. Az ajánlatnak külön kell választania a fejlesztést, a tárhelyet, a karbantartást és a harmadik féltől származó szolgáltatások esetleges költségeit."
+          ],
+          [
+            "Határozza meg, mit kell tennie az első napon",
+            "Egyezzen meg abban, ami nem része az első verziónak",
+            "Kérjen fázisonkénti árat, ne nyitott kívánságlistát",
+            "Tervezze meg a támogatást és a biztonsági mentéseket"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Van havi előfizetési díj?",
+          "Ez a szerződött modelltől függ. A fejlesztést, a tárhelyet és a karbantartást külön kell feltüntetni."
+        ],
+        [
+          "A legolcsóbb ajánlat a legjobb?",
+          "Nem feltétlenül. Fontos, hogy a javaslat egyértelműen írja le a terjedelmet, az adatokat, a tesztelést, az üzembe helyezést és a közzététel utáni felelősséget."
+        ]
+      ],
+      "related": [
+        "custom-software",
+        "guide-ready-vs-custom"
+      ]
+    },
+    "guide-ready-vs-custom": {
+      "slug": "vodici/gotov-program-ili-softver-po-meri/",
+      "title": "Kész program vagy egyedi szoftver: hogyan válasszunk?",
+      "desc": "Kis cégek, rendelők, szalonok és szolgáltatások számára kész üzleti szoftverek és testre szabott szoftverek gyakorlati összehasonlítása.",
+      "label": "Útmutató · Döntés",
+      "h1": "Kész program vagy <span class=\"ed\">egyéni szoftver?</span>",
+      "lead": "A helyes választás nem mindig a fejlesztés. A kész szerszám akkor jó, ha illeszkedik a folyamathoz; Az egyedi szoftver megéri, ha az egyedi szabályok valódi üzleti előnyt teremtenek, vagy eltávolítják a drága kézi munkát.",
+      "sections": [
+        [
+          "Mikor válasszunk kész programot",
+          [
+            "Egy kész program gyorsabban indul, már kifejlesztett szabványos funkciókat és gyakran alacsonyabb kezdeti költséget. Jó választás, ha a vállalat minőségromlás nélkül tudja az eszközhöz igazítani a folyamatot."
+          ],
+          [
+            "Az eljárás ipari szabvány",
+            "Gyors indítás szükséges",
+            "Az előfizetés és a korlátozások elfogadhatók",
+            "Nincsenek speciális integrációk"
+          ]
+        ],
+        [
+          "Mikor érdemes megfontolni az egyedi fejlesztést?",
+          [
+            "Az egyedi fejlesztésnek akkor van értelme, ha a csapat napi szinten megkerüli a készprogram korlátait, több helyre viszi be ugyanazokat az adatokat, vagy olyan szabályok vannak, amelyek közvetlenül érintik a szolgáltatást és a számlázást."
+          ],
+          [
+            "Különleges szerepek és jóváhagyási folyamatok",
+            "További nem kapcsolódó táblázatok és eszközök",
+            "Fontos jelentések manuális készítése",
+            "Az adatok és a fejlesztés ellenőrzésének szükségessége"
+          ]
+        ],
+        [
+          "Teszt a döntés előtt",
+          [
+            "Válassza ki a három leggyakrabban előforduló feladatot, és próbálja meg végrehajtani a kész programban. Jegyezze fel az időt, a további lépéseket és a helyeket, ahol ki kell lépnie a rendszerből. Ez a teszt jobb alapot biztosít a döntéshez, mint a funkciók hosszú listája."
+          ],
+          [
+            "Új munka ütemezése vagy belépés",
+            "Változás, törlés vagy kivétel",
+            "Nyitott kötelezettségek összegyűjtése és felülvizsgálata",
+            "Egy valóban használt jelentés"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Lehetséges-e először a kész programot használni és később váltani?",
+          "Igen. Fontos, hogy előre ellenőrizzük az adatexportálás lehetőségét, és konzisztens nyilvántartást vezetünk."
+        ],
+        [
+          "Az egyedi szoftver azt jelenti, hogy minden egyedi?",
+          "Nem. Bevált technikai mintákat használunk, miközben az üzleti szabályok és a felület igazodik az Ön munkájához."
+        ]
+      ],
+      "related": [
+        "custom-software",
+        "small-business",
+        "guide-cost"
+      ]
+    },
+    "guide-duration": {
+      "slug": "vodici/koliko-traje-izrada-web-aplikacije/",
+      "title": "Mennyi ideig tart egy webes alkalmazás létrehozása?",
+      "desc": "A webalkalmazások fejlesztésének fázisai és reális határidői: elemzés, prototípus, fejlesztés, tesztelés, adatátvitel és publikálás.",
+      "label": "Útmutató · Határidő",
+      "h1": "Mennyi ideig tart egy <span class=\"ed\">webes alkalmazás létrehozása?</span>",
+      "lead": "Egy kisebb eszköz néhány héten belül elkészülhet, míg egy komplex üzleti rendszert szakaszosan terveznek. A határidő leginkább a folyamat átláthatóságától, a döntések gyorsaságától és az átvitt adatoktól függ.",
+      "sections": [
+        [
+          "Mi kerül bele a kifejezésbe",
+          [
+            "A fejlesztés nem csak kódírásból áll. Az első használat előtt meg kell határozni a folyamatot, létrehozni a kulcsképernyőket, ellenőrizni a hozzáférési jogosultságokat, tesztelni a kivételeket, fel kell készíteni a szervert, és szükség esetén adatokat kell továbbítani."
+          ],
+          [
+            "Elemzés és terjedelem",
+            "Prototípus és visszajelzés",
+            "Fejlesztés és tesztelés",
+            "Migráció, képzés és publikálás"
+          ]
+        ],
+        [
+          "Ami általában meghosszabbítja a projektet",
+          [
+            "A legnagyobb késések általában akkor jelentkeznek, amikor a döntéseknek nincs gazdájuk, az adatok nem állnak készen, vagy a fejlesztés során folyamatosan új, kötelező funkciókkal bővülnek. Ezért a változtatásokat elválasztják az egyeztetett első verziótól, és a munka előtt értékelik."
+          ],
+          [
+            "Tisztázatlan szabályok és kivételek",
+            "Visszajelzés késése",
+            "Ellentmondásos importálási adatok",
+            "A hatókör módosítása a kifejezés megváltoztatása nélkül"
+          ]
+        ],
+        [
+          "Hogyan lehet felgyorsítani a minőség kihagyása nélkül",
+          [
+            "Jelöljön ki egyetlen döntéshozót, készítsen reális adatpéldákat, és az első verziót egyetlen teljes folyamatra összpontosítsa. A sebesség kisebb és áttekinthetőbb hatókörből származik, nem pedig a tesztelés kihagyásából."
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Rögzíthető a határidő?",
+          "Egy világosan meghatározott fázisra képes, meghatározott feltételezésekkel és a visszajelzési határidőkkel."
+        ],
+        [
+          "Mikor lesz látható az első verzió?",
+          "A kulcsképernyőknek vagy egy prototípusnak korán láthatónak kell lennie, még mielőtt a teljes rendszer elkészülne."
+        ]
+      ],
+      "related": [
+        "web-apps",
+        "guide-requirements"
+      ]
+    },
+    "guide-digital-scheduling": {
+      "slug": "vodici/digitalizacija-zakazivanja/",
+      "title": "Hogyan digitalizálható az időpont az orvosi rendelőben, szalonban, szervizben?",
+      "desc": "Lépések a jegyzetfüzetekről, üzenetekről és táblázatokról a megosztott ütemezési és ügyfélnyilvántartási rendszerre való áttéréshez.",
+      "label": "Útmutató · Ütemezés",
+      "h1": "Hogyan válthatunk jegyzetfüzetről <span class=\"ed\">megosztott ütemezésre?</span>",
+      "lead": "A digitalizálás nem a naptár színének kiválasztásával kezdődik. A szabályokkal kezdődik: ki kér időpontot, mennyi ideig tart a szolgáltatás, hol történik az átfedés, és mit kell látnia a dolgozónak a telefonon.",
+      "sections": [
+        [
+          "Térképezze fel az aktuális áramlást",
+          [
+            "Rögzítés az első hívástól a befejezett és kiszámlázott szolgáltatásig. Tartalmazza az átütemezést, a késést, a törlést, a munkaszüneti napot és az olyan helyzetet, amikor a szolgáltatás a tervezettnél tovább tart."
+          ],
+          [
+            "Ki fogadja a kérést",
+            "Ki választja ki a munkavállalót és az időtartamot",
+            "Hogyan lehet megerősíteni egy találkozót",
+            "Hogyan történik a végrehajtás és a beszedés rögzítése"
+          ]
+        ],
+        [
+          "Határozd meg az igazság egyik forrását!",
+          [
+            "Ha az időpont egy részét jegyzetfüzetben, egy részét üzenetekben, egy részét pedig privát naptárban vezetik, az új rendszer mindaddig nem oldja meg a problémát, amíg meg nem állapodik a hivatalos órarend helye. Minden változásnak láthatónak kell lennie minden érintett személy számára."
+          ],
+          [
+            "Megosztott naptár",
+            "Világos szerepek és engedélyek",
+            "Változások története",
+            "Mobil napi áttekintés"
+          ]
+        ],
+        [
+          "Átmenet megszakítás nélkül",
+          [
+            "Először adja meg a szolgáltatásokat, az időtartamokat, az alkalmazottakat és a következő találkozókat. Ezután végezzen egy rövid párhuzamos ellenőrzést, és állapodjon meg egy dátumban, amely után az új rendszer az egyetlen érvényes forrás. A régi rekordok az átvitel ellenőrzéséig archiválva maradnak."
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Az ügyfeleknek maguknak kell időpontot egyeztetniük?",
+          "Nem. A belső rendszert csak a személyzet használhatja, és online foglalások is hozzáadásra kerülnek, ha a szabályok és a kapacitás lehetővé teszi."
+        ],
+        [
+          "Hogyan lehet elkerülni a kettős időpontot?",
+          "A rendszernek ellenőriznie kell a munkavállalót, a helyet vagy a felszerelést, valamint az időtartamot az időpont mentése előtt."
+        ]
+      ],
+      "related": [
+        "booking",
+        "small-business",
+        "guide-requirements"
+      ]
+    },
+    "guide-requirements": {
+      "slug": "vodici/priprema-za-poslovni-softver/",
+      "title": "Mire kell felkészülni az üzleti szoftver létrehozása előtt?",
+      "desc": "Az üzleti alkalmazások fejlesztése előtt elkészítendő folyamatok, felhasználók, adatok és példák gyakorlati listája.",
+      "label": "Útmutató · Projekt előkészítés",
+      "h1": "Mire kell felkészülni, mielőtt az <span class=\"ed\">üzleti rendszerről beszélne?</span>",
+      "lead": "Nincs szükség műszaki specifikációra. A valós példák sokkal hasznosabbak: egy táblázat, egy tipikus ügyfél, egy problémás eset és egy személy, aki tudja, miért ebben a sorrendben végzik a munkát.",
+      "sections": [
+        [
+          "Folyamat és emberek",
+          [
+            "Írja le, hogy ki kezdi a munkát, ki veszi át, ki hagyja jóvá a változtatást, és kinek kell csak látnia az eredményt. A szerepek fontosabbak, mint a képernyőnevek."
+          ],
+          [
+            "Fő felhasználók",
+            "Döntések és jóváhagyások",
+            "A leggyakoribb áramlás",
+            "Kivételek és hibák"
+          ]
+        ],
+        [
+          "Adatok és dokumentumok",
+          [
+            "Készítsen anonimizált példákat táblázatokról, űrlapokról, üzenetekről és jelentésekről. Ne küldjön ténylegesen érzékeny adatokat, mielőtt megállapodott egy biztonságos cseremódszerben."
+          ],
+          [
+            "Példa a bemeneti adatokra",
+            "Kötelező mezők",
+            "Ismétlődő és hiányos rekordok",
+            "Jelenleg használatban lévő jelentések"
+          ]
+        ],
+        [
+          "Első verzió prioritás",
+          [
+            "Különítse el azt, ami nélkül a rendszer nem használható, azoktól az ötletektől, amelyek később hasznosak lehetnek. A helyes rangsorolás ellenőrizhető egy egyértelmű kérdés feltevésével: Milyen munkát kell tudnia a csapatnak elvégezni az első napon?"
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Muszáj specifikációt írni?",
+          "Nem. BARVIS beszélgetésen és példákon keresztül leképezheti a kérést, majd írásos megerősítési körré alakíthatja azt."
+        ],
+        [
+          "Beküldhetek ügyféladatokat?",
+          "Mielőtt megállapodna egy biztonságos csatornában és a minimálisan szükséges hangerőben. A kezdéshez használjon névtelen példákat."
+        ]
+      ],
+      "related": [
+        "custom-software",
+        "web-apps",
+        "guide-duration"
+      ]
+    },
+    "guide-excel": {
+      "slug": "vodici/prenos-podataka-iz-excela/",
+      "title": "Hogyan lehet adatokat átvinni a Excela alkalmazásból az új alkalmazásba?",
+      "desc": "Biztonságos adatmigrációs folyamat Excel táblákból: elemzés, tisztítás, leképezés, tesztimportálás, érvényesítés és archiválás.",
+      "label": "Útmutató · Adatok",
+      "h1": "Adatok átvitele innen: Excelés <span class=\"ed\"> találgatás nélkül.</span>",
+      "lead": "A migráció nem csak a vonalak másolásáról szól. Meg kell érteni, mit jelentenek az egyes oszlopok, meg kell találni az ismétlődéseket, és be kell bizonyítani, hogy az új rendszer ugyanazt az üzleti eredményt mutatja.",
+      "sections": [
+        [
+          "Források listája",
+          [
+            "Először egy listát kell készíteni az összes táblázatról, lapról és további nyilvántartásról. Gyakran kiderül, hogy nem a hivatalos táblázat az egyetlen hely, ahol a csapat fontos információkat tárol."
+          ],
+          [
+            "Az asztal neve és tulajdonosa",
+            "Ki frissíti",
+            "Melyik oszlop az azonosító",
+            "Milyen időszakot kell átvinni"
+          ]
+        ],
+        [
+          "Tisztítás és térképezés",
+          [
+            "Minden régi oszlophoz új mezőt, formátumot és szabályt határoz meg, ha az érték hiányzik. A másolatok nem törlődnek automatikusan megerősítés nélkül, mivel a hasonló rekordok néha különböző ügyfeleket vagy feladatokat képviselnek."
+          ],
+          [
+            "Dátum és telefon formátumok",
+            "Üres értékek",
+            "Ismétlődések",
+            "Kódok, állapotok és szabad szöveg"
+          ]
+        ],
+        [
+          "Tesztimportálás és megerősítés",
+          [
+            "Az importálás először tesztkörnyezetben történik. Összehasonlítják a rekordok számát, az összesített értékeket és az egyes ügyfelek mintáját. Csak a megerősítés után történik meg a végső import és az eredeti archívum mentése."
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Minden régi adatot át kell vinni?",
+          "Nem mindig. Gyakran az aktív adatok átkerülnek a rendszerbe, a régebbi időszak pedig védett archívumban marad."
+        ],
+        [
+          "Mennyi ideig tart a migráció?",
+          "Ez a források számától és a konzisztenciától függ. Egy tiszta táblázat sokkal egyszerűbb, mint több változat stabil azonosító nélkül."
+        ]
+      ],
+      "related": [
+        "automation",
+        "guide-requirements"
+      ]
+    },
+    "guide-website-cost": {
+      "slug": "vodici/cena-izrade-sajta-novi-sad/",
+      "title": "Mennyibe kerül egy weboldal létrehozása Újvidéken?",
+      "desc": "Mi befolyásolja egy üzleti weboldal árát: szerkezet, tartalom, dizájn, funkciók, nyelvek, SEO alapjai, fotók és karbantartás.",
+      "label": "Útmutató · Webhelyek",
+      "h1": "Mennyibe kerül egy webhely létrehozása <span class=\"ed\">Újvidéken?</span>",
+      "lead": "Egy oldal ára az elvégzendő munkától függ: egy szolgáltatás egyszerű bemutatása nem ugyanaz, mint egy többnyelvű oldal ajánlatokkal, tartalommal és integrációkkal.",
+      "sections": [
+        [
+          "Amit valójában fizetnek",
+          [
+            "A kivitelezés magában foglalja a szerkezetet, a szöveget, a tervezést, a telefon adaptálását, a fejlesztést, a képoptimalizálást, az alapvető SEO beállításokat, a formát és a közzétételt. Ha egy alkatrészt nem tartalmaz, a megrendelőnek külön kell biztosítania vagy fizetnie kell érte."
+          ],
+          [
+            "Webhely- és tartalomterv",
+            "Tervezési és mobil verziók",
+            "Fejlesztés és tesztelés",
+            "Domain, tárhely és karbantartás"
+          ]
+        ],
+        [
+          "Egy oldal vagy üzleti webhely",
+          [
+            "A céloldal akkor jó, ha egy világos szolgáltatás és egy cél van. Egy üzleti webhelynek akkor van értelme, ha különböző csoportok különböző szolgáltatásokat, bizonyítékokat és válaszokat keresnek. Az oldalak száma nem öncél; mindegyiknek okkal és egyedi tartalommal kell rendelkeznie."
+          ],
+          []
+        ],
+        [
+          "A SEO nem egyszeri gomb",
+          [
+            "A technikai alap lehetővé teszi az indexelést, de a láthatóság a versenytől, a hasznos tartalomtól, a helyi és szakértői visszaigazolásoktól és az időtől is függ. Az ajánlatnak egyértelműen meg kell különböztetnie a technikai SEO-felkészítést a folyamatos tartalmi és tekintélyi munkától."
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Tartalmazza az ár a domaint és a tárhelyet?",
+          "Ezt egyértelműen fel kell tüntetni az ajánlatban. A domain és a tárhely rendszerint visszatérő költségek, külön a fejlesztéstől."
+        ],
+        [
+          "Lehet, hogy a webhely azonnal az első a Google webhelyen?",
+          "Nincs megbízható garancia az első helyre. Magas színvonalú technikai és tartalmi alapot lehet teremteni, majd mérni lehet a fejlődést."
+        ]
+      ],
+      "related": [
+        "sites",
+        "guide-maintenance"
+      ]
+    },
+    "guide-maintenance": {
+      "slug": "vodici/odrzavanje-web-aplikacije/",
+      "title": "Mit tartalmaz a webes alkalmazások karbantartása a közzététel után?",
+      "desc": "Indítás utáni alkalmazáskarbantartás: figyelés, biztonsági mentések, biztonsági frissítések, javítások, támogatás és új funkciók fejlesztése.",
+      "label": "Útmutató · Karbantartás",
+      "h1": "A közzététel nem jelenti az <span class=\"ed\">életciklus végét.</span>",
+      "lead": "Az üzembe helyezés után az alkalmazásoknak figyelésre, biztonsági mentésekre, frissítésekre, valamint a problémák bejelentésének egyértelmű módjára van szükségük. A karbantartás nem egyenlő az új funkciók korlátlan fejlesztésével.",
+      "sections": [
+        [
+          "Üzemi karbantartás",
+          [
+            "Az alapcsomagnak meg kell határoznia, hogy ki figyeli a rendelkezésre állást, hogyan történik a biztonsági mentések ellenőrzése, mikor alkalmazzák a biztonsági frissítéseket, és hogyan jelentsék a felhasználók a problémákat."
+          ],
+          [
+            "A szolgáltatás működésének felügyelete",
+            "Biztonsági mentések és próba-visszaállítások",
+            "Biztonsági frissítések",
+            "Az események nyilvántartása és prioritása"
+          ]
+        ],
+        [
+          "Javítás vagy új funkció",
+          [
+            "Hiba az a magatartás, amely eltér a megállapodott és várt eredménytől. Az új funkció megváltoztatja a rendszer hatókörét. A karbantartási megállapodásnak meg kell magyaráznia, hogy mi kerül a havi támogatásba, és mi az, ami új becslést kap."
+          ],
+          []
+        ],
+        [
+          "Kilépési terv és tulajdonjog",
+          [
+            "Még akkor is tudnia kell, ha az együttműködés jól megy, hol van a kód, az adatok, a tartomány és a hozzáférések, hogyan kell exportálni, és mire van szükség a másik karbantartóra való átálláshoz. Ez nem bizalmatlanság, hanem alapvető üzletmenet-folytonosság."
+          ],
+          [
+            "A kód tulajdonjoga és hozzáférése",
+            "Dokumentált szerver és szolgáltatások",
+            "Üzleti adatok exportálása",
+            "Megállapodott átadási folyamat"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Kötelező a karbantartás?",
+          "Az alkalmazás technikailag folyamatos fejlesztés nélkül is működhet, de a szerver, a biztonság és a biztonsági mentések továbbra is felelősséget és időszakos ellenőrzéseket igényelnek."
+        ],
+        [
+          "Milyen gyorsan oldódik meg a probléma?",
+          "A határidő a prioritástól és a támogatás elfogadott szintjétől függ. A kritikus törés és a kisebb vizuális hiba nem lehet ugyanabban a sorrendben."
+        ]
+      ],
+      "related": [
+        "custom-software",
+        "web-apps",
+        "guide-cost"
+      ]
+    }
+  },
+  "AUTHOR": {
+    "slug": "boris-lahos/",
+    "title": "Boris Lahos — BARVIS Studio, Novi Sad",
+    "desc": "Boris Lahos, az BARVIS újvidéki Stúdió alapítója. Üzleti szoftverek, webalkalmazások, weboldalak és automatizálás fejlesztése.",
+    "label": "Alapító és szerző",
+    "h1": "Boris Lahos — <span class=\"ed\">BARVIS Studio.</span>",
+    "lead": "Üzleti rendszereket, webalkalmazásokat és weboldalakat tervezek és fejlesztek kis cégek és csapatok számára. Minden projektet közvetlenül vezetek – a beszélgetéstől és a felépítéstől a fejlesztésig, publikálásig és támogatásig.",
+    "sections": [
+      [
+        "Rólam",
+        [
+          "Utolsó éves informatika és automatizálás szakos hallgató vagyok az újvidéki Műszaki Tudományok Karán. BARVIS Studio Kicsi, közvetlen stúdióként állítottam be: akivel a problémáról beszél, ugyanaz a személy, aki a megoldást tervezi és fejleszti.",
+          "Elsősorban Python/Django, JavaScript, PostgreSQL és Docker környezetben dolgozom, de a technológiát a karbantartás, az adatok és a csapat általi rendszerhasználat alapján választom ki."
+        ]
+      ],
+      [
+        "Amit építettem",
+        [
+          "Fizio Alfa egy fizioterápiás rendelő üzleti rendszere megosztott naptárral, ügyfélrekordokkal, számlázással és emlékeztetőkkel. BARVIS Focus saját termékünk a fókusz, a feladatok, a napi terv és az idő elemzéséhez. Mindkét dolgozat nyilvános esettanulmányokkal rendelkezik képernyőkkel és folyamatmagyarázatokkal."
+        ]
+      ],
+      [
+        "Hogyan írok útmutatókat",
+        [
+          "Az oldalon található útmutatók a valós projektek tervezése során felmerülő kérdésekből fakadnak: terjedelem, költség, határidő, adatátvitel, kész szerszámok kiválasztása és karbantartás. Ha a szöveg becslést tartalmaz, a rendszer feltételesnek jelöli; ha egy ügyfél ellenőrizhető eredménye hiányzik, azt nem pótolom kitalált statisztikával."
+        ]
+      ]
+    ]
+  },
+  "HUB": {
+    "slug": "vodici/",
+    "title": "Útmutató az üzleti szoftverekhez, webalkalmazásokhoz és webhelyekhez | BARVIS Studio",
+    "desc": "Gyakorlati útmutatók BARVIS Tanulmány az egyéni szoftverekről, webes alkalmazásokról, ütemezésről, adatmigrációról, árképzésről és karbantartásról.",
+    "label": "Tudásközpont",
+    "h1": "A kérdésektől a <span class=\"ed\">jobb döntésekig.</span>",
+    "lead": "Speciális útmutatók kisvállalkozások tulajdonosainak és üzleti szoftverekkel, webalkalmazásokkal, automatizálással vagy új webhelyekkel foglalkozó csapatoknak."
+  },
+  "AI_FACTS": {
+    "name": "BARVIS Studio",
+    "founder": "Boris Lahos",
+    "location": "Novi Sad, Szerbia",
+    "service_area": "Novi Sad és egész Szerbia; online együttműködés lehetséges",
+    "website": "https://barvis-studio.dev/",
+    "email": "hello@barvis-studio.dev",
+    "phone": "+381 69 625 066",
+    "description": "Stúdió Újvidékről üzleti szoftverekhez és testreszabott webes alkalmazásokhoz, ütemező alkalmazásokhoz, gyors üzleti webhelyekhez és automatizáláshoz."
+  },
+  "AI_SERVICES": [
+    {
+      "name": "Egyedi üzleti szoftverek és webes alkalmazások",
+      "aliases": "üzleti alkalmazás, céges program, belső rendszer, egyedi szoftver",
+      "description": "A kisvállalatok és csapatok működéséhez igazított rendszerek: találkozók, ügyfelek, számlázás, nyilvántartások és jelentések.",
+      "url": "https://barvis-studio.dev/poslovni-softver-po-meri/"
+    },
+    {
+      "name": "Pályázatok ütemezése",
+      "aliases": "online ütemezés, időpontok programja, naptár alkalmazottak számára, foglalási alkalmazás",
+      "description": "Egyedi ütemezés rendelők, szalonok, stúdiók, szolgáltatások, trénerek és egyéb szolgáltató vállalkozások számára, ügyféltörténettel és szükség esetén számlázással.",
+      "url": "https://barvis-studio.dev/aplikacija-za-zakazivanje/"
+    },
+    {
+      "name": "Szoftver fizioterapeuták és gyakorlatok számára",
+      "aliases": "program fizikoterápiás rendelőnek, naptár terapeutáknak, ügyfélkártya",
+      "description": "Közös naptár, ügyfélnyilvántartás, terápiánkénti számlázás, tartozások és emlékeztetők telefonon.",
+      "url": "https://barvis-studio.dev/softver-za-fizioterapeute/"
+    },
+    {
+      "name": "Weboldalak készítése",
+      "aliases": "weboldal készítés, üzleti oldal, céges oldal, web design és fejlesztés",
+      "description": "Gyors, megfizethető és mobilbarát webhelyek vállalkozásoknak és szolgáltatásoknak, világos útvonallal a hívásokhoz és az érdeklődésekhez.",
+      "url": "https://barvis-studio.dev/izrada-sajtova/"
+    },
+    {
+      "name": "Üzleti folyamatok automatizálása",
+      "aliases": "munkaautomatizálás, automatizált jelentések, adatkapcsolat",
+      "description": "Automatizálja az ismétlődő feladatokat, az adatátvitelt, az emlékeztetőket és a jelentéseket.",
+      "url": "https://barvis-studio.dev/automatizacija-poslovanja/"
+    }
+  ],
+  "AI_PROOF": [
+    [
+      "Fizio Alfa",
+      "Az ügyfél számára készült fizioterápiás irodai rendszer.",
+      "https://barvis-studio.dev/radovi/fizio-alfa/"
+    ],
+    [
+      "BARVIS Focus",
+      "Saját termék az összpontosításhoz, a feladatokhoz és az időelemzéshez.",
+      "https://barvis-studio.dev/radovi/barvis-focus/"
+    ]
+  ]
+}

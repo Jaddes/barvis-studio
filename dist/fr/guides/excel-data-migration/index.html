@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Comment transférer les données de Excela vers la nouvelle application ?</title>
+  <meta name="description" content="Processus de migration sécurisé des données à partir des tables Excel : analyse, nettoyage, cartographie, importation de tests, validation et archivage.">
+  <meta name="theme-color" content="#0c100f">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://barvis-studio.dev/fr/guides/excel-data-migration/">
+  <link rel="alternate" hreflang="sr-Latn" href="https://barvis-studio.dev/vodici/prenos-podataka-iz-excela/">
+  <link rel="alternate" hreflang="en" href="https://barvis-studio.dev/en/guides/excel-data-migration/">
+  <link rel="alternate" hreflang="de" href="https://barvis-studio.dev/de/guides/excel-data-migration/">
+  <link rel="alternate" hreflang="fr" href="https://barvis-studio.dev/fr/guides/excel-data-migration/">
+  <link rel="alternate" hreflang="es" href="https://barvis-studio.dev/es/guides/excel-data-migration/">
+  <link rel="alternate" hreflang="it" href="https://barvis-studio.dev/it/guides/excel-data-migration/">
+  <link rel="alternate" hreflang="ru" href="https://barvis-studio.dev/ru/guides/excel-data-migration/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://barvis-studio.dev/zh/guides/excel-data-migration/">
+  <link rel="alternate" hreflang="ja" href="https://barvis-studio.dev/ja/guides/excel-data-migration/">
+  <link rel="alternate" hreflang="ko" href="https://barvis-studio.dev/ko/guides/excel-data-migration/">
+  <link rel="alternate" hreflang="hu" href="https://barvis-studio.dev/hu/guides/excel-data-migration/">
+  <link rel="alternate" hreflang="x-default" href="https://barvis-studio.dev/en/guides/excel-data-migration/">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="BARVIS Studio">
+  <meta property="og:title" content="Comment transférer les données de Excela vers la nouvelle application ?">
+  <meta property="og:description" content="Processus de migration sécurisé des données à partir des tables Excel : analyse, nettoyage, cartographie, importation de tests, validation et archivage.">
+  <meta property="og:url" content="https://barvis-studio.dev/fr/guides/excel-data-migration/">
+  <meta property="og:image" content="https://barvis-studio.dev/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Comment transférer les données de Excela vers la nouvelle application ?">
+  <meta name="twitter:description" content="Processus de migration sécurisé des données à partir des tables Excel : analyse, nettoyage, cartographie, importation de tests, validation et archivage.">
+  <link rel="describedby" href="https://barvis-studio.dev/llms.txt" type="text/markdown">
+  <link rel="preload" href="../../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/cormorant-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="author" content="Boris Lahos">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Comment transférer les données de Excela vers la nouvelle application ?", "description": "Processus de migration sécurisé des données à partir des tables Excel : analyse, nettoyage, cartographie, importation de tests, validation et archivage.", "url": "https://barvis-studio.dev/fr/guides/excel-data-migration/", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "fr", "author": {"@type": "Person", "@id": "https://barvis-studio.dev/#boris-lahos", "name": "Boris Lahos", "url": "https://barvis-studio.dev/fr/boris-lahos/"}, "publisher": {"@id": "https://barvis-studio.dev/#business"}, "mainEntityOfPage": "https://barvis-studio.dev/fr/guides/excel-data-migration/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BARVIS Studio", "item": "https://barvis-studio.dev/fr/"}, {"@type": "ListItem", "position": 2, "name": "Centre de connaissances", "item": "https://barvis-studio.dev/fr/guides/"}, {"@type": "ListItem", "position": 3, "name": "Transférez les données de Excelet sans incertitude."}]}, {"@type": "FAQPage", "@id": "https://barvis-studio.dev/fr/guides/excel-data-migration/#faq", "mainEntity": [{"@type": "Question", "name": "Faut-il transférer toutes les anciennes données ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas toujours. Souvent, les données actives sont transférées vers le système et la période la plus ancienne est laissée dans une archive protégée."}}, {"@type": "Question", "name": "Combien de temps dure la migration ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend du nombre de sources et de la cohérence. Une table propre est beaucoup plus simple que plusieurs versions sans identifiant stable."}}]}]}</script>
+  <link rel="stylesheet" href="../../../site.css?v=df55c93353">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body data-page="guide">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="../../../fr/#main" aria-label="BARVIS Studio, accueil"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><rect x="2.5" y="3" width="9" height="9" rx="1.5" fill="none" stroke="#878a82" transform="rotate(-12 7 7.5)"/><rect x="10" y="2" width="8" height="8" rx="1.5" fill="none" stroke="#878a82" transform="rotate(9 14 6)"/><rect x="5" y="11" width="11" height="9" rx="1.5" fill="#c8f250"/></svg>BARVIS <small>studio</small></a>
+    <nav class="main-nav" aria-label="Menu principal"><ul><li><a href="../../../fr/#usluge">Services</a></li><li><a href="../../../fr/#radovi">Réalisations</a></li><li><a href="../../../fr/pricing/">Tarifs</a></li><li><a href="../../../fr/estimate/">Estimation</a></li><li><a href="../../../fr/how-i-work/">Ma méthode</a></li><li><a href="../../../fr/#o-studiju">À propos</a></li></ul></nav>
+    <div class="header-end">
+      <details class="lang">
+        <summary aria-label="Langue: Français"><svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-globus"/></svg>FR</summary>
+        <div class="lang-list" translate="no"><a href="/vodici/prenos-podataka-iz-excela/" hreflang="sr-Latn" lang="sr-Latn">Srpski</a><a href="/en/guides/excel-data-migration/" hreflang="en" lang="en">English</a><a href="/de/guides/excel-data-migration/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/excel-data-migration/" hreflang="fr" lang="fr" aria-current="page">Français</a><a href="/es/guides/excel-data-migration/" hreflang="es" lang="es">Español</a><a href="/it/guides/excel-data-migration/" hreflang="it" lang="it">Italiano</a><a href="/ru/guides/excel-data-migration/" hreflang="ru" lang="ru">Русский</a><a href="/zh/guides/excel-data-migration/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/ja/guides/excel-data-migration/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/excel-data-migration/" hreflang="ko" lang="ko">한국어</a><a href="/hu/guides/excel-data-migration/" hreflang="hu" lang="hu">Magyar</a></div>
+      </details>
+      <a class="btn btn-primary header-cta" href="../../../fr/start-a-project/">Lancer un projet</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-hamburger-menu"/></svg>Menu</button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <button class="menu-btn menu-close" type="button"><svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-close-circle"/></svg>Fermer</button>
+    <nav aria-label="Menu principal"><ul><li><a href="../../../fr/#usluge"><span>01</span>Services</a></li><li><a href="../../../fr/#radovi"><span>02</span>Réalisations</a></li><li><a href="../../../fr/pricing/"><span>03</span>Tarifs</a></li><li><a href="../../../fr/estimate/"><span>04</span>Estimation</a></li><li><a href="../../../fr/how-i-work/"><span>05</span>Ma méthode</a></li><li><a href="../../../fr/#o-studiju"><span>06</span>À propos</a></li></ul></nav>
+    <div class="mobile-menu-foot">
+      <a class="btn btn-primary" href="../../../fr/start-a-project/">Lancer un projet <svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-arrow-right"/></svg></a>
+      <details><summary>Langue: Français</summary><div class="langs" translate="no"><a href="/vodici/prenos-podataka-iz-excela/" lang="sr-Latn">Srpski</a><a href="/en/guides/excel-data-migration/" lang="en">English</a><a href="/de/guides/excel-data-migration/" lang="de">Deutsch</a><a href="/es/guides/excel-data-migration/" lang="es">Español</a><a href="/it/guides/excel-data-migration/" lang="it">Italiano</a><a href="/ru/guides/excel-data-migration/" lang="ru">Русский</a><a href="/zh/guides/excel-data-migration/" lang="zh-Hans">中文</a><a href="/ja/guides/excel-data-migration/" lang="ja">日本語</a><a href="/ko/guides/excel-data-migration/" lang="ko">한국어</a><a href="/hu/guides/excel-data-migration/" lang="hu">Magyar</a></div></details>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <nav class="breadcrumbs wrap" aria-label="Breadcrumb"><ol><li><a href="../../../fr/">BARVIS Studio</a></li><li><a href="../../../fr/guides/">Centre de connaissances</a></li><li aria-current="page">Transférez les données de Excelet sans incertitude.</li></ol></nav>
+    <section class="page-head editorial-head"><div class="wrap"><p class="label"><span class="dot"></span>Guide · Données</p><h1>Transférez les données de Excelet <span class="ed">sans incertitude.</span></h1><p class="lead">La migration ne consiste pas seulement à copier des lignes. Il est nécessaire de comprendre la signification de chaque colonne, de trouver les doublons et de prouver que le nouveau système affiche le même résultat commercial.</p><p class="byline">Écrit par <a href="../../../fr/boris-lahos/" rel="author">Boris Lahos</a> · Mis à jour 7 décembre 2026</p></div></section>
+    <div class="wrap editorial-layout"><article class="prose editorial-prose"><section><h2>Liste des sources</h2><p>Tout d'abord, une liste de tous les tableaux, feuilles et enregistrements supplémentaires est établie. Il s’avère souvent que la feuille de calcul officielle n’est pas le seul endroit où l’équipe conserve des informations importantes.</p><ul><li>Nom et propriétaire de la table</li><li>Qui le met à jour</li><li>Quelle colonne est l'identifiant</li><li>Quelle période doit être transférée</li></ul></section><section><h2>Nettoyage et cartographie</h2><p>Pour chaque ancienne colonne, un nouveau champ, un nouveau format et une nouvelle règle lorsque la valeur est manquante sont déterminés. Les doublons ne sont pas automatiquement supprimés sans confirmation, car des enregistrements similaires représentent parfois des clients ou des emplois différents.</p><ul><li>Formats de date et de téléphone</li><li>Valeurs vides</li><li>Doublons</li><li>Codes, statuts et texte libre</li></ul></section><section><h2>Test d’importation et confirmation</h2><p>L'importation est d'abord effectuée dans un environnement de test. Le nombre d'enregistrements, les valeurs globales et un échantillon de clients individuels sont comparés. Ce n'est qu'après confirmation que l'importation finale est effectuée et que l'archive originale est enregistrée.</p></section><section aria-labelledby="faq-title"><h2 id="faq-title">Questions fréquemment posées</h2><div class="faq-list editorial-faq"><details><summary>Faut-il transférer toutes les anciennes données ?<svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-alt-arrow-down"/></svg></summary><p>Pas toujours. Souvent, les données actives sont transférées vers le système et la période la plus ancienne est laissée dans une archive protégée.</p></details><details><summary>Combien de temps dure la migration ?<svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-alt-arrow-down"/></svg></summary><p>Cela dépend du nombre de sources et de la cohérence. Une table propre est beaucoup plus simple que plusieurs versions sans identifiant stable.</p></details></div></section></article><aside class="editorial-aside"><p class="label">Povezano</p><ul><li><a href="../../../fr/business-automation/"><b>Moins de réécriture. Moins de marge d'erreur.</b><svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-arrow-right"/></svg></a></li><li><a href="../../../fr/guides/preparing-for-business-software/"><b>Que faut-il préparer avant de créer un logiciel métier ?</b><svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-arrow-right"/></svg></a></li></ul><a class="btn btn-primary" href="../../../fr/start-a-project/">Démarrer le projet <svg class="ico ico-move" aria-hidden="true"><use href="../../../assets/icons.svg#i-arrow-right"/></svg></a></aside></div>
+    <section class="cta-final" aria-labelledby="editorial-cta"><div class="wrap"><h2 id="editorial-cta">La conversation commence par votre processus.</h2><p>Envoyez quelques phrases sur la façon dont vous travaillez aujourd’hui et sur les endroits où se déroule le plus de travail manuel.</p><div class="actions"><a class="btn btn-primary" href="../../../fr/start-a-project/">Envoyer une demande <svg class="ico ico-move" aria-hidden="true"><use href="../../../assets/icons.svg#i-arrow-right"/></svg></a><a class="btn" href="../../../fr/estimate/">Faire une évaluation</a></div></div></section>
+  </main>
+
+  <footer class="site-footer" id="o-studiju-footer">
+    <div class="wrap grid">
+      <div class="foot-brand"><a class="brand" href="../../../fr/#main" aria-label="BARVIS Studio, accueil"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><rect x="2.5" y="3" width="9" height="9" rx="1.5" fill="none" stroke="#878a82" transform="rotate(-12 7 7.5)"/><rect x="10" y="2" width="8" height="8" rx="1.5" fill="none" stroke="#878a82" transform="rotate(9 14 6)"/><rect x="5" y="11" width="11" height="9" rx="1.5" fill="#c8f250"/></svg>BARVIS <small>studio</small></a><p>Logiciels métier, sites web et automatisation. Boris Lahos, Novi Sad, Serbie — en ligne avec des clients partout.</p></div>
+      <nav class="foot-col" aria-labelledby="ft-studio"><h2 id="ft-studio">Studio</h2><ul><li><a href="../../../fr/#radovi">Réalisations</a></li><li><a href="../../../fr/pricing/">Tarifs</a></li><li><a href="../../../fr/how-i-work/">Ma méthode</a></li><li><a href="https://demo.barvis-studio.dev/" rel="noopener">Démo Fizio Alfa</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="ft-start"><h2 id="ft-start">Commencer</h2><ul><li><a href="../../../fr/start-a-project/?put=upit">Demande rapide</a></li><li><a href="../../../fr/estimate/">Estimation de projet</a></li><li><a href="../../../fr/start-a-project/?put=razgovor">Échange gratuit</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="ft-contact"><h2 id="ft-contact">Contact</h2><ul><li><a href="mailto:hello@barvis-studio.dev">hello@barvis-studio.dev</a></li><li><a href="tel:+38169625066">+381 69 625 066</a></li><li><a href="https://www.linkedin.com/in/boris-lahos/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/Jaddes" rel="me noopener">GitHub</a></li></ul></nav>
+      <div class="foot-legal"><span>© 2026 Boris Lahos · Novi Sad</span><a href="../../../fr/privacy/">Politique de confidentialité</a><a href="../../../fr/guides/">Centre de connaissances</a><a href="../../../fr/boris-lahos/">Boris Lahos</a><a href="../../../fr/ai/">Informations vérifiables</a><span>Icônes : Solar, 480 Design, CC BY 4.0</span></div>
+    </div>
+  </footer>
+  <script src="../../../site.js?v=e6fc148452" defer></script>
+</body>
+</html>

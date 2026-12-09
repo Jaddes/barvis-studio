@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hans" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Web应用程序发布后的维护包括哪些内容？</title>
+  <meta name="description" content="应用程序启动后维护：监控、备份、安全更新、修复、支持和新功能开发。">
+  <meta name="theme-color" content="#0c100f">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://barvis-studio.dev/zh/guides/web-application-maintenance/">
+  <link rel="alternate" hreflang="sr-Latn" href="https://barvis-studio.dev/vodici/odrzavanje-web-aplikacije/">
+  <link rel="alternate" hreflang="en" href="https://barvis-studio.dev/en/guides/web-application-maintenance/">
+  <link rel="alternate" hreflang="de" href="https://barvis-studio.dev/de/guides/web-application-maintenance/">
+  <link rel="alternate" hreflang="fr" href="https://barvis-studio.dev/fr/guides/web-application-maintenance/">
+  <link rel="alternate" hreflang="es" href="https://barvis-studio.dev/es/guides/web-application-maintenance/">
+  <link rel="alternate" hreflang="it" href="https://barvis-studio.dev/it/guides/web-application-maintenance/">
+  <link rel="alternate" hreflang="ru" href="https://barvis-studio.dev/ru/guides/web-application-maintenance/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://barvis-studio.dev/zh/guides/web-application-maintenance/">
+  <link rel="alternate" hreflang="ja" href="https://barvis-studio.dev/ja/guides/web-application-maintenance/">
+  <link rel="alternate" hreflang="ko" href="https://barvis-studio.dev/ko/guides/web-application-maintenance/">
+  <link rel="alternate" hreflang="hu" href="https://barvis-studio.dev/hu/guides/web-application-maintenance/">
+  <link rel="alternate" hreflang="x-default" href="https://barvis-studio.dev/en/guides/web-application-maintenance/">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="BARVIS Studio">
+  <meta property="og:title" content="Web应用程序发布后的维护包括哪些内容？">
+  <meta property="og:description" content="应用程序启动后维护：监控、备份、安全更新、修复、支持和新功能开发。">
+  <meta property="og:url" content="https://barvis-studio.dev/zh/guides/web-application-maintenance/">
+  <meta property="og:image" content="https://barvis-studio.dev/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Web应用程序发布后的维护包括哪些内容？">
+  <meta name="twitter:description" content="应用程序启动后维护：监控、备份、安全更新、修复、支持和新功能开发。">
+  <link rel="describedby" href="https://barvis-studio.dev/llms.txt" type="text/markdown">
+  <link rel="preload" href="../../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="author" content="Boris Lahos">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Web应用程序发布后的维护包括哪些内容？", "description": "应用程序启动后维护：监控、备份、安全更新、修复、支持和新功能开发。", "url": "https://barvis-studio.dev/zh/guides/web-application-maintenance/", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "zh-Hans", "author": {"@type": "Person", "@id": "https://barvis-studio.dev/#boris-lahos", "name": "Boris Lahos", "url": "https://barvis-studio.dev/zh/boris-lahos/"}, "publisher": {"@id": "https://barvis-studio.dev/#business"}, "mainEntityOfPage": "https://barvis-studio.dev/zh/guides/web-application-maintenance/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BARVIS Studio", "item": "https://barvis-studio.dev/zh/"}, {"@type": "ListItem", "position": 2, "name": "知识中心", "item": "https://barvis-studio.dev/zh/guides/"}, {"@type": "ListItem", "position": 3, "name": "发布并不是生命周期的结束。"}]}, {"@type": "FAQPage", "@id": "https://barvis-studio.dev/zh/guides/web-application-maintenance/#faq", "mainEntity": [{"@type": "Question", "name": "维护是强制性的吗？", "acceptedAnswer": {"@type": "Answer", "text": "该应用程序在技术上无需不断开发即可运行，但服务器、安全性和备份仍然需要责任和定期检查。"}}, {"@type": "Question", "name": "问题解决的速度有多快？", "acceptedAnswer": {"@type": "Answer", "text": "截止日期取决于优先级和商定的支持水平。严重损坏和轻微视觉故障不应处于同一顺序。"}}]}]}</script>
+  <link rel="stylesheet" href="../../../site.css?v=df55c93353">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body data-page="guide">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="../../../zh/#main" aria-label="BARVIS Studio 首页"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><rect x="2.5" y="3" width="9" height="9" rx="1.5" fill="none" stroke="#878a82" transform="rotate(-12 7 7.5)"/><rect x="10" y="2" width="8" height="8" rx="1.5" fill="none" stroke="#878a82" transform="rotate(9 14 6)"/><rect x="5" y="11" width="11" height="9" rx="1.5" fill="#c8f250"/></svg>BARVIS <small>studio</small></a>
+    <nav class="main-nav" aria-label="主菜单"><ul><li><a href="../../../zh/#usluge">服务</a></li><li><a href="../../../zh/#radovi">作品</a></li><li><a href="../../../zh/pricing/">价格</a></li><li><a href="../../../zh/estimate/">估算</a></li><li><a href="../../../zh/how-i-work/">工作方式</a></li><li><a href="../../../zh/#o-studiju">关于</a></li></ul></nav>
+    <div class="header-end">
+      <details class="lang">
+        <summary aria-label="语言: 中文"><svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-globus"/></svg>ZH</summary>
+        <div class="lang-list" translate="no"><a href="/vodici/odrzavanje-web-aplikacije/" hreflang="sr-Latn" lang="sr-Latn">Srpski</a><a href="/en/guides/web-application-maintenance/" hreflang="en" lang="en">English</a><a href="/de/guides/web-application-maintenance/" hreflang="de" lang="de">Deutsch</a><a href="/fr/guides/web-application-maintenance/" hreflang="fr" lang="fr">Français</a><a href="/es/guides/web-application-maintenance/" hreflang="es" lang="es">Español</a><a href="/it/guides/web-application-maintenance/" hreflang="it" lang="it">Italiano</a><a href="/ru/guides/web-application-maintenance/" hreflang="ru" lang="ru">Русский</a><a href="/zh/guides/web-application-maintenance/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">中文</a><a href="/ja/guides/web-application-maintenance/" hreflang="ja" lang="ja">日本語</a><a href="/ko/guides/web-application-maintenance/" hreflang="ko" lang="ko">한국어</a><a href="/hu/guides/web-application-maintenance/" hreflang="hu" lang="hu">Magyar</a></div>
+      </details>
+      <a class="btn btn-primary header-cta" href="../../../zh/start-a-project/">开始项目</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-hamburger-menu"/></svg>菜单</button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="菜单" hidden>
+    <button class="menu-btn menu-close" type="button"><svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-close-circle"/></svg>关闭</button>
+    <nav aria-label="主菜单"><ul><li><a href="../../../zh/#usluge"><span>01</span>服务</a></li><li><a href="../../../zh/#radovi"><span>02</span>作品</a></li><li><a href="../../../zh/pricing/"><span>03</span>价格</a></li><li><a href="../../../zh/estimate/"><span>04</span>估算</a></li><li><a href="../../../zh/how-i-work/"><span>05</span>工作方式</a></li><li><a href="../../../zh/#o-studiju"><span>06</span>关于</a></li></ul></nav>
+    <div class="mobile-menu-foot">
+      <a class="btn btn-primary" href="../../../zh/start-a-project/">开始项目 <svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-arrow-right"/></svg></a>
+      <details><summary>语言: 中文</summary><div class="langs" translate="no"><a href="/vodici/odrzavanje-web-aplikacije/" lang="sr-Latn">Srpski</a><a href="/en/guides/web-application-maintenance/" lang="en">English</a><a href="/de/guides/web-application-maintenance/" lang="de">Deutsch</a><a href="/fr/guides/web-application-maintenance/" lang="fr">Français</a><a href="/es/guides/web-application-maintenance/" lang="es">Español</a><a href="/it/guides/web-application-maintenance/" lang="it">Italiano</a><a href="/ru/guides/web-application-maintenance/" lang="ru">Русский</a><a href="/ja/guides/web-application-maintenance/" lang="ja">日本語</a><a href="/ko/guides/web-application-maintenance/" lang="ko">한국어</a><a href="/hu/guides/web-application-maintenance/" lang="hu">Magyar</a></div></details>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <nav class="breadcrumbs wrap" aria-label="Breadcrumb"><ol><li><a href="../../../zh/">BARVIS Studio</a></li><li><a href="../../../zh/guides/">知识中心</a></li><li aria-current="page">发布并不是生命周期的结束。</li></ol></nav>
+    <section class="page-head editorial-head"><div class="wrap"><p class="label"><span class="dot"></span>指南·维护</p><h1>发布并不是<span class="ed">生命周期的结束。</span></h1><p class="lead">部署后，应用程序需要监控、备份、更新以及报告问题的清晰方法。维护不同于无限制地开发新功能。</p><p class="byline">作者 <a href="../../../zh/boris-lahos/" rel="author">Boris Lahos</a> · 已更新 2026 年 12 月 7 日</p></div></section>
+    <div class="wrap editorial-layout"><article class="prose editorial-prose"><section><h2>运行维护</h2><p>核心包应定义谁监视可用性、如何检查备份、何时应用安全更新以及用户如何报告问题。</p><ul><li>服务运作监督</li><li>备份和试用恢复</li><li>安全更新</li><li>事件的记录和优先级</li></ul></section><section><h2>修复或新功能</h2><p>错误是指偏离约定和预期结果的行为。新功能改变了系统的范围。维护协议应解释每月支持的内容以及新估算的内容。</p></section><section><h2>退出计划和所有权</h2><p>即使合作进展顺利，您也需要知道代码、数据、域和访问权限在哪里，如何导出以及切换到另一个维护者需要什么。这不是不信任，而是基本的业务连续性。</p><ul><li>代码所有权和访问权</li><li>记录的服务器和服务</li><li>业务数据导出</li><li>商定的移交流程</li></ul></section><section aria-labelledby="faq-title"><h2 id="faq-title">常见问题</h2><div class="faq-list editorial-faq"><details><summary>维护是强制性的吗？<svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-alt-arrow-down"/></svg></summary><p>该应用程序在技术上无需不断开发即可运行，但服务器、安全性和备份仍然需要责任和定期检查。</p></details><details><summary>问题解决的速度有多快？<svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-alt-arrow-down"/></svg></summary><p>截止日期取决于优先级和商定的支持水平。严重损坏和轻微视觉故障不应处于同一顺序。</p></details></div></section></article><aside class="editorial-aside"><p class="label">Povezano</p><ul><li><a href="../../../zh/custom-business-software/"><b>围绕您的工作方式构建的系统。</b><svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-arrow-right"/></svg></a></li><li><a href="../../../zh/web-application-development/"><b>一款适用于您的团队工作的应用程序。</b><svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-arrow-right"/></svg></a></li><li><a href="../../../zh/guides/custom-software-cost/"><b>塞尔维亚定制商业软件的价格是多少？</b><svg class="ico" aria-hidden="true"><use href="../../../assets/icons.svg#i-arrow-right"/></svg></a></li></ul><a class="btn btn-primary" href="../../../zh/start-a-project/">启动项目 <svg class="ico ico-move" aria-hidden="true"><use href="../../../assets/icons.svg#i-arrow-right"/></svg></a></aside></div>
+    <section class="cta-final" aria-labelledby="editorial-cta"><div class="wrap"><h2 id="editorial-cta">对话从您的流程开始。</h2><p>发送几句话来说明您今天的工作方式以及最多的体力工作发生在哪里。</p><div class="actions"><a class="btn btn-primary" href="../../../zh/start-a-project/">发送询问 <svg class="ico ico-move" aria-hidden="true"><use href="../../../assets/icons.svg#i-arrow-right"/></svg></a><a class="btn" href="../../../zh/estimate/">进行评估</a></div></div></section>
+  </main>
+
+  <footer class="site-footer" id="o-studiju-footer">
+    <div class="wrap grid">
+      <div class="foot-brand"><a class="brand" href="../../../zh/#main" aria-label="BARVIS Studio 首页"><svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><rect x="2.5" y="3" width="9" height="9" rx="1.5" fill="none" stroke="#878a82" transform="rotate(-12 7 7.5)"/><rect x="10" y="2" width="8" height="8" rx="1.5" fill="none" stroke="#878a82" transform="rotate(9 14 6)"/><rect x="5" y="11" width="11" height="9" rx="1.5" fill="#c8f250"/></svg>BARVIS <small>studio</small></a><p>业务软件、网站和自动化。Boris Lahos，塞尔维亚诺维萨德 — 在线服务各地客户。</p></div>
+      <nav class="foot-col" aria-labelledby="ft-studio"><h2 id="ft-studio">工作室</h2><ul><li><a href="../../../zh/#radovi">作品</a></li><li><a href="../../../zh/pricing/">价格</a></li><li><a href="../../../zh/how-i-work/">工作方式</a></li><li><a href="https://demo.barvis-studio.dev/" rel="noopener">Fizio Alfa 演示</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="ft-start"><h2 id="ft-start">开始</h2><ul><li><a href="../../../zh/start-a-project/?put=upit">快速咨询</a></li><li><a href="../../../zh/estimate/">项目估算</a></li><li><a href="../../../zh/start-a-project/?put=razgovor">免费通话</a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="ft-contact"><h2 id="ft-contact">联系</h2><ul><li><a href="mailto:hello@barvis-studio.dev">hello@barvis-studio.dev</a></li><li><a href="tel:+38169625066">+381 69 625 066</a></li><li><a href="https://www.linkedin.com/in/boris-lahos/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/Jaddes" rel="me noopener">GitHub</a></li></ul></nav>
+      <div class="foot-legal"><span>© 2026 Boris Lahos · Novi Sad</span><a href="../../../zh/privacy/">隐私政策</a><a href="../../../zh/guides/">知识中心</a><a href="../../../zh/boris-lahos/">Boris Lahos</a><a href="../../../zh/ai/">可验证的信息</a><span>图标：Solar，480 Design，CC BY 4.0</span></div>
+    </div>
+  </footer>
+  <script src="../../../site.js?v=e6fc148452" defer></script>
+</body>
+</html>

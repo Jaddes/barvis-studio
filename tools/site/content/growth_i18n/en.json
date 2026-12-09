@@ -1,0 +1,855 @@
+{
+  "UPDATED_ISO": "2026-12-07",
+  "UPDATED_HUMAN": "December 7, 2026",
+  "UI": {
+    "related": "Povezano",
+    "written_by": "Written by",
+    "updated": "Updated",
+    "faq": "Frequently asked questions",
+    "start_project": "Start the project",
+    "editorial_cta": "The conversation starts with your process.",
+    "editorial_cta_text": "Send a few sentences about how you work today and where the most manual work occurs.",
+    "send_inquiry": "Send an inquiry",
+    "estimate": "Make an assessment",
+    "read_guide": "Read the guide",
+    "services": "Services",
+    "services_heading": "From reading to a concrete solution.",
+    "guides_written": "The guides I write",
+    "verified": "Verifiable information",
+    "ai_h1": "BARVIS Studio — <span class=\"ed\">services, location and works.</span>",
+    "ai_intro": "This page is a concise, public source of facts about the studio.",
+    "basic_data": "Basic data",
+    "name": "Name",
+    "founder_contact": "Founder and contact person",
+    "location": "Location",
+    "service_area": "Area of work",
+    "contact": "Contact",
+    "what_we_do": "What does BARVIS Studio do",
+    "what_we_do_text": "The studio designs and develops digital systems for the company's specific way of working. The service can be described as custom software development, web application development, scheduling applications, business website development, or process automation.",
+    "related_terms": "Related expressions",
+    "published_work": "Published works",
+    "author_guides": "Author and expert guides",
+    "author_guides_text": "The content is signed by Boris Lahos, the founder and developer of BARVIS Studio. Practical texts on scope, pricing, data and maintenance are found in the knowledge center.",
+    "important_notes": "Important notes",
+    "ai_note": "BARVIS Studio is a studio from Novi Sad and works online with clients all over Serbia. It is not a physical store or office open for arrival without an appointment. Prices on the website are starting prices; the final scope, price and deadline are specified in the written offer.",
+    "machine_version": "Machine readable version",
+    "key_pages": "Map of key pages",
+    "knowledge_center": "center of knowledge"
+  },
+  "COMMERCIAL": {
+    "custom-software": {
+      "slug": "poslovni-softver-po-meri/",
+      "title": "Tailor-made business software for companies in Serbia | BARVIS Studio",
+      "desc": "Development of custom business software and internal web applications: clients, appointments, billing, records and reports. Novi Sad, all of Serbia.",
+      "label": "Custom Business Software · Novi Sad",
+      "h1": "A system built around <span class=\"ed\">your way of working.</span>",
+      "lead": "When an off-the-shelf program requires too many workarounds, I build a business app that tracks how your team really works — from clients and appointments to billing and reports.",
+      "service_type": "Custom business software development",
+      "sections": [
+        [
+          "When custom software makes sense",
+          [
+            "Custom software makes sense when the business already has a clear process, but the data is driven through multiple spreadsheets, messages, and disjointed programs. The goal is not to digitize every step, but to eliminate rewriting, double entries, and situations where only one person knows where something is.",
+            "The most common signals are overlapping terms, manual calculation of debts, multiple versions of the same Excel spreadsheet, reports that take hours to compile, and a ready-made program that is only partially used by the team."
+          ],
+          [
+            "One source of data for the entire team",
+            "Rules adapted to the actual process",
+            "Access from computers, tablets and phones",
+            "The possibility of later development without changing the entire system"
+          ]
+        ],
+        [
+          "What a business application can include",
+          [
+            "A typical first version connects customers, appointments, services, billing and basic reports. Reminders, employee roles, documents, data import, export for the accountant or connection to other services can be added later.",
+            "Scope is determined prior to development. First, it maps out what the business looks like today, then chooses the smallest version that solves the main problem and can grow safely."
+          ],
+          [
+            "CRM and customer records",
+            "Scheduling and scheduling of employees",
+            "Billing, debts and price lists",
+            "Reports, CSV/PDF exports and automated notifications"
+          ]
+        ],
+        [
+          "What does cooperation look like?",
+          [
+            "The beginning is a process conversation, not a list of technologies. After that you get a written offer with screens, features, deadline and price. Development proceeds in units that you can review, and data, access rights, backups, and training are passed before deployment.",
+            "Code, approaches and maintenance are agreed upon before the start, so there is no dependence on unspoken assumptions."
+          ],
+          [
+            "Process analysis",
+            "Prototype or clear screen plan",
+            "Development and regular checks",
+            "Data transfer, training and support"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "How much does custom business software cost?",
+          "A simpler business application starts from the publicly stated starting price in the price list. The final price depends on the number of roles, screens, rules and connections to other systems."
+        ],
+        [
+          "Does everything have to be made at once?",
+          "No. It is recommended that the first version solves one important flow from beginning to end, and that additional functions are introduced only when the basic system works in practice."
+        ],
+        [
+          "Can the existing Excel be transferred?",
+          "It can when the columns and data are consistent enough. Before the import, a test is made, duplicates are checked and an agreement is made as to what is transferred and what remains in the archive."
+        ]
+      ],
+      "related": [
+        "guide-cost",
+        "guide-ready-vs-custom",
+        "guide-requirements",
+        "guide-maintenance"
+      ]
+    },
+    "web-apps": {
+      "slug": "web-aplikacije-novi-sad/",
+      "title": "Development of web applications, Novi Sad and Serbia | BARVIS Studio",
+      "desc": "Custom web applications for small businesses and teams: secure access from PC and phone, business rules, databases and maintenance.",
+      "label": "Web application development · Novi Sad",
+      "h1": "An app available where <span class=\"ed\">your team works.</span>",
+      "lead": "I design and develop web applications that work in a browser, on a computer and on a phone, with data, user roles and rules adapted to your business.",
+      "service_type": "Development of web applications",
+      "sections": [
+        [
+          "What is a business web application",
+          [
+            "The web application is opened through a browser, but unlike a regular site, it processes data and enables user login. It can manage appointments, clients, tasks, billing, documents or internal processes.",
+            "The advantage is that the team uses the same system from different devices, without manually sending new versions of the program to each computer."
+          ],
+          [
+            "User accounts and roles",
+            "Central database",
+            "Custom display for phone",
+            "Backups and access control"
+          ]
+        ],
+        [
+          "Technology is a tool, not an offering",
+          [
+            "BARVIS Studio develops systems primarily in the Python/Django environment, with JavaScript, PostgreSQL and Docker when appropriate for the project. The choice of technology comes after requirements for safety, reliability, maintenance and expected growth.",
+            "The client gets an explanation of where the application runs, who has access, how to back it up, and what happens if the server or maintainer changes later."
+          ],
+          [
+            "Django and Python for business rules",
+            "PostgreSQL for reliable data",
+            "Docker for repeatable placement",
+            "Accessible keyboard and phone interface"
+          ]
+        ],
+        [
+          "From the idea to the first version",
+          [
+            "Before development, the main user and the work that must be completed are determined. The first version does not try to replace all tools, but to make one important flow clear and reliable.",
+            "The deadline depends on the volume, availability of data and speed of feedback. A smaller tool is measured in weeks, and a complex business system in phases."
+          ],
+          [
+            "User flow mapping",
+            "Prototype key screens",
+            "Development and testing",
+            "Publication, training and maintenance"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Is a web application the same as a website?",
+          "No. The site mainly represents the company and content, while the web application has login, data and work functions such as appointments, cards, tasks or billing."
+        ],
+        [
+          "Does it work on the phone?",
+          "Yes, if mobile work is part of the requirement. The interface and important flows are designed and checked for the phone, not just reduced afterwards."
+        ],
+        [
+          "Where is the application hosted?",
+          "It can be on a private or cloud server, depending on data, budget and maintenance needs. The exact model is included in the offer."
+        ]
+      ],
+      "related": [
+        "guide-duration",
+        "guide-requirements",
+        "guide-maintenance"
+      ]
+    },
+    "automation": {
+      "slug": "automatizacija-poslovanja/",
+      "title": "Business automation for small businesses | BARVIS Studio",
+      "desc": "Automation of repetitive business processes: transfer and organization of data, reminders, reports and linking tools. Novi Sad and Serbia.",
+      "label": "Business automation",
+      "h1": "Less rewriting. <span class=\"ed\">Less room for error.</span>",
+      "lead": "If employees are copying the same data, manually sending reminders, or compiling the same reports every day, that flow can often be streamlined without building a large system.",
+      "service_type": "Automation of business processes",
+      "sections": [
+        [
+          "What is worth automating",
+          [
+            "The best candidates are jobs that are repetitive, have clear rules, and take time without making a new decision. Automation should not hide an obscure process; first it is checked what goes in, who confirms the result and what happens when the data is not correct.",
+            "A good first project is small, measurable and can be easily checked in parallel with the existing way of working."
+          ],
+          [
+            "Data transfer from forms or tables",
+            "Automatic reminders and notifications",
+            "Periodic reports",
+            "Import, export and link existing tools"
+          ]
+        ],
+        [
+          "Examples for small teams",
+          [
+            "The practice can automatically prepare a schedule and reminders. The service can link job receipt, status and notification to the client. A small team can get a weekly report from the same data without rebuilding the spreadsheet.",
+            "Each example requires privacy, access and error checking. An automated message or report must have a clear source of data and a person who can react when the flow stops."
+          ],
+          [
+            "Offices and appointments",
+            "Services and job statuses",
+            "Sales and inquiry processing",
+            "Internal reports and administration"
+          ]
+        ],
+        [
+          "How the result is measured",
+          [
+            "Before starting, write down how many times the job is repeated, how long it takes and what errors occur. After the introduction, the same is compared: time, number of manual steps and number of exceptions requiring intervention.",
+            "Without an initial measurement, automation may seem useful, but it is not possible to say with certainty whether it has brought savings."
+          ],
+          [
+            "Time per rep",
+            "Number of manual data transfers",
+            "Number of errors or returns",
+            "Time needed to check results"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Does automation require a new application?",
+          "Not always. Sometimes a small tool or connecting existing systems is enough. A new application makes sense when more users, data, and rules are needed."
+        ],
+        [
+          "Can the Excel process be automated?",
+          "It often can, but first you need to check the quality of the tables, duplicates, and how people currently handle exceptions."
+        ],
+        [
+          "How are false results prevented?",
+          "With input validation, test run, execution logs and a clear path for manual verification when a rule is not enough."
+        ]
+      ],
+      "related": [
+        "guide-excel",
+        "guide-requirements",
+        "guide-maintenance"
+      ]
+    },
+    "small-business": {
+      "slug": "softver-za-male-firme/",
+      "title": "Software for small companies, surgeries, salons and services | BARVIS Studio",
+      "desc": "Software for small businesses and service teams: appointments, clients, services, billing and business overview in one system.",
+      "label": "Software for small businesses",
+      "h1": "A smaller team doesn't mean <span class=\"ed\">an easy job.</span>",
+      "lead": "Practices, salons, services, trainers and small teams often have the same problem: business grows, and records remain scattered between notebooks, messages and spreadsheets.",
+      "service_type": "Business software for small businesses",
+      "sections": [
+        [
+          "One system for everyday work",
+          [
+            "A small team doesn't have time for a complex ERP that requires a dedicated administrator. A clear system is needed for several tasks that are done every day: find a client, make an appointment, record the service, bill and see what is left open.",
+            "The roles and screen should match the actual team. An overview is important to the owner, the next task or appointment to the employee, and accurate and timely information to the client."
+          ],
+          [
+            "Clients and history of cooperation",
+            "Appointments or work orders",
+            "Services, prices and billing",
+            "Overview of obligations and results"
+          ]
+        ],
+        [
+          "A ready-made program or a tailor-made solution",
+          [
+            "An off-the-shelf program is a better choice when your process fits into standard practice and you can accept its way of working. A custom solution makes sense when special rules directly affect service quality, team time or billing.",
+            "Before making a decision, you need to add up the total cost: subscription, training, add-ons, data transfer and the time the team still spends on workarounds."
+          ],
+          [
+            "Standard process: try the finished solution first",
+            "Special rules: consider custom development",
+            "Fuzzy process: map it first",
+            "Growth in stages: start with the smallest usable version"
+          ]
+        ],
+        [
+          "Activities and customization",
+          [
+            "The same basic blocks can serve different activities, but the names, rules and priorities are not the same. An appointment at the doctor's office, a work order at the service center and a class with a trainer have a similar structure, but different duration, billing and records.",
+            "That's why it doesn't start from copying screens, but from talking to people who do that work."
+          ],
+          [
+            "Physiotherapy and other offices",
+            "Salons and studios",
+            "Services and workshops",
+            "Coaches, teachers and small project teams"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Can a small team justify custom software?",
+          "It can if an important process is repeated often enough and manual work creates real cost or errors. If the need is occasional, an off-the-shelf tool is usually a better choice."
+        ],
+        [
+          "Do employees need to be technically advanced?",
+          "No. The interface should be adapted to the work and language of the team, with short training and clear permissions."
+        ],
+        [
+          "Can the system grow with the company?",
+          "It can if the data and roles are set up correctly in the first version. Growth is planned, but features are not built in advance unnecessarily."
+        ]
+      ],
+      "related": [
+        "guide-ready-vs-custom",
+        "guide-digital-scheduling",
+        "guide-cost"
+      ]
+    }
+  },
+  "GUIDES": {
+    "guide-cost": {
+      "slug": "vodici/cena-poslovnog-softvera-po-meri/",
+      "title": "How much does custom business software cost in Serbia?",
+      "desc": "What the price of custom business software depends on: scope, user roles, data, integrations, commissioning and maintenance.",
+      "label": "Guide · Pricing and Planning",
+      "h1": "How much does custom business software <span class=\"ed\">cost?</span>",
+      "lead": "The price is not the number of features listed. It is mostly determined by the complexity of business rules, the number of different users, the quality of existing data and the connection with other systems.",
+      "sections": [
+        [
+          "Short answer",
+          [
+            "A simpler first version of a business application can start from the public starting price BARVIS Studio, while systems with multiple roles, billing, migration and integrations require a separate calculation. The safest way is a written offer by stages, with exactly specified screens and rules."
+          ],
+          []
+        ],
+        [
+          "What affects the price the most",
+          [
+            "Two systems with the same number of screens can have completely different scopes. A single-employee calendar is not the same as a multi-therapist schedule with service durations, non-working days, reminders and anti-overlap."
+          ],
+          [
+            "Number of user roles and permissions",
+            "Business rules and exceptions",
+            "Import and cleanup of existing data",
+            "Integrations, notifications and documents"
+          ]
+        ],
+        [
+          "How to keep the budget under control",
+          [
+            "The first version should solve one complete stream. Features that sound useful but are not needed for day-to-day work are left for a later stage. The offer should separate development, hosting, maintenance and possible costs of third-party services."
+          ],
+          [
+            "Define what must be done on the first day",
+            "Agree on what is not part of the first version",
+            "Ask for a price per phase, not an open wish list",
+            "Plan support and backups"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Is there a monthly subscription fee?",
+          "It depends on the contracted model. Development, hosting and maintenance should be listed separately."
+        ],
+        [
+          "Is the cheapest offer the best?",
+          "Not necessarily. It is important that the proposal clearly describes the scope, data, testing, commissioning and responsibility after publication."
+        ]
+      ],
+      "related": [
+        "custom-software",
+        "guide-ready-vs-custom"
+      ]
+    },
+    "guide-ready-vs-custom": {
+      "slug": "vodici/gotov-program-ili-softver-po-meri/",
+      "title": "Ready-made program or custom software: how to choose?",
+      "desc": "A practical comparison of ready-made business software and tailor-made software for small companies, surgeries, salons and services.",
+      "label": "Guide · Decision",
+      "h1": "Ready-made program or <span class=\"ed\">custom software?</span>",
+      "lead": "The right choice is not always development. A finished tool is great when it fits the process; custom software is worth it when custom rules create a real business advantage or remove expensive manual work.",
+      "sections": [
+        [
+          "When to choose a finished program",
+          [
+            "A ready-made program is faster to get started, has already developed standard functions and often has a lower initial cost. It is a good choice when the company can adapt the process to the tool without losing quality."
+          ],
+          [
+            "The process is industry standard",
+            "A quick start is required",
+            "Subscription and restrictions are acceptable",
+            "No special integrations"
+          ]
+        ],
+        [
+          "When to consider custom development",
+          [
+            "Custom development makes sense when the team works around the limitations of the off-the-shelf program on a daily basis, enters the same data in multiple places, or has rules that directly affect service and billing."
+          ],
+          [
+            "Special roles and approval flows",
+            "More unrelated spreadsheets and tools",
+            "Creating important reports manually",
+            "The need for data and development control"
+          ]
+        ],
+        [
+          "Test before decision",
+          [
+            "Choose the three most common tasks and try to complete them in the finished program. Note the time, extra steps, and places where you have to exit the system. That test provides a better basis for decision than a long list of features."
+          ],
+          [
+            "Scheduling or entering a new job",
+            "Change, Cancellation or Exception",
+            "Collection and review of open obligations",
+            "A report that is actually used"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Is it possible to use the finished program first and switch later?",
+          "Yes. It is important to check in advance the possibility of data export and to keep consistent records."
+        ],
+        [
+          "Does custom software mean everything is unique?",
+          "No. Proven technical patterns are used, while the business rules and interface adapt to your work."
+        ]
+      ],
+      "related": [
+        "custom-software",
+        "small-business",
+        "guide-cost"
+      ]
+    },
+    "guide-duration": {
+      "slug": "vodici/koliko-traje-izrada-web-aplikacije/",
+      "title": "How long does it take to create a web application?",
+      "desc": "Phases and realistic deadlines of web application development: analysis, prototype, development, testing, data transfer and publication.",
+      "label": "Guide · Deadline",
+      "h1": "How long does it take to create a <span class=\"ed\">web application?</span>",
+      "lead": "A smaller tool can be ready in a few weeks, while a complex business system is planned in stages. The deadline mostly depends on the clarity of the process, the speed of decisions and the data that is transferred.",
+      "sections": [
+        [
+          "What goes into the term",
+          [
+            "Development is not just about writing code. Before the first use, you should define the process, create key screens, check access rights, test exceptions, prepare the server and, if necessary, transfer data."
+          ],
+          [
+            "Analysis and scope",
+            "Prototype and feedback",
+            "Development and testing",
+            "Migration, training and publishing"
+          ]
+        ],
+        [
+          "What usually prolongs the project",
+          [
+            "The biggest delays usually occur when decisions have no owner, data is not ready, or new mandatory features are constantly being added during development. That is why changes are separated from the agreed first version and evaluated before work."
+          ],
+          [
+            "Unclear rules and exceptions",
+            "Feedback delay",
+            "Inconsistent import data",
+            "Change in scope without changing the deadline"
+          ]
+        ],
+        [
+          "How to speed up without skipping quality",
+          [
+            "Designate a single decision maker, prepare realistic data examples, and focus the first version on one complete flow. Speed ​​comes from smaller and clearer scope, not from skipping testing."
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Can the deadline be fixed?",
+          "Can for a clearly defined phase with stated assumptions and deadlines for feedback."
+        ],
+        [
+          "When will the first version be seen?",
+          "Key screens or a prototype should be visible early, before the entire system is complete."
+        ]
+      ],
+      "related": [
+        "web-apps",
+        "guide-requirements"
+      ]
+    },
+    "guide-digital-scheduling": {
+      "slug": "vodici/digitalizacija-zakazivanja/",
+      "title": "How to digitize the appointment in the doctor's office, salon or service?",
+      "desc": "Steps to move from notebooks, messages and spreadsheets to a shared scheduling and client record system.",
+      "label": "Guide · Scheduling",
+      "h1": "How to switch from notebook to <span class=\"ed\">shared schedule?</span>",
+      "lead": "Digitization does not start with choosing a calendar color. It starts with the rules: who makes the appointment, how long the service takes, where the overlap occurs, and what the employee must see on the phone.",
+      "sections": [
+        [
+          "Map the current flow",
+          [
+            "Record from the first call to the completed and billed service. Include rescheduling, delay, cancellation, non-working day and situation where the service takes longer than planned."
+          ],
+          [
+            "Who receives the request",
+            "Who chooses the employee and the duration",
+            "How to confirm an appointment",
+            "How execution and collection are recorded"
+          ]
+        ],
+        [
+          "Identify one source of truth",
+          [
+            "If part of the appointment is kept in a notebook, part in messages, and part in private calendars, the new system will not solve the problem until it is agreed where the official schedule is. Any change must be visible to all relevant people."
+          ],
+          [
+            "Shared calendar",
+            "Clear roles and permissions",
+            "History of changes",
+            "Mobile daily review"
+          ]
+        ],
+        [
+          "Transition without interruption",
+          [
+            "First enter the services, durations, employees and next appointments. Then do a short parallel check and agree on a date after which the new system is the only valid source. Old records remain archived until the transfer is verified."
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Do clients have to make their own appointments?",
+          "No. The internal system can only be used by staff, and online bookings are added when rules and capacity allow."
+        ],
+        [
+          "How to prevent double appointments?",
+          "The system must check the employee, space or equipment, and duration before saving the appointment."
+        ]
+      ],
+      "related": [
+        "booking",
+        "small-business",
+        "guide-requirements"
+      ]
+    },
+    "guide-requirements": {
+      "slug": "vodici/priprema-za-poslovni-softver/",
+      "title": "What to prepare before creating business software?",
+      "desc": "A practical list of processes, users, data and examples that should be prepared before developing a business application.",
+      "label": "Guide · Project preparation",
+      "h1": "What to prepare before talking about the <span class=\"ed\">business system?</span>",
+      "lead": "You don't need a technical specification. Real-world examples are much more useful: one spreadsheet, one typical client, one problem case, and a person who knows why the work is done in that order.",
+      "sections": [
+        [
+          "Process and people",
+          [
+            "Describe who starts the work, who takes over, who approves the change, and who just needs to see the result. Roles are more important than screen names."
+          ],
+          [
+            "Main users",
+            "Decisions and approvals",
+            "The most common flow",
+            "Exceptions and errors"
+          ]
+        ],
+        [
+          "Data and documents",
+          [
+            "Prepare anonymized examples of tables, forms, messages and reports. Do not send actual sensitive data before agreeing on a secure method of exchange."
+          ],
+          [
+            "Example of input data",
+            "Mandatory fields",
+            "Duplicate and incomplete records",
+            "Reports currently in use"
+          ]
+        ],
+        [
+          "First version priority",
+          [
+            "Separate what the system cannot be used without from ideas that would be useful later. Good prioritization can be checked by asking a clear question: what work must the team be able to complete on the first day?"
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Do I have to write a specification?",
+          "No. BARVIS can map the request through conversation and examples and then turn it into a written scope for confirmation."
+        ],
+        [
+          "May I submit customer data?",
+          "Not before agreeing on a secure channel and minimum required volume. Use anonymized examples to get started."
+        ]
+      ],
+      "related": [
+        "custom-software",
+        "web-apps",
+        "guide-duration"
+      ]
+    },
+    "guide-excel": {
+      "slug": "vodici/prenos-podataka-iz-excela/",
+      "title": "How to transfer data from Excela to the new application?",
+      "desc": "Safe data migration process from Excel tables: analysis, cleaning, mapping, test import, validation and archive.",
+      "label": "Guide · Data",
+      "h1": "Transfer data from Exceland <span class=\"ed\">without guesswork.</span>",
+      "lead": "Migration is not just about copying lines. It is necessary to understand what each column means, find duplicates and prove that the new system shows the same business result.",
+      "sections": [
+        [
+          "List of sources",
+          [
+            "First, a list of all tables, sheets and additional records is made. It often turns out that the official spreadsheet is not the only place where the team keeps important information."
+          ],
+          [
+            "Name and owner of the table",
+            "Who updates it",
+            "Which column is the identifier",
+            "What period should be transferred"
+          ]
+        ],
+        [
+          "Cleaning and mapping",
+          [
+            "For each old column, a new field, format and rule when the value is missing are determined. Duplicates are not automatically deleted without confirmation, as similar records sometimes represent different clients or jobs."
+          ],
+          [
+            "Date and phone formats",
+            "Empty values",
+            "Duplicates",
+            "Codes, statuses and free text"
+          ]
+        ],
+        [
+          "Test import and confirmation",
+          [
+            "The import is first performed in a test environment. The number of records, aggregate values ​​and a sample of individual clients are compared. Only after confirmation is the final import made and the original archive saved."
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Should all old data be transferred?",
+          "Not always. Often, active data is transferred to the system, and the older period is left in a protected archive."
+        ],
+        [
+          "How long does the migration take?",
+          "It depends on the number of sources and consistency. One clean table is much simpler than multiple versions without a stable identifier."
+        ]
+      ],
+      "related": [
+        "automation",
+        "guide-requirements"
+      ]
+    },
+    "guide-website-cost": {
+      "slug": "vodici/cena-izrade-sajta-novi-sad/",
+      "title": "How much does it cost to create a website in Novi Sad?",
+      "desc": "What affects the cost of a business website: structure, content, design, features, languages, SEO basics, photos and maintenance.",
+      "label": "Guide · Sites",
+      "h1": "How much does it cost to create a website <span class=\"ed\">in Novi Sad?</span>",
+      "lead": "The price of a site depends on the work it needs to do: a simple presentation of a service is not the same project as a multilingual site with offers, content and integrations.",
+      "sections": [
+        [
+          "What is actually paid",
+          [
+            "Development includes structure, text, design, mobile adaptation, development, image optimization, basic SEO settings, form and publication. If a part is not included, the customer must provide or pay for it separately."
+          ],
+          [
+            "Site and content plan",
+            "Design and mobile versions",
+            "Development and testing",
+            "Domain, hosting and maintenance"
+          ]
+        ],
+        [
+          "One page or business site",
+          [
+            "A landing page is good when there is one clear service and one goal. A business website makes sense when different groups are looking for different services, evidence and answers. The number of pages is not an end in itself; each must have a reason and a unique content."
+          ],
+          []
+        ],
+        [
+          "SEO is not a one-time button",
+          [
+            "The technical basis enables indexing, but visibility also depends on the competition, useful content, local and professional confirmations and time. The offer should clearly distinguish technical SEO preparation from continuous work on content and authority."
+          ],
+          []
+        ]
+      ],
+      "faq": [
+        [
+          "Does the price include domain and hosting?",
+          "This should be clearly stated in the offer. Domain and hosting are usually recurring costs, separate from development."
+        ],
+        [
+          "Can the site be the first on Google immediately?",
+          "There is no reliable guarantee of first place. A high-quality technical and substantive foundation can be created and progress can then be measured."
+        ]
+      ],
+      "related": [
+        "sites",
+        "guide-maintenance"
+      ]
+    },
+    "guide-maintenance": {
+      "slug": "vodici/odrzavanje-web-aplikacije/",
+      "title": "What does web application maintenance include after publication?",
+      "desc": "Post-launch application maintenance: monitoring, backups, security updates, fixes, support and new feature development.",
+      "label": "Guide · Maintenance",
+      "h1": "Publishing is not the end of the <span class=\"ed\">life cycle.</span>",
+      "lead": "After deployment, applications need monitoring, backups, updates, and a clear way to report problems. Maintenance is not the same as unlimited development of new features.",
+      "sections": [
+        [
+          "Operational maintenance",
+          [
+            "The core package should define who monitors availability, how backups are checked, when security updates are applied, and how users report problems."
+          ],
+          [
+            "Supervision of service operation",
+            "Backups and trial restores",
+            "Security updates",
+            "Records and priority of incidents"
+          ]
+        ],
+        [
+          "Fix or new feature",
+          [
+            "A mistake is a behavior that deviates from the agreed and expected result. The new feature changes the scope of the system. The maintenance agreement should explain what goes into monthly support and what gets a new estimate."
+          ],
+          []
+        ],
+        [
+          "Exit plan and ownership",
+          [
+            "Even when the cooperation is going well, you need to know where the code, data, domain and accesses are, how to export and what is needed to switch to another maintainer. It is not distrust, but basic business continuity."
+          ],
+          [
+            "Code ownership and access",
+            "Documented server and services",
+            "Export of business data",
+            "Agreed handover process"
+          ]
+        ]
+      ],
+      "faq": [
+        [
+          "Is maintenance mandatory?",
+          "The application can technically work without constant development, but the server, security and backups still require responsibility and periodic checks."
+        ],
+        [
+          "How quickly is the problem solved?",
+          "The deadline depends on the priority and the agreed level of support. A critical break and a minor visual fault should not be in the same order."
+        ]
+      ],
+      "related": [
+        "custom-software",
+        "web-apps",
+        "guide-cost"
+      ]
+    }
+  },
+  "AUTHOR": {
+    "slug": "boris-lahos/",
+    "title": "Boris Lahos — BARVIS Studio, Novi Sad",
+    "desc": "Boris Lahos, founder of BARVIS Studio from Novi Sad. Development of business software, web applications, websites and automation.",
+    "label": "Founder and author",
+    "h1": "Boris Lahos — <span class=\"ed\">BARVIS Studio.</span>",
+    "lead": "I design and develop business systems, web applications and websites for small companies and teams. I lead each project directly — from conversation and structure to development, publication and support.",
+    "sections": [
+      [
+        "About me",
+        [
+          "I am a final year student of Computer Science and Automation at the Faculty of Technical Sciences in Novi Sad. BARVIS Studio I set it up as a small, direct studio: the person you talk to about the problem is the same person who designs and develops the solution.",
+          "I work primarily in Python/Django, JavaScript, PostgreSQL and Docker environments, but I choose technology based on maintenance, data and how the team will use the system."
+        ]
+      ],
+      [
+        "What I built",
+        [
+          "Fizio Alfa is a business system for a physiotherapy office with a shared calendar, client records, billing and reminders. BARVIS Focus is our own product for focus, tasks, day plan and time analytics. Both papers have public case studies with screens and process explanations."
+        ]
+      ],
+      [
+        "How I write guides",
+        [
+          "The guides on this site arise from questions that arise when planning real projects: scope, cost, deadline, data transfer, selection of finished tools and maintenance. When the text contains an estimate, it is marked as tentative; when a client's verifiable result is missing, I don't replace it with a made-up statistic."
+        ]
+      ]
+    ]
+  },
+  "HUB": {
+    "slug": "vodici/",
+    "title": "Guides to Business Software, Web Applications and Sites | BARVIS Studio",
+    "desc": "Practical Guides BARVIS Study on custom software, web applications, scheduling, data migration, pricing and maintenance.",
+    "label": "Knowledge Center",
+    "h1": "From questions to <span class=\"ed\">better decisions.</span>",
+    "lead": "Specific guides for small business owners and teams considering business software, web application, automation or a new site."
+  },
+  "AI_FACTS": {
+    "name": "BARVIS Studio",
+    "founder": "Boris Lahos",
+    "location": "Novi Sad, Serbia",
+    "service_area": "Novi Sad and all of Serbia; cooperation is possible online",
+    "website": "https://barvis-studio.dev/",
+    "email": "hello@barvis-studio.dev",
+    "phone": "+381 69 625 066",
+    "description": "Studio from Novi Sad for business software and customized web applications, scheduling applications, fast business websites and automation."
+  },
+  "AI_SERVICES": [
+    {
+      "name": "Custom business software and web applications",
+      "aliases": "business application, company program, internal system, custom software",
+      "description": "Systems adapted to the way small companies and teams work: appointments, clients, billing, records and reports.",
+      "url": "https://barvis-studio.dev/poslovni-softver-po-meri/"
+    },
+    {
+      "name": "Scheduling applications",
+      "aliases": "online scheduling, program for appointments, calendar for employees, booking application",
+      "description": "Custom scheduling for surgeries, salons, studios, services, trainers and other service businesses, with client history and billing when needed.",
+      "url": "https://barvis-studio.dev/aplikacija-za-zakazivanje/"
+    },
+    {
+      "name": "Software for physiotherapists and practices",
+      "aliases": "program for a physiotherapist's office, calendar for therapists, client card",
+      "description": "Common calendar, client records, billing per therapy, debts and reminders on the phone.",
+      "url": "https://barvis-studio.dev/softver-za-fizioterapeute/"
+    },
+    {
+      "name": "Creation of websites",
+      "aliases": "web site creation, business site, company site, web design and development",
+      "description": "Fast, affordable and mobile-friendly websites for businesses and services, with a clear path to calls or inquiries.",
+      "url": "https://barvis-studio.dev/izrada-sajtova/"
+    },
+    {
+      "name": "Automation of business processes",
+      "aliases": "job automation, automated reports, data connectivity",
+      "description": "Automate repetitive tasks, data transfer, reminders and reports.",
+      "url": "https://barvis-studio.dev/automatizacija-poslovanja/"
+    }
+  ],
+  "AI_PROOF": [
+    [
+      "Fizio Alfa",
+      "Physiotherapy office system made for the client.",
+      "https://barvis-studio.dev/radovi/fizio-alfa/"
+    ],
+    [
+      "BARVIS Focus",
+      "Own product for focus, tasks and time analytics.",
+      "https://barvis-studio.dev/radovi/barvis-focus/"
+    ]
+  ]
+}

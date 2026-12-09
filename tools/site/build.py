@@ -15,6 +15,7 @@ import os
 import re
 import shutil
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / 'dist'
@@ -25,6 +26,7 @@ MAIL = 'hello@barvis-studio.dev'
 PHONE = '38169625066'
 # Leads API (api/). Kontrolisani test sa prijemom mejla prošao 2026-11-26 (upit #1). Prazno = forma otvara pripremljen mejl.
 ENDPOINT = 'https://api.barvis-studio.dev/v1/inquiries'
+INDEXNOW_KEY = hashlib.sha256(f'{SITE}:indexnow'.encode()).hexdigest()[:32]
 LANGS = ['sr', 'en', 'de', 'fr', 'es', 'it', 'ru', 'zh', 'ja', 'ko', 'hu']
 HTML_LANG = {'sr': 'sr-Latn', 'zh': 'zh-Hans'}
 OG_LOCALE = {'sr': 'sr_RS', 'en': 'en_GB', 'de': 'de_DE', 'fr': 'fr_FR', 'es': 'es_ES', 'it': 'it_IT', 'ru': 'ru_RU', 'zh': 'zh_CN', 'ja': 'ja_JP', 'ko': 'ko_KR', 'hu': 'hu_HU'}
@@ -48,6 +50,42 @@ def _module(name):
 TIERS = _module('tiers')
 WHO = _module('who_more')
 LAND = _module('landing_sr')
+AI = _module('ai_sr')
+GROWTH = _module('growth_sr')
+# Srpski growth modul i prevedeni JSON fajlovi izlažu isti interfejs.
+GROWTH.AI_FACTS = AI.FACTS
+GROWTH.AI_SERVICES = AI.SERVICES
+GROWTH.AI_PROOF = AI.PROOF
+
+GROWTH_CACHE = {'sr': GROWTH}
+OTHER_GROWTH_SLUGS = {
+    'service': {'custom-software': 'custom-business-software/', 'web-apps': 'web-application-development/',
+                'automation': 'business-automation/', 'small-business': 'software-for-small-business/'},
+    'guide': {'guide-cost': 'guides/custom-software-cost/', 'guide-ready-vs-custom': 'guides/ready-made-vs-custom-software/',
+              'guide-duration': 'guides/web-application-development-time/', 'guide-digital-scheduling': 'guides/digitizing-appointments/',
+              'guide-requirements': 'guides/preparing-for-business-software/', 'guide-excel': 'guides/excel-data-migration/',
+              'guide-website-cost': 'guides/website-cost-novi-sad/', 'guide-maintenance': 'guides/web-application-maintenance/'},
+    'hub': 'guides/', 'author': 'boris-lahos/', 'ai': 'ai/',
+}
+
+
+def growth_for(lang):
+    if lang not in GROWTH_CACHE:
+        data = json.loads((Path(__file__).parent / 'content' / 'growth_i18n' / f'{lang}.json').read_text(encoding='utf-8'))
+        GROWTH_CACHE[lang] = SimpleNamespace(**data)
+    return GROWTH_CACHE[lang]
+
+
+def growth_path(lang, key, kind, growth=None):
+    growth = growth or growth_for(lang)
+    if lang == 'sr':
+        if kind == 'service': return growth.COMMERCIAL[key]['slug']
+        if kind == 'guide': return growth.GUIDES[key]['slug']
+        if kind == 'hub': return growth.HUB['slug']
+        if kind == 'author': return growth.AUTHOR['slug']
+        if kind == 'ai': return 'ai/'
+    slug = OTHER_GROWTH_SLUGS[kind][key] if kind in ('service', 'guide') else OTHER_GROWTH_SLUGS[kind]
+    return f'{lang}/{slug}'
 
 
 def version(name):
@@ -168,12 +206,18 @@ class Page:
         return f'<div class="screen{(" " + cls) if cls else ""}" data-alt="{esc(alt)}"><div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>{title}</span></div>{inner}</div>'
 
     def lang_links(self):
-        return ''.join(f'<a href="{self.r(url_path(l, self.page))}" hreflang="{HTML_LANG.get(l, l)}" lang="{HTML_LANG.get(l, l)}"{" aria-current=\"page\"" if l == self.lang else ""}>{NATIVE[l]}</a>' for l in LANGS)
+        return ''.join(f'<a href="{self.language_href(l)}" hreflang="{HTML_LANG.get(l, l)}" lang="{HTML_LANG.get(l, l)}"{" aria-current=\"page\"" if l == self.lang else ""}>{NATIVE[l]}</a>' for l in LANGS)
+
+    def language_href(self, lang):
+        return self.r(url_path(lang, self.page))
+
+    def alternate_url(self, lang):
+        return f'{SITE}/{url_path(lang, self.page)}'
 
     # ---------------------------------------------------------- okvir
     def head(self, title, desc, i18n=None, preload=''):
         canon = getattr(self, 'canon', None) or f'{SITE}/{url_path(self.lang, self.page)}'
-        alts = '' if getattr(self, 'no_alts', False) else ''.join(f'\n  <link rel="alternate" hreflang="{HTML_LANG.get(l, l)}" href="{SITE}/{url_path(l, self.page)}">' for l in LANGS) + f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}/{url_path("en", self.page)}">'
+        alts = '' if getattr(self, 'no_alts', False) else ''.join(f'\n  <link rel="alternate" hreflang="{HTML_LANG.get(l, l)}" href="{self.alternate_url(l)}">' for l in LANGS) + f'\n  <link rel="alternate" hreflang="x-default" href="{self.alternate_url("en")}">'
         robots = '\n  <meta name="robots" content="noindex">' if getattr(self, 'noindex', False) else ''
         fonts = ['geist-cyrillic', 'cormorant-italic-cyrillic'] if self.lang == 'ru' else ['geist-latin'] + ([] if self.lang in CJK else ['cormorant-italic-latin'])
         pre = ''.join(f'\n  <link rel="preload" href="{self.r(f"assets/fonts/{f}.woff2")}" as="font" type="font/woff2" crossorigin>' for f in fonts)
@@ -201,7 +245,8 @@ class Page:
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
-  <meta name="twitter:description" content="{esc(desc)}">{pre}{preload}
+  <meta name="twitter:description" content="{esc(desc)}">
+  <link rel="describedby" href="{SITE}/llms.txt" type="text/markdown">{pre}{preload}
   <link rel="stylesheet" href="{self.r('site.css')}?v={version('site.css')}">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>{data}
 </head>
@@ -225,7 +270,7 @@ class Page:
         cta = cta or self.start()
         nav = ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if cur else ""}>{l}</a></li>' for h, l, cur in self.nav_items())
         mnav = ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if cur else ""}><span>{i + 1:02d}</span>{l}</a></li>' for i, (h, l, cur) in enumerate(self.nav_items()))
-        others = ''.join(f'<a href="{self.r(url_path(l, self.page))}" lang="{HTML_LANG.get(l, l)}">{NATIVE[l]}</a>' for l in LANGS if l != self.lang)
+        others = ''.join(f'<a href="{self.language_href(l)}" lang="{HTML_LANG.get(l, l)}">{NATIVE[l]}</a>' for l in LANGS if l != self.lang)
         # data-page = vrsta stranice za CSS (home.css važi samo za početnu); landing i 404 interno koriste page='home' zbog putanja
         return f'''<body data-page="{getattr(self, 'kind', self.page)}">
   <a class="skip-link" href="#main">{n['skip']}</a>
@@ -257,13 +302,17 @@ class Page:
 
     def footer(self):
         f, n, w = self.X['footer'], self.X['nav'], self.X['paths']['items']
+        growth = growth_for(self.lang)
+        entity_links = (f'<a href="{self.r(growth_path(self.lang, None, "hub", growth))}">{growth.HUB["label"]}</a>'
+                        f'<a href="{self.r(growth_path(self.lang, None, "author", growth))}">Boris Lahos</a>'
+                        f'<a href="{self.r(growth_path(self.lang, None, "ai", growth))}">{growth.UI["verified"]}</a>')
         return f'''  <footer class="site-footer" id="o-studiju-footer">
     <div class="wrap grid">
       <div class="foot-brand">{self.brand()}<p>{f['text']}</p></div>
       <nav class="foot-col" aria-labelledby="ft-studio"><h2 id="ft-studio">{f['studio']}</h2><ul><li><a href="{self.home('#radovi')}">{n['work']}</a></li><li><a href="{self.to('pricing')}">{n['pricing']}</a></li><li><a href="{self.to('who')}">{n['how']}</a></li><li><a href="{DEMO}" rel="noopener">{f['demo']}</a></li></ul></nav>
       <nav class="foot-col" aria-labelledby="ft-start"><h2 id="ft-start">{f['start']}</h2><ul><li><a href="{self.start('put=upit')}">{w[0][0]}</a></li><li><a href="{self.to('estimate')}">{w[1][0]}</a></li><li><a href="{self.start('put=razgovor')}">{w[2][0]}</a></li></ul></nav>
       <nav class="foot-col" aria-labelledby="ft-contact"><h2 id="ft-contact">{f['contact']}</h2><ul><li><a href="mailto:{MAIL}">{MAIL}</a></li><li><a href="tel:+{PHONE}">+381 69 625 066</a></li><li><a href="https://www.linkedin.com/in/boris-lahos/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/Jaddes" rel="me noopener">GitHub</a></li></ul></nav>
-      <div class="foot-legal"><span>© 2026 Boris Lahos · Novi Sad</span><a href="{self.to('privacy')}">{f['privacy']}</a><span>{f['icons']}</span></div>
+      <div class="foot-legal"><span>© 2026 Boris Lahos · Novi Sad</span><a href="{self.to('privacy')}">{f['privacy']}</a>{entity_links}<span>{f['icons']}</span></div>
     </div>
   </footer>
 '''
@@ -426,12 +475,14 @@ class Page:
         S, X, t = self.C['services'], self.X['services'], self.C['tiers']
         keys = [('system', 'tool'), ('site', 'landing'), ('automation', 'single'), ('maintenance', 'basic')]
         rows = ''
+        sr_details = ('poslovni-softver-po-meri/', 'izrada-sajtova/', 'automatizacija-poslovanja/', 'cenovnik/#maintenance')
         for i, (tile, (k, tier)) in enumerate(zip(S['tiles'], keys)):
             price = tier_display(self.lang, tier, t, self.X)[0]
             if TIERS.SHOW.get(tier) != 'from' and k != 'maintenance':
                 lo = dict((x[0], x[1]) for x in TIERS.PRICES[k])[tier]
                 price = eur_range(self.lang, lo, None, t)
-            rows += f'<li><a class="row-link" href="{self.to("estimate")}?k={k}&amp;t={tier}"><span class="n">{i + 1:02d}</span><h3>{tile["name"]}</h3><p>{tile["text"]}</p><span class="price"><span class="amt">{price}</span><span class="go">{self.ico("arrow-right")}</span></span></a></li>'
+            href = self.r(sr_details[i]) if self.lang == 'sr' else f'{self.to("estimate")}?k={k}&amp;t={tier}'
+            rows += f'<li><a class="row-link" href="{href}"><span class="n">{i + 1:02d}</span><h3>{tile["name"]}</h3><p>{tile["text"]}</p><span class="price"><span class="amt">{price}</span><span class="go">{self.ico("arrow-right")}</span></span></a></li>'
         return f'''    <section class="section" id="usluge" aria-labelledby="services-title">
       <div class="wrap grid">
         <div class="sec-head"><p class="label"><span class="dot"></span>{X['label']}</p><h2 id="services-title">{S['title']}</h2><p>{S['text']}</p></div>
@@ -476,6 +527,23 @@ class Page:
         <div class="paths-head"><p class="label"><span class="dot"></span>{p['label']}</p><h2 id="paths-title">{p['title']}</h2><p class="lead">{p['lead']}</p></div>
         <ul class="paths">{items}</ul>
       </div>
+    </section>
+'''
+
+    def sec_guides(self):
+        """Najvažniji odgovori na početnoj, na jeziku trenutne stranice."""
+        growth = growth_for(self.lang)
+        picks = ('guide-cost', 'guide-ready-vs-custom', 'guide-digital-scheduling', 'guide-website-cost')
+        cards = ''.join(f'<li><a href="{self.r(growth_path(self.lang, key, "guide", growth))}"><span class="n">{i + 1:02d}</span>'
+                        f'<h3>{growth.GUIDES[key]["title"]}</h3><p>{growth.GUIDES[key]["desc"]}</p>'
+                        f'<span class="go">{self.ico("arrow-right")}</span></a></li>' for i, key in enumerate(picks))
+        h, ui = growth.HUB, growth.UI
+        return f'''    <section class="section knowledge-preview" aria-labelledby="knowledge-title" data-tight>
+      <div class="wrap grid"><div class="sec-head"><p class="label"><span class="dot"></span>{h['label']}</p>
+        <h2 id="knowledge-title">{h['h1']}</h2>
+        <p>{h['lead']}</p></div>
+        <ul class="guide-cards">{cards}</ul>
+        <div class="sec-actions"><a class="btn" href="{self.r(growth_path(self.lang, None, 'hub', growth))}">{ui['read_guide']} {self.ico('arrow-right')}</a></div></div>
     </section>
 '''
 
@@ -533,14 +601,26 @@ class Page:
 
     def page_home(self):
         body = (self.sec_hero() + self.sec_proof() + self.sec_story() + self.sec_services() + self.sec_work() + self.sec_paths()
-                + self.sec_process() + self.sec_about() + self.sec_faq() + self.sec_final_form())
+                + self.sec_process() + self.sec_about() + self.sec_faq() + self.sec_guides() + self.sec_final_form())
         ph = lambda w: self.r(f'assets/work/fizio-mobile-agenda-{w}.webp')
         pre = (f'\n  <link rel="preload" as="image" media="(min-width: 700px)" href="{self.r("assets/work/fizio-calendar-960.webp")}" imagesrcset="{self.r("assets/work/fizio-calendar-960.webp")} 960w, '
                f'{self.r("assets/work/fizio-calendar-1440.webp")} 1440w, {self.r("assets/work/fizio-calendar-2400.webp")} 2400w" imagesizes="(min-width: 1100px) 40vw, 62vw" fetchpriority="high">'
                f'\n  <link rel="preload" as="image" media="not all and (min-width: 700px)" href="{ph(520)}" imagesrcset="{ph(520)} 520w, {ph(780)} 780w, {ph(1170)} 1170w" imagesizes="min(66vw, 280px)" fetchpriority="high">')
-        ld = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'BARVIS Studio', 'url': f'{SITE}/{url_path(self.lang, "home")}', 'email': MAIL,
-              'telephone': '+381 69 625 066', 'founder': {'@type': 'Person', 'name': 'Boris Lahos'}, 'areaServed': 'RS',
-              'address': {'@type': 'PostalAddress', 'addressLocality': 'Novi Sad', 'addressCountry': 'RS'}, 'image': f'{SITE}/assets/og-image.jpg'}
+        ld = {'@context': 'https://schema.org', '@graph': [
+              {'@type': 'WebSite', '@id': f'{SITE}/#website', 'url': f'{SITE}/', 'name': 'BARVIS Studio',
+               'inLanguage': HTML_LANG.get(self.lang, self.lang), 'publisher': {'@id': f'{SITE}/#business'}},
+              {'@type': 'ProfessionalService', '@id': f'{SITE}/#business', 'name': 'BARVIS Studio',
+               'alternateName': ['Barvis', 'BARVIS Studio Novi Sad'], 'url': f'{SITE}/', 'email': MAIL,
+               'telephone': '+381 69 625 066', 'description': strip(self.C['meta']['desc']),
+               'founder': {'@id': f'{SITE}/#boris-lahos'},
+               'areaServed': [{'@type': 'City', 'name': 'Novi Sad'}, {'@type': 'Country', 'name': 'Srbija'}],
+               'address': {'@type': 'PostalAddress', 'addressLocality': 'Novi Sad', 'addressCountry': 'RS'},
+               'image': f'{SITE}/assets/og-image.jpg',
+               'knowsAbout': ['poslovni softver po meri', 'web aplikacije', 'aplikacije za zakazivanje',
+                              'izrada sajtova', 'automatizacija poslovnih procesa']},
+              {'@type': 'Person', '@id': f'{SITE}/#boris-lahos', 'name': 'Boris Lahos',
+               'url': f'{SITE}/#o-studiju', 'worksFor': {'@id': f'{SITE}/#business'},
+               'sameAs': ['https://www.linkedin.com/in/boris-lahos/', 'https://github.com/Jaddes']}]}
         pre += f'\n  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
         return self.doc(self.C['meta']['title'], self.C['meta']['desc'], body, self.i18n(), pre, start=True)
 
@@ -874,6 +954,394 @@ class NotFound(Page):
         return self.doc(N['title'], N['lead'], main, motion=False, thumb='')
 
 
+class AiOverview(Page):
+    """Javna stranica sa kanonskim činjenicama; korisna ljudima i mašinskim čitačima."""
+    def __init__(self, C, lang='sr', growth=None):
+        super().__init__(lang, 'home', C)
+        self.growth = growth or growth_for(lang)
+        self.slug = growth_path(lang, None, 'ai', self.growth)
+        self.kind = 'ai-overview'
+        self.canon = f'{SITE}/{self.slug}'
+
+    def r(self, path):
+        return '../' * self.slug.count('/') + path
+
+    def home(self, anchor):
+        return self.r(f'{self.lang}/' if self.lang != 'sr' else '') + anchor
+
+    def language_href(self, lang):
+        return '/' + growth_path(lang, None, 'ai', growth_for(lang))
+
+    def alternate_url(self, lang):
+        return f'{SITE}/{growth_path(lang, None, "ai", growth_for(lang))}'
+
+    def build(self):
+        growth, ui = self.growth, self.growth.UI
+        facts = growth.AI_FACTS
+        service_keys = ('custom-software', 'booking', 'fizio', 'sites', 'automation')
+        service_urls = [f'{SITE}/{growth_target(self.lang, growth, key)[0]}' for key in service_keys]
+        services = ''.join(
+            f'<section><h2><a href="{url}">{s["name"]}</a></h2><p>{s["description"]}</p>'
+            f'<p class="hint">{ui["related_terms"]}: {s["aliases"]}.</p></section>'
+            for s, url in zip(growth.AI_SERVICES, service_urls))
+        proof_urls = [f'{SITE}/{url_path(self.lang, "fizio")}', f'{SITE}/{url_path(self.lang, "focus")}']
+        proof = ''.join(f'<li><a href="{url}"><b>{name}</b></a> — {desc}</li>'
+                        for (name, desc, _), url in zip(growth.AI_PROOF, proof_urls))
+        author_url = self.r(growth_path(self.lang, None, 'author', growth))
+        hub_url = self.r(growth_path(self.lang, None, 'hub', growth))
+        main = f'''    <section class="page-head"><div class="wrap"><p class="label"><span class="dot"></span>{ui['verified']}</p>
+      <h1>{ui['ai_h1']}</h1>
+      <p class="lead">{facts['description']} {ui['ai_intro']}</p></div></section>
+    <div class="wrap"><div class="prose">
+      <section><h2>{ui['basic_data']}</h2><dl><dt>{ui['name']}</dt><dd>{facts['name']}</dd><dt>{ui['founder_contact']}</dt><dd>{facts['founder']}</dd>
+      <dt>{ui['location']}</dt><dd>{facts['location']}</dd><dt>{ui['service_area']}</dt><dd>{facts['service_area']}</dd>
+      <dt>{ui['contact']}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a> · <a href="tel:+{PHONE}">{facts['phone']}</a></dd></dl></section>
+      <section><h2>{ui['what_we_do']}</h2><p>{ui['what_we_do_text']}</p></section>
+      {services}
+      <section><h2>{ui['published_work']}</h2><ul>{proof}</ul></section>
+      <section><h2>{ui['author_guides']}</h2><p>{ui['author_guides_text']} <a href="{author_url}">Boris Lahos</a> · <a href="{hub_url}">{ui['knowledge_center']}</a>.</p></section>
+      <section><h2>{ui['important_notes']}</h2><p>{ui['ai_note']}</p>
+      <p>{ui['machine_version']}: <a href="barvis-studio.md">barvis-studio.md</a>. {ui['key_pages']}: <a href="{self.r('llms.txt')}">llms.txt</a>.</p></section>
+    </div></div>
+'''
+        offers = [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': s['name'],
+                   'description': s['description'], 'url': url, 'areaServed': 'RS'}}
+                  for s, url in zip(growth.AI_SERVICES, service_urls)]
+        title = strip(ui['ai_h1'])
+        ld = {'@context': 'https://schema.org', '@type': 'AboutPage', 'name': title,
+              'url': self.canon, 'inLanguage': HTML_LANG.get(self.lang, self.lang),
+              'mainEntity': {'@type': 'ProfessionalService', '@id': f'{SITE}/#business',
+              'name': facts['name'], 'url': facts['website'], 'founder': {'@type': 'Person', 'name': facts['founder']},
+              'address': {'@type': 'PostalAddress', 'addressLocality': 'Novi Sad', 'addressCountry': 'RS'},
+              'makesOffer': offers}}
+        pre = (f'\n  <link rel="alternate" type="text/markdown" href="{self.canon}barvis-studio.md">'
+               f'\n  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+        return self.doc(title, f'{facts["description"]} {ui["ai_intro"]}', main, preload=pre, motion=False)
+
+
+def growth_target(lang, growth, key):
+    """URL i naziv za interno povezivanje novih i postojećih SR stranica."""
+    if key in growth.COMMERCIAL:
+        item = growth.COMMERCIAL[key]
+        return growth_path(lang, key, 'service', growth), strip(item['h1'])
+    if key in growth.GUIDES:
+        item = growth.GUIDES[key]
+        return growth_path(lang, key, 'guide', growth), item['title']
+    names = {'booking': growth.AI_SERVICES[1]['name'], 'fizio': growth.AI_SERVICES[2]['name'], 'sites': growth.AI_SERVICES[3]['name']}
+    existing = ({'booking': ('aplikacija-za-zakazivanje/', names['booking']), 'sites': ('izrada-sajtova/', names['sites']),
+                 'fizio': ('softver-za-fizioterapeute/', names['fizio'])} if lang == 'sr' else
+                {'booking': (f'{lang}/how-i-work/', names['booking']), 'sites': (f'{lang}/pricing/', names['sites']),
+                 'fizio': (f'{lang}/work/fizio-alfa/', names['fizio'])})
+    return existing[key]
+
+
+class SrEditorial(Page):
+    """Komercijalna stranica ili vodič sa istim uredničkim sistemom i jasnim autorstvom."""
+    def __init__(self, key, content_kind, C, lang='sr', growth=None):
+        super().__init__(lang, 'home', C)
+        self.growth = growth or growth_for(lang)
+        self.key, self.content_kind = key, content_kind
+        self.data = (self.growth.COMMERCIAL if content_kind == 'service' else self.growth.GUIDES)[key]
+        self.slug = growth_path(lang, key, content_kind, self.growth)
+        self.kind = 'service-detail' if content_kind == 'service' else 'guide'
+        self.canon = f'{SITE}/{self.slug}'
+
+    def r(self, path):
+        return '../' * self.slug.count('/') + path
+
+    def home(self, anchor):
+        return self.r(f'{self.lang}/' if self.lang != 'sr' else '') + anchor
+
+    def language_href(self, lang):
+        return '/' + growth_path(lang, self.key, self.content_kind, growth_for(lang))
+
+    def alternate_url(self, lang):
+        return f'{SITE}/{growth_path(lang, self.key, self.content_kind, growth_for(lang))}'
+
+    def build_sections(self):
+        out = ''
+        for title, paragraphs, bullets in self.data['sections']:
+            ps = ''.join(f'<p>{p}</p>' for p in paragraphs)
+            ul = f'<ul>{"".join(f"<li>{x}</li>" for x in bullets)}</ul>' if bullets else ''
+            out += f'<section><h2>{title}</h2>{ps}{ul}</section>'
+        return out
+
+    def build(self):
+        d = self.data
+        home_url = f'{SITE}/{url_path(self.lang, "home")}'
+        crumb_items = [{'@type': 'ListItem', 'position': 1, 'name': 'BARVIS Studio', 'item': home_url}]
+        crumb_html = f'<li><a href="{self.home("")}">BARVIS Studio</a></li>'
+        if self.content_kind == 'guide':
+            hub_url = f'{SITE}/{growth_path(self.lang, None, "hub", self.growth)}'
+            crumb_items.append({'@type': 'ListItem', 'position': 2, 'name': self.growth.HUB['label'], 'item': hub_url})
+            crumb_html += f'<li><a href="{self.r(growth_path(self.lang, None, "hub", self.growth))}">{self.growth.HUB["label"]}</a></li>'
+        crumb_items.append({'@type': 'ListItem', 'position': len(crumb_items) + 1, 'name': strip(d['h1'])})
+        crumb_html += f'<li aria-current="page">{strip(d["h1"])}</li>'
+        breadcrumbs = f'    <nav class="breadcrumbs wrap" aria-label="Breadcrumb"><ol>{crumb_html}</ol></nav>\n'
+        related = ''.join(f'<li><a href="{self.r(growth_target(self.lang, self.growth, key)[0])}"><b>{growth_target(self.lang, self.growth, key)[1]}</b>'
+                          f'{self.ico("arrow-right")}</a></li>' for key in d['related'])
+        faq = ''.join(f'<details><summary>{q}{self.ico("alt-arrow-down")}</summary><p>{a}</p></details>' for q, a in d['faq'])
+        ui = self.growth.UI
+        author = (f'<p class="byline">{ui["written_by"]} <a href="{self.r(growth_path(self.lang, None, "author", self.growth))}" rel="author">Boris Lahos</a> · '
+                  f'{ui["updated"]} {self.growth.UPDATED_HUMAN}</p>') if self.content_kind == 'guide' else ''
+        main = (breadcrumbs + f'    <section class="page-head editorial-head"><div class="wrap"><p class="label"><span class="dot"></span>{d["label"]}</p>'
+                f'<h1>{d["h1"]}</h1><p class="lead">{d["lead"]}</p>{author}</div></section>\n'
+                f'    <div class="wrap editorial-layout"><article class="prose editorial-prose">{self.build_sections()}'
+                f'<section aria-labelledby="faq-title"><h2 id="faq-title">{ui["faq"]}</h2><div class="faq-list editorial-faq">{faq}</div></section></article>'
+                f'<aside class="editorial-aside"><p class="label">{ui["related"]}</p><ul>{related}</ul>'
+                f'<a class="btn btn-primary" href="{self.start()}">{ui["start_project"]} {self.ico("arrow-right", "ico-move")}</a></aside></div>\n'
+                f'    <section class="cta-final" aria-labelledby="editorial-cta"><div class="wrap"><h2 id="editorial-cta">{ui["editorial_cta"]}</h2>'
+                f'<p>{ui["editorial_cta_text"]}</p><div class="actions">'
+                f'<a class="btn btn-primary" href="{self.start()}">{ui["send_inquiry"]} {self.ico("arrow-right", "ico-move")}</a>'
+                f'<a class="btn" href="{self.to("estimate")}">{ui["estimate"]}</a></div></div></section>\n')
+        faq_ld = [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in d['faq']]
+        if self.content_kind == 'service':
+            entity = {'@type': 'Service', 'name': strip(d['h1']), 'serviceType': d['service_type'],
+                      'description': d['desc'], 'url': self.canon, 'provider': {'@id': f'{SITE}/#business'},
+                      'areaServed': [{'@type': 'City', 'name': 'Novi Sad'}, {'@type': 'Country', 'name': 'RS'}]}
+        else:
+            entity = {'@type': 'Article', 'headline': d['title'], 'description': d['desc'], 'url': self.canon,
+                      'datePublished': self.growth.UPDATED_ISO, 'dateModified': self.growth.UPDATED_ISO,
+                      'inLanguage': HTML_LANG.get(self.lang, self.lang),
+                      'author': {'@type': 'Person', '@id': f'{SITE}/#boris-lahos', 'name': 'Boris Lahos',
+                                 'url': f'{SITE}/{growth_path(self.lang, None, "author", self.growth)}'},
+                      'publisher': {'@id': f'{SITE}/#business'}, 'mainEntityOfPage': self.canon}
+        ld = {'@context': 'https://schema.org', '@graph': [entity,
+              {'@type': 'BreadcrumbList', 'itemListElement': crumb_items},
+              {'@type': 'FAQPage', '@id': f'{self.canon}#faq', 'mainEntity': faq_ld}]}
+        pre = (f'\n  <meta name="author" content="Boris Lahos">'
+               f'\n  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+        return self.doc(d['title'], d['desc'], main, preload=pre, motion=False)
+
+
+class GuidesHub(Page):
+    def __init__(self, C, lang='sr', growth=None):
+        super().__init__(lang, 'home', C)
+        self.growth = growth or growth_for(lang)
+        self.slug = growth_path(lang, None, 'hub', self.growth)
+        self.kind = 'guides-hub'
+        self.canon = f'{SITE}/{self.slug}'
+
+    def r(self, path):
+        return '../' * self.slug.count('/') + path
+
+    def home(self, anchor):
+        return self.r(f'{self.lang}/' if self.lang != 'sr' else '') + anchor
+
+    def language_href(self, lang):
+        return '/' + growth_path(lang, None, 'hub', growth_for(lang))
+
+    def alternate_url(self, lang):
+        return f'{SITE}/{growth_path(lang, None, "hub", growth_for(lang))}'
+
+    def build(self):
+        growth, ui = self.growth, self.growth.UI
+        cards = ''.join(f'<li><a href="{self.r(growth_path(self.lang, key, "guide", growth))}"><p class="label">{d["label"]}</p><h2>{d["title"]}</h2>'
+                        f'<p>{d["desc"]}</p><span>{ui["read_guide"]} {self.ico("arrow-right")}</span></a></li>'
+                        for key, d in growth.GUIDES.items())
+        services = ''.join(f'<li><a href="{self.r(growth_path(self.lang, key, "service", growth))}"><b>{strip(d["h1"])}</b>{self.ico("arrow-right")}</a></li>'
+                           for key, d in growth.COMMERCIAL.items())
+        h = growth.HUB
+        main = (f'    <section class="page-head"><div class="wrap"><p class="label"><span class="dot"></span>{h["label"]}</p>'
+                f'<h1>{h["h1"]}</h1><p class="lead">{h["lead"]}</p></div></section>\n'
+                f'    <section class="wrap guide-index" aria-label="{esc(h["label"])}"><ul>{cards}</ul></section>\n'
+                f'    <section class="section" data-tight><div class="wrap"><div class="sec-head"><p class="label"><span class="dot"></span>{ui["services"]}</p>'
+                f'<h2>{ui["services_heading"]}</h2></div><ul class="related-services">{services}</ul></div></section>\n')
+        items = [{'@type': 'ListItem', 'position': i + 1,
+                  'url': f'{SITE}/{growth_path(self.lang, key, "guide", growth)}', 'name': d['title']}
+                 for i, (key, d) in enumerate(growth.GUIDES.items())]
+        ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': h['title'], 'url': self.canon,
+              'inLanguage': HTML_LANG.get(self.lang, self.lang),
+              'mainEntity': {'@type': 'ItemList', 'itemListElement': items}}
+        pre = f'\n  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+        return self.doc(h['title'], h['desc'], main, preload=pre, motion=False)
+
+
+class AuthorPage(Page):
+    def __init__(self, C, lang='sr', growth=None):
+        super().__init__(lang, 'home', C)
+        self.growth = growth or growth_for(lang)
+        self.slug = growth_path(lang, None, 'author', self.growth)
+        self.kind = 'author-page'
+        self.canon = f'{SITE}/{self.slug}'
+
+    def r(self, path):
+        return '../' * self.slug.count('/') + path
+
+    def home(self, anchor):
+        return self.r(f'{self.lang}/' if self.lang != 'sr' else '') + anchor
+
+    def language_href(self, lang):
+        return '/' + growth_path(lang, None, 'author', growth_for(lang))
+
+    def alternate_url(self, lang):
+        return f'{SITE}/{growth_path(lang, None, "author", growth_for(lang))}'
+
+    def build(self):
+        growth, a = self.growth, self.growth.AUTHOR
+        sections = ''.join(f'<section><h2>{title}</h2>{"".join(f"<p>{p}</p>" for p in paragraphs)}</section>'
+                           for title, paragraphs in a['sections'])
+        guides = ''.join(f'<li><a href="{self.r(growth_path(self.lang, key, "guide", growth))}">{d["title"]}{self.ico("arrow-right")}</a></li>'
+                         for key, d in growth.GUIDES.items())
+        main = (f'    <section class="page-head"><div class="wrap"><p class="label"><span class="dot"></span>{a["label"]}</p>'
+                f'<h1>{a["h1"]}</h1><p class="lead">{a["lead"]}</p><div class="author-links">'
+                f'<a class="btn" href="https://www.linkedin.com/in/boris-lahos/" rel="me noopener">LinkedIn {self.ico("arrow-right-up")}</a>'
+                f'<a class="btn" href="https://github.com/Jaddes" rel="me noopener">GitHub {self.ico("arrow-right-up")}</a></div></div></section>\n'
+                f'    <div class="wrap editorial-layout"><article class="prose editorial-prose">{sections}</article>'
+                f'<aside class="editorial-aside"><p class="label">{growth.UI["guides_written"]}</p><ul>{guides}</ul></aside></div>\n')
+        person = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'name': a['title'], 'url': self.canon,
+                  'dateModified': growth.UPDATED_ISO, 'inLanguage': HTML_LANG.get(self.lang, self.lang),
+                  'mainEntity': {'@type': 'Person', '@id': f'{SITE}/#boris-lahos',
+                  'name': 'Boris Lahos', 'url': self.canon, 'jobTitle': strip(a['h1']),
+                  'image': f'{SITE}/assets/team/boris-lahos-800.jpg',
+                  'worksFor': {'@id': f'{SITE}/#business'}, 'homeLocation': {'@type': 'City', 'name': 'Novi Sad'},
+                  'knowsAbout': ['Python', 'Django', 'JavaScript', 'PostgreSQL', 'Docker'],
+                  'sameAs': ['https://www.linkedin.com/in/boris-lahos/', 'https://github.com/Jaddes']}}
+        pre = f'\n  <script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>'
+        return self.doc(a['title'], a['desc'], main, preload=pre, motion=False)
+
+
+def build_ai_files(C, lang='sr', growth=None):
+    """Generiše lokalizovanu ljudsku stranicu i Markdown iz istih činjenica."""
+    growth = growth or growth_for(lang)
+    slug = growth_path(lang, None, 'ai', growth)
+    ai_dir = DIST / slug
+    ai_dir.mkdir(parents=True, exist_ok=True)
+    (ai_dir / 'index.html').write_text(AiOverview(C, lang, growth).build(), encoding='utf-8')
+    facts, ui = growth.AI_FACTS, growth.UI
+    service_keys = ('custom-software', 'booking', 'fizio', 'sites', 'automation')
+    service_md = '\n'.join(f'- [{s["name"]}]({SITE}/{growth_target(lang, growth, key)[0]}): {s["description"]}'
+                           for s, key in zip(growth.AI_SERVICES, service_keys))
+    proof_urls = [f'{SITE}/{url_path(lang, "fizio")}', f'{SITE}/{url_path(lang, "focus")}']
+    proof_md = '\n'.join(f'- [{name}]({url}): {desc}' for (name, desc, _), url in zip(growth.AI_PROOF, proof_urls))
+    guide_md = '\n'.join(f'- [{d["title"]}]({SITE}/{growth_path(lang, key, "guide", growth)}): {d["desc"]}'
+                         for key, d in growth.GUIDES.items())
+    md = f'''# BARVIS Studio
+
+> {facts['description']}
+
+- {ui['name']}: {facts['name']}
+- {ui['founder_contact']}: {facts['founder']}
+- {ui['location']}: {facts['location']}
+- {ui['service_area']}: {facts['service_area']}
+- Website: {facts['website']}
+- Email: {facts['email']}
+- {ui['contact']}: {facts['phone']}
+
+## {ui['services']}
+
+{service_md}
+
+## {ui['published_work']}
+
+{proof_md}
+
+## {ui['author_guides']}
+
+- [Boris Lahos]({SITE}/{growth_path(lang, None, 'author', growth)})
+- [{ui['knowledge_center']}]({SITE}/{growth_path(lang, None, 'hub', growth)})
+
+{guide_md}
+
+## {ui['important_notes']}
+
+{ui['ai_note']}
+'''
+    (ai_dir / 'barvis-studio.md').write_text(md, encoding='utf-8')
+
+
+def build_machine_files():
+    """Piše globalni AI indeks, robots pravila i IndexNow dokaz vlasništva."""
+    facts = GROWTH.AI_FACTS
+    service_md = '\n'.join(f'- [{s["name"]}]({s["url"]}): {s["description"]}' for s in GROWTH.AI_SERVICES)
+    proof_md = '\n'.join(f'- [{name}]({url}): {desc}' for name, desc, url in GROWTH.AI_PROOF)
+    guide_md = '\n'.join(f'- [{d["title"]}]({SITE}/{d["slug"]}): {d["desc"]}' for d in GROWTH.GUIDES.values())
+    languages = '\n'.join(f'- [{NATIVE[lang]}]({SITE}/{growth_path(lang, None, "ai", growth_for(lang))})'
+                          for lang in LANGS)
+    llms = f'''# BARVIS Studio
+
+> {facts['description']}
+
+BARVIS Studio vodi {facts['founder']} iz Novog Sada. Studio radi sa klijentima u Novom Sadu i širom Srbije, uglavnom online. Za detaljne, proverljive podatke koristite stranice ispod.
+
+## Glavne informacije
+
+- [Činjenice o studiju]({SITE}/ai/): naziv, osoba, lokacija, usluge, termini koji se koriste za usluge i objavljeni radovi
+- [Mašinski čitljiv sažetak]({SITE}/ai/barvis-studio.md): sažete kanonske činjenice u Markdown formatu
+- [Početna]({SITE}/): poslovni softver, web aplikacije, sajtovi i automatizacija
+- [Cenovnik]({SITE}/cenovnik/): javne polazne cene i sadržaj paketa
+- [Kako studio radi i za koga]({SITE}/za-koga/): ciljne delatnosti, proces i tehnologije
+
+## Usluge
+
+{service_md}
+
+## Radovi
+
+{proof_md}
+
+## Autor i vodiči
+
+- [Boris Lahos]({SITE}/{GROWTH.AUTHOR['slug']}): osnivač BARVIS Studija i autor sadržaja
+- [Centar znanja]({SITE}/{GROWTH.HUB['slug']}): vodiči za izbor, planiranje i održavanje digitalnih sistema
+
+{guide_md}
+
+## Kontakt
+
+- [Pokrenite projekat]({SITE}/pokrenite-projekat/): upit, procena ili besplatan razgovor
+- Email: {facts['email']}
+- Telefon: {facts['phone']}
+
+## Jezičke verzije
+
+{languages}
+'''
+    (DIST / 'llms.txt').write_text(llms, encoding='utf-8')
+    (DIST / f'{INDEXNOW_KEY}.txt').write_text(INDEXNOW_KEY + '\n', encoding='utf-8')
+    robots = f'''User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+Sitemap: {SITE}/sitemap.xml
+'''
+    (DIST / 'robots.txt').write_text(robots, encoding='utf-8')
+
+
+def build_growth_files(C, lang='sr', growth=None):
+    """Piše komercijalne stranice, vodiče, hub i autorski profil; vraća javne URL-ove."""
+    growth = growth or growth_for(lang)
+    urls = []
+    for key in growth.COMMERCIAL:
+        slug = growth_path(lang, key, 'service', growth)
+        out = DIST / slug / 'index.html'
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(SrEditorial(key, 'service', C, lang, growth).build(), encoding='utf-8')
+        urls.append(f'{SITE}/{slug}')
+    for key in growth.GUIDES:
+        slug = growth_path(lang, key, 'guide', growth)
+        out = DIST / slug / 'index.html'
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(SrEditorial(key, 'guide', C, lang, growth).build(), encoding='utf-8')
+        urls.append(f'{SITE}/{slug}')
+    hub_slug = growth_path(lang, None, 'hub', growth)
+    hub = DIST / hub_slug / 'index.html'
+    hub.parent.mkdir(parents=True, exist_ok=True)
+    hub.write_text(GuidesHub(C, lang, growth).build(), encoding='utf-8')
+    urls.append(f'{SITE}/{hub_slug}')
+    author_slug = growth_path(lang, None, 'author', growth)
+    author = DIST / author_slug / 'index.html'
+    author.parent.mkdir(parents=True, exist_ok=True)
+    author.write_text(AuthorPage(C, lang, growth).build(), encoding='utf-8')
+    urls.append(f'{SITE}/{author_slug}')
+    return urls
+
+
 def write(lang, page, text):
     out = DIST / url_path(lang, page) / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -892,6 +1360,10 @@ def main():
                     'who': p.page_who, 'fizio': p.page_fizio, 'focus': p.page_focus, 'privacy': p.page_privacy}[page]()
             write(lang, page, text)
             urls.append(f'{SITE}/{url_path(lang, page)}')
+        growth = growth_for(lang)
+        urls.extend(build_growth_files(C, lang, growth))
+        build_ai_files(C, lang, growth)
+        urls.append(f'{SITE}/{growth_path(lang, None, "ai", growth)}')
     # SR landing stranice za pretragu i 404, u istom sistemu.
     C = load('sr')
     for key, L in LAND.L.items():
@@ -899,8 +1371,10 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(Landing(key, C).build(), encoding='utf-8')
         urls.append(f'{SITE}/{L["slug"]}')
+    build_machine_files()
     (DIST / '404.html').write_text(NotFound(C).build(), encoding='utf-8')
-    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n'
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+        f'  <url><loc>{u}</loc><lastmod>{GROWTH.UPDATED_ISO}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     (DIST / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
     print(f'ok: {len(only or LANGS)} jezika, {len(urls)} stranica')
 

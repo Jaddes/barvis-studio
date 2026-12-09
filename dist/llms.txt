@@ -1,0 +1,60 @@
+# BARVIS Studio
+
+> Studio iz Novog Sada za poslovni softver i web aplikacije po meri, aplikacije za zakazivanje, brze poslovne sajtove i automatizaciju.
+
+BARVIS Studio vodi Boris Lahos iz Novog Sada. Studio radi sa klijentima u Novom Sadu i širom Srbije, uglavnom online. Za detaljne, proverljive podatke koristite stranice ispod.
+
+## Glavne informacije
+
+- [Činjenice o studiju](https://barvis-studio.dev/ai/): naziv, osoba, lokacija, usluge, termini koji se koriste za usluge i objavljeni radovi
+- [Mašinski čitljiv sažetak](https://barvis-studio.dev/ai/barvis-studio.md): sažete kanonske činjenice u Markdown formatu
+- [Početna](https://barvis-studio.dev/): poslovni softver, web aplikacije, sajtovi i automatizacija
+- [Cenovnik](https://barvis-studio.dev/cenovnik/): javne polazne cene i sadržaj paketa
+- [Kako studio radi i za koga](https://barvis-studio.dev/za-koga/): ciljne delatnosti, proces i tehnologije
+
+## Usluge
+
+- [Poslovni softver i web aplikacije po meri](https://barvis-studio.dev/poslovni-softver-po-meri/): Sistemi prilagođeni načinu rada malih firmi i timova: termini, klijenti, naplata, evidencija i izveštaji.
+- [Aplikacije za zakazivanje](https://barvis-studio.dev/aplikacija-za-zakazivanje/): Zakazivanje po meri za ordinacije, salone, studije, servise, trenere i druge uslužne delatnosti, sa istorijom klijenata i naplatom kada je potrebna.
+- [Softver za fizioterapeute i ordinacije](https://barvis-studio.dev/softver-za-fizioterapeute/): Zajednički kalendar, kartoni klijenata, naplata po terapiji, dugovanja i podsetnici na telefonu.
+- [Izrada sajtova](https://barvis-studio.dev/izrada-sajtova/): Brzi, pristupačni i mobilno prilagođeni sajtovi za firme i usluge, sa jasnim putem do poziva ili upita.
+- [Automatizacija poslovnih procesa](https://barvis-studio.dev/automatizacija-poslovanja/): Automatizovanje ponavljajućih poslova, prenosa podataka, podsetnika i izveštaja.
+
+## Radovi
+
+- [Fizio Alfa](https://barvis-studio.dev/radovi/fizio-alfa/): Sistem za fizioterapeutsku ordinaciju napravljen za klijenta.
+- [BARVIS Focus](https://barvis-studio.dev/radovi/barvis-focus/): Sopstveni proizvod za fokus, zadatke i analitiku vremena.
+
+## Autor i vodiči
+
+- [Boris Lahos](https://barvis-studio.dev/boris-lahos/): osnivač BARVIS Studija i autor sadržaja
+- [Centar znanja](https://barvis-studio.dev/vodici/): vodiči za izbor, planiranje i održavanje digitalnih sistema
+
+- [Koliko košta poslovni softver po meri u Srbiji?](https://barvis-studio.dev/vodici/cena-poslovnog-softvera-po-meri/): Od čega zavisi cena poslovnog softvera po meri: obim, korisničke uloge, podaci, integracije, puštanje u rad i održavanje.
+- [Gotov program ili softver po meri: kako izabrati?](https://barvis-studio.dev/vodici/gotov-program-ili-softver-po-meri/): Praktično poređenje gotovog poslovnog programa i softvera po meri za male firme, ordinacije, salone i servise.
+- [Koliko traje izrada web aplikacije?](https://barvis-studio.dev/vodici/koliko-traje-izrada-web-aplikacije/): Faze i realni rokovi razvoja web aplikacije: analiza, prototip, razvoj, testiranje, prenos podataka i objava.
+- [Kako digitalizovati zakazivanje u ordinaciji, salonu ili servisu?](https://barvis-studio.dev/vodici/digitalizacija-zakazivanja/): Koraci za prelazak sa sveske, poruka i tabela na zajednički sistem za zakazivanje i evidenciju klijenata.
+- [Šta pripremiti pre izrade poslovnog softvera?](https://barvis-studio.dev/vodici/priprema-za-poslovni-softver/): Praktičan spisak procesa, korisnika, podataka i primera koje treba pripremiti pre razvoja poslovne aplikacije.
+- [Kako preneti podatke iz Excela u novu aplikaciju?](https://barvis-studio.dev/vodici/prenos-podataka-iz-excela/): Bezbedan proces migracije podataka iz Excel tabela: analiza, čišćenje, mapiranje, probni uvoz, provera i arhiva.
+- [Koliko košta izrada sajta u Novom Sadu?](https://barvis-studio.dev/vodici/cena-izrade-sajta-novi-sad/): Šta utiče na cenu poslovnog sajta: struktura, sadržaj, dizajn, funkcije, jezici, SEO osnova, fotografije i održavanje.
+- [Šta obuhvata održavanje web aplikacije posle objave?](https://barvis-studio.dev/vodici/odrzavanje-web-aplikacije/): Održavanje aplikacije nakon lansiranja: nadzor, rezervne kopije, bezbednosna ažuriranja, ispravke, podrška i razvoj novih funkcija.
+
+## Kontakt
+
+- [Pokrenite projekat](https://barvis-studio.dev/pokrenite-projekat/): upit, procena ili besplatan razgovor
+- Email: hello@barvis-studio.dev
+- Telefon: +381 69 625 066
+
+## Jezičke verzije
+
+- [Srpski](https://barvis-studio.dev/ai/)
+- [English](https://barvis-studio.dev/en/ai/)
+- [Deutsch](https://barvis-studio.dev/de/ai/)
+- [Français](https://barvis-studio.dev/fr/ai/)
+- [Español](https://barvis-studio.dev/es/ai/)
+- [Italiano](https://barvis-studio.dev/it/ai/)
+- [Русский](https://barvis-studio.dev/ru/ai/)
+- [中文](https://barvis-studio.dev/zh/ai/)
+- [日本語](https://barvis-studio.dev/ja/ai/)
+- [한국어](https://barvis-studio.dev/ko/ai/)
+- [Magyar](https://barvis-studio.dev/hu/ai/)

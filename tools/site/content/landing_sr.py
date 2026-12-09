@@ -1,5 +1,16 @@
 """SR landing stranice za pretragu (samo srpski) i stranica 404. Tekst preuzet sa ranijih ručno pisanih stranica;
 cene se ne pišu ovde nego dolaze iz tiers.py (paketi u `tiers`), da cenovnik ostane jedini izvor."""
+
+
+def service_ld(name, service_type, description):
+   return {'@context': 'https://schema.org', '@type': 'Service', 'name': name, 'serviceType': service_type,
+           'description': description,
+           'provider': {'@type': 'ProfessionalService', '@id': 'https://barvis-studio.dev/#business',
+                        'name': 'BARVIS Studio', 'url': 'https://barvis-studio.dev/',
+                        'address': {'@type': 'PostalAddress', 'addressLocality': 'Novi Sad', 'addressCountry': 'RS'}},
+           'areaServed': [{'@type': 'City', 'name': 'Novi Sad'}, {'@type': 'Country', 'name': 'Srbija'}]}
+
+
 L = {
  'fizio': dict(slug='softver-za-fizioterapeute/',
    title='Softver za fizioterapeute i ordinacije: zakazivanje, kartoni, naplata | BARVIS Studio',
@@ -17,7 +28,9 @@ L = {
          ('Podsetnici na telefonu.', 'Pregled dana ujutru, pregled nedelje i podsetnik pre svakog termina, svakom terapeutu za njegove termine. Bez dodatnih aplikacija.')],
    tiers=['business', 'tool', 'basic'],
    price_note='Sistem po meri vaše ordinacije, sa puštanjem u rad, prenosom postojećih podataka i obukom tima. Tačna cena zavisi od toga šta vam treba i stoji u pisanoj ponudi posle besplatnog razgovora. Podaci pacijenata ostaju na vašem serveru, u skladu sa Zakonom o zaštiti podataka o ličnosti.',
-   final='Pokažite mi kako <span class="ed">radite danas.</span>', estimate=('system', 'business')),
+   final='Pokažite mi kako <span class="ed">radite danas.</span>', estimate=('system', 'business'),
+   ld=service_ld('Softver za fizioterapeute i ordinacije', 'Razvoj softvera po meri za fizioterapeutske ordinacije',
+                 'Kalendar, kartoni klijenata, naplata po terapiji, dugovanja i podsetnici za fizioterapeutske ordinacije.')),
  'booking': dict(slug='aplikacija-za-zakazivanje/',
    title='Aplikacija za zakazivanje za salone, studije i servise | BARVIS Studio',
    desc='Aplikacija za zakazivanje po meri za salone, studije i servise: kalendar bez preklapanja, istorija klijenata, naplata i dnevni raspored za zaposlene. Novi Sad, cela Srbija.',
@@ -32,7 +45,9 @@ L = {
    gets=[('Jedan kalendar za ceo tim.', 'Prilagođava se vašim uslugama, trajanjima i radnom vremenu.'), ('Raspored u džepu.', 'Svaki zaposleni vidi svoj dan na telefonu.')],
    tiers=['tool', 'business', 'pro'],
    price_note='Aplikacija po meri sa puštanjem u rad i obukom. Za manje potrebe postoji i jednostavnije rešenje. Recite šta vam treba, pa dobijate pisanu ponudu posle besplatnog razgovora.',
-   final='Recite mi kako <span class="ed">danas zakazujete.</span>', estimate=('system', 'tool')),
+   final='Recite mi kako <span class="ed">danas zakazujete.</span>', estimate=('system', 'tool'),
+   ld=service_ld('Aplikacija za zakazivanje', 'Razvoj aplikacija za zakazivanje po meri',
+                 'Zakazivanje, kalendar zaposlenih, istorija klijenata i naplata za uslužne delatnosti.')),
  'sites': dict(slug='izrada-sajtova/',
    title='Izrada sajtova, Novi Sad: brz sajt za firmu i usluge | BARVIS Studio',
    desc='Izrada modernih i brzih sajtova za male firme, ordinacije, salone i servise iz Novog Sada i cele Srbije. Prilagođeni telefonu, spremni za Google. Besplatan razgovor pre ponude.',
@@ -49,9 +64,8 @@ L = {
    tiers=['landing', 'company', 'pro'],
    price_note='Tačna cena zavisi od broja stranica i funkcija i stoji u pisanoj ponudi posle besplatnog razgovora. Ako vam osim sajta treba i zakazivanje, evidencija klijenata ili naplata, pogledajte poslovne aplikacije u cenovniku.',
    final='Recite mi šta <span class="ed">radi vaša firma.</span>', estimate=('site', 'company'),
-   ld={'@context': 'https://schema.org', '@type': 'Service', 'name': 'Izrada sajtova', 'serviceType': 'Izrada sajta',
-       'provider': {'@type': 'ProfessionalService', 'name': 'BARVIS Studio', 'url': 'https://barvis-studio.dev/', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Novi Sad', 'addressCountry': 'RS'}},
-       'areaServed': 'RS'}),
+   ld=service_ld('Izrada sajtova', 'Izrada poslovnih web sajtova',
+                 'Izrada brzih i mobilno prilagođenih sajtova za firme i usluge iz Novog Sada i cele Srbije.')),
 }
 COMMON = dict(price_title='Cena', price_label='Okvirno', from_tiers='Iz cenovnika', next_label='Sledeći korak', more_prices='Ceo cenovnik',
               final_text='Pošaljite par rečenica: čime se bavite, kako radite danas i šta vam oduzima najviše vremena. Prvi razgovor je besplatan i ne obavezuje vas ni na šta.')
